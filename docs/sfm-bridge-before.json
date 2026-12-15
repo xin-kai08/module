@@ -1,0 +1,287 @@
+{
+  "database": "outputs/sfm_dense_003/database.db",
+  "database_sha256": "c418de63a7648af7e85090e56734e6de0707786e7118eeca1b782bbfb86eb08b",
+  "reference_run": "outputs/sfm_dense_003",
+  "reference_components": {
+    "0": 179,
+    "1": 148
+  },
+  "images": 360,
+  "attempted_pairs": 2729,
+  "verified_pairs_at_least_15": 1306,
+  "verified_configs": {
+    "PLANAR_OR_PANORAMIC": 753,
+    "UNCALIBRATED": 553
+  },
+  "direct_cross_reference_pairs_tested": 288,
+  "direct_cross_reference_pairs_verified": 0,
+  "top_direct_cross_reference_pairs": [
+    {
+      "a": "0000_47333462_57352.288.png",
+      "b": "0256_47333462_57395.137.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0004_47333462_57352.954.png",
+      "b": "0260_47333462_57395.804.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0002_47333462_57352.621.png",
+      "b": "0258_47333462_57395.471.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0001_47333462_57352.455.png",
+      "b": "0257_47333462_57395.304.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0005_47333462_57353.121.png",
+      "b": "0261_47333462_57395.970.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0006_47333462_57353.288.png",
+      "b": "0262_47333462_57396.137.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0003_47333462_57352.788.png",
+      "b": "0259_47333462_57395.637.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0007_47333462_57353.454.png",
+      "b": "0263_47333462_57396.304.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0009_47333462_57353.787.png",
+      "b": "0265_47333462_57396.637.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0011_47333462_57354.121.png",
+      "b": "0267_47333462_57396.970.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0008_47333462_57353.621.png",
+      "b": "0264_47333462_57396.470.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0010_47333462_57353.954.png",
+      "b": "0266_47333462_57396.803.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0012_47333462_57354.287.png",
+      "b": "0268_47333462_57397.137.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0013_47333462_57354.454.png",
+      "b": "0269_47333462_57397.303.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0014_47333462_57354.620.png",
+      "b": "0270_47333462_57397.470.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0015_47333462_57354.787.png",
+      "b": "0271_47333462_57397.636.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0016_47333462_57354.954.png",
+      "b": "0272_47333462_57397.803.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0017_47333462_57355.120.png",
+      "b": "0273_47333462_57397.970.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0019_47333462_57355.453.png",
+      "b": "0275_47333462_57398.303.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    },
+    {
+      "a": "0018_47333462_57355.287.png",
+      "b": "0274_47333462_57398.136.png",
+      "inliers": 0,
+      "raw_matches_stored": 0,
+      "config": "UNDEFINED"
+    }
+  ],
+  "matching_graph_components": [
+    {
+      "size": 346,
+      "reference_labels": {
+        "0": 179,
+        "-1": 19,
+        "1": 148
+      }
+    },
+    {
+      "size": 13,
+      "reference_labels": {
+        "-1": 13
+      }
+    },
+    {
+      "size": 1,
+      "reference_labels": {
+        "-1": 1
+      }
+    }
+  ],
+  "shortest_reference_bridge": [
+    {
+      "a": "0188_47333462_57383.742.png",
+      "b": "0196_47333462_57385.075.png",
+      "inliers": 30,
+      "config": "PLANAR_OR_PANORAMIC"
+    },
+    {
+      "a": "0196_47333462_57385.075.png",
+      "b": "0198_47333462_57385.408.png",
+      "inliers": 18,
+      "config": "PLANAR_OR_PANORAMIC"
+    }
+  ],
+  "gap_feature_counts": [
+    {
+      "name": "0185_47333462_57383.242.png",
+      "features": 2203
+    },
+    {
+      "name": "0187_47333462_57383.575.png",
+      "features": 1999
+    },
+    {
+      "name": "0186_47333462_57383.409.png",
+      "features": 2134
+    },
+    {
+      "name": "0188_47333462_57383.742.png",
+      "features": 1944
+    },
+    {
+      "name": "0191_47333462_57384.242.png",
+      "features": 993
+    },
+    {
+      "name": "0190_47333462_57384.075.png",
+      "features": 1414
+    },
+    {
+      "name": "0189_47333462_57383.909.png",
+      "features": 1731
+    },
+    {
+      "name": "0192_47333462_57384.408.png",
+      "features": 590
+    },
+    {
+      "name": "0195_47333462_57384.908.png",
+      "features": 308
+    },
+    {
+      "name": "0193_47333462_57384.575.png",
+      "features": 484
+    },
+    {
+      "name": "0194_47333462_57384.742.png",
+      "features": 360
+    },
+    {
+      "name": "0196_47333462_57385.075.png",
+      "features": 373
+    },
+    {
+      "name": "0197_47333462_57385.241.png",
+      "features": 230
+    },
+    {
+      "name": "0198_47333462_57385.408.png",
+      "features": 202
+    },
+    {
+      "name": "0199_47333462_57385.575.png",
+      "features": 342
+    },
+    {
+      "name": "0200_47333462_57385.775.png",
+      "features": 299
+    },
+    {
+      "name": "0201_47333462_57385.941.png",
+      "features": 361
+    },
+    {
+      "name": "0202_47333462_57386.108.png",
+      "features": 536
+    },
+    {
+      "name": "0203_47333462_57386.274.png",
+      "features": 541
+    },
+    {
+      "name": "0205_47333462_57386.608.png",
+      "features": 795
+    },
+    {
+      "name": "0204_47333462_57386.441.png",
+      "features": 616
+    }
+  ],
+  "interpretation_limits": [
+    "Graph edges with >=15 inliers can be planar/panoramic; connectivity does not prove usable 3D geometry.",
+    "Zero stored matches does not prove zero candidate descriptor correspondences before filtering.",
+    "Component labels always refer to the fixed reference run, not the new reconstruction."
+  ]
+}

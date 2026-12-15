@@ -1,0 +1,14 @@
+{
+  "sfm_dense_003": {
+    "unique_registered": 327,
+    "shared_between_first_two": 0,
+    "linear_solver_failures": 9,
+    "matrix_not_positive_definite": 0
+  },
+  "sfm_bridge_004": {
+    "unique_registered": 336,
+    "shared_between_first_two": 20,
+    "linear_solver_failures": 57,
+    "matrix_not_positive_definite": 34
+  }
+}

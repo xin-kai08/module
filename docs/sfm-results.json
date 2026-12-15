@@ -87,5 +87,49 @@
       "total": 139.57548893988132
     },
     "database_reused_from": "outputs/sfm_dense_002/database.db"
+  },
+  {
+    "run": "sfm_bridge_004",
+    "status": "completed",
+    "started_utc": "2026-12-15T07:52:07.361964+00:00",
+    "input_images": 360,
+    "verified_pairs": 1680,
+    "features": {
+      "min": 35,
+      "max": 2203,
+      "mean": 792.775
+    },
+    "models": [
+      {
+        "id": 0,
+        "registered_images": 189,
+        "points3D": 12170,
+        "mean_reprojection_error_px": 0.47245752933705054,
+        "mean_track_length": 8.179786359901398
+      },
+      {
+        "id": 1,
+        "registered_images": 167,
+        "points3D": 10865,
+        "mean_reprojection_error_px": 0.5513847106093951,
+        "mean_track_length": 6.0027611596870685
+      }
+    ],
+    "best_model_id": 0,
+    "registration_ratio": 0.525,
+    "timings_seconds": {
+      "extraction": 0.22239411622285843,
+      "matching": 0.24461505934596062,
+      "supplemental_matching": 80.78344572521746,
+      "mapping": 171.60415666922927,
+      "total": 254.3175607584417
+    },
+    "database_reused_from": "outputs/sfm_dense_003/database.db",
+    "supplemental_matching": {
+      "selected_count": 106,
+      "possible_subset_pairs": 5565,
+      "added_pairs": 5086,
+      "added_verified_pairs_at_least_15": 374
+    }
   }
 ]

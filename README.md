@@ -7,10 +7,11 @@
 
 - [專案快速導覽](docs/team-guide.md)：目標、架構、已完成工作、目前問題及閱讀順序。
 - [第一階段實驗與決策](docs/sfm-stage.md)：真實結果、成功／失敗紀錄、設定與指令。
+- [分塊診斷與補配對](docs/sfm-bridge-stage.md)：同樣 360 張照片，檢驗額外配對與接合線索。
 - [技術理解筆記](docs/learning-notes.md)：整理討論後的概念，供組員查閱。
 - [每階段交付範本](docs/stage-template.md)：後續沿用同一格式，避免保存整份聊天紀錄。
 
-**目前狀態：RGB → SfM 已可執行，360 張實驗仍分成兩塊；MVS、GLB、3DGS 及上傳網站尚未完成。**
+**目前狀態：RGB → SfM 已可執行。補配對候選最大分塊為 189/360，兩塊共用 20 張照片但尚未合併；原 baseline 保留。MVS、GLB、3DGS 及上傳網站尚未完成。**
 
 ![360 張實驗最大分塊的稀疏點雲與相機位置](docs/assets/sfm_dense_003.png)
 

@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "completed": true,
+    "original_database_sha256_unchanged": true,
+    "identical_input_manifest": true,
+    "identical_existing_colmap_options": true,
+    "cameras_baseline_rows_preserved": true,
+    "cameras_row_count_unchanged": true,
+    "images_baseline_rows_preserved": true,
+    "images_row_count_unchanged": true,
+    "keypoints_baseline_rows_preserved": true,
+    "keypoints_row_count_unchanged": true,
+    "descriptors_baseline_rows_preserved": true,
+    "descriptors_row_count_unchanged": true,
+    "matches_baseline_rows_preserved": true,
+    "two_view_geometries_baseline_rows_preserved": true,
+    "within_image_budget": true,
+    "within_pair_budget": true
+  },
+  "table_comparison": {
+    "cameras": {
+      "baseline_rows": 1,
+      "candidate_rows": 1,
+      "baseline_rows_missing_or_changed": 0
+    },
+    "images": {
+      "baseline_rows": 360,
+      "candidate_rows": 360,
+      "baseline_rows_missing_or_changed": 0
+    },
+    "keypoints": {
+      "baseline_rows": 360,
+      "candidate_rows": 360,
+      "baseline_rows_missing_or_changed": 0
+    },
+    "descriptors": {
+      "baseline_rows": 360,
+      "candidate_rows": 360,
+      "baseline_rows_missing_or_changed": 0
+    },
+    "matches": {
+      "baseline_rows": 2729,
+      "candidate_rows": 7815,
+      "baseline_rows_missing_or_changed": 0
+    },
+    "two_view_geometries": {
+      "baseline_rows": 2729,
+      "candidate_rows": 7815,
+      "baseline_rows_missing_or_changed": 0
+    }
+  },
+  "passed": true
+}
