@@ -1,0 +1,8 @@
+# RGB-D TSDF 保底線（scripts/download_rgbd.py、run_tsdf.py、compare_to_arkit.py、export_glb.py）
+# 只需 CPU；已在 Windows 11 + Python 3.10.9 驗證。與 requirements.txt（SfM／GPU 環境）分開安裝亦可。
+# open3d 固定 0.19.0：0.20.0 的 ScalableTSDFVolume 在本機產出 0 頂點（見 docs/tsdf-stage.md）。
+open3d==0.19.0
+numpy==1.26.4
+trimesh==5.2.5
+pyyaml==6.0.5
+requests==2.34.2

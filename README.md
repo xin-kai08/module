@@ -9,6 +9,7 @@
 - [第一階段實驗與決策](docs/sfm-stage.md)：真實結果、成功／失敗紀錄、設定與指令。
 - [技術理解筆記](docs/learning-notes.md)：整理討論後的概念，供組員查閱。
 - [每階段交付範本](docs/stage-template.md)：後續沿用同一格式，避免保存整份聊天紀錄。
+- [RGB-D TSDF 保底線](docs/tsdf-stage.md)：官方 LiDAR 深度＋位姿 → TSDF 網格 → GLB → 網頁瀏覽。
 
 **目前狀態：RGB → SfM 已可執行，360 張實驗仍分成兩塊；MVS、GLB、3DGS 及上傳網站尚未完成。**
 
@@ -16,6 +17,10 @@
 
 上圖是 PCA 二維投影示意，橘色為相機中心；只顯示最大分塊，並在 PNG 中隱藏最遠 2% 點以便閱讀。
 它不是完整房間、網格或 3DGS，尺度也未校正。使用 ARKitScenes RGB 建立，資料來源見階段報告。
+
+**RGB-D 保底線：同場景以官方 LiDAR 深度與位姿完成 TSDF 網格（596 張影格、359,520 面），未對齊下與 ARKit 網格 F-score@5cm 0.958（點到網格面距離）；已輸出 GLB 與網頁檢視。雷射真值評估尚未進行。** 詳見 [TSDF 階段報告](docs/tsdf-stage.md)。
+
+![TSDF 保底網格在網頁檢視頁的畫面](docs/assets/tsdf_baseline_002.jpg)
 
 ## 使用專案環境
 
@@ -71,6 +76,25 @@ python scripts/view_sfm.py outputs/my_sfm_001
 最大分塊只是按註冊照片數選出的預覽對象，各分塊座標與尺度獨立，不能直接拼在一起。
 這些成果是稀疏點雲，不是完整房間網格，也沒有公尺尺度。
 實驗結論、比較與後續工作見 [SfM 階段紀錄](docs/sfm-stage.md)。
+
+## RGB-D TSDF 保底線（只需 CPU，Windows／Linux 皆可）
+
+請另建 `.venv-tsdf`，不要裝進 SfM 用的 `.venv`：`requirements-tsdf.txt` 的 `requests` 版本與 Open3D 的相依套件（dash、flask 等）會改動 SfM 環境鎖定的版本。
+
+```bash
+python -m venv .venv-tsdf
+source .venv-tsdf/bin/activate  # Windows：.venv-tsdf\Scripts\activate
+python -m pip install -r requirements-tsdf.txt
+python scripts/download_rgbd.py                           # 約 380 MB；已存在的檔案不重下，中斷的解壓會補齊
+python scripts/run_tsdf.py --run-name tsdf_baseline_002   # 約 20 秒
+python scripts/compare_to_arkit.py --run outputs/tsdf_baseline_002
+python scripts/export_glb.py --input outputs/tsdf_baseline_002/mesh.ply --output outputs/tsdf_baseline_002/mesh_web.glb --up-axis z
+python scripts/export_glb.py --input data/raw/47333462/47333462_3dod_mesh.ply --output outputs/tsdf_baseline_002/arkit_mesh_web.glb --up-axis z
+python -m http.server 8765                                # 開 http://localhost:8765/web/
+```
+
+`open3d` 需固定 0.19.0（0.20.0 的 TSDF 會產出空網格）。`frames.json` 內有每張影格的 RGB／深度檔路徑、內參與 camera→world 位姿（OpenCV 慣例），可供 3DGS 使用。
+網頁要顯示的模型列在 `web/models.json`，路徑相對於 `web/`；run 名稱改了就要同步修改，否則網頁會顯示「模型載入失敗」。
 
 ## 環境決策與紀錄
 

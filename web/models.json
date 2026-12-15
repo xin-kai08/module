@@ -1,0 +1,10 @@
+[
+  {
+    "title": "自製 TSDF 網格（tsdf_baseline_002，LiDAR 深度＋官方位姿）",
+    "src": "../outputs/tsdf_baseline_002/mesh_web.glb"
+  },
+  {
+    "title": "ARKit 內附網格（對照）",
+    "src": "../outputs/tsdf_baseline_002/arkit_mesh_web.glb"
+  }
+]
