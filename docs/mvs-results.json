@@ -1,0 +1,439 @@
+{
+  "scene_id": "47333462",
+  "run": "mvs_known_pose_001",
+  "colab": {
+    "config_file": "configs/mvs_known_pose.yaml",
+    "stages": {
+      "prepare": {
+        "status": "ok",
+        "versions": {
+          "python": "3.13.18",
+          "pycolmap": "4.2.1",
+          "pycolmap_cuda": true,
+          "numpy": "2.4.6",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+        },
+        "device": "auto",
+        "images_total": 1805,
+        "traj_rows": 596,
+        "paired_frames_available": 358,
+        "frames_selected": 358,
+        "skipped": {
+          "no_pose_within_tolerance": 1447
+        },
+        "keypoints_per_image": {
+          "mean": 778.5,
+          "min": 45,
+          "max": 2173
+        },
+        "verified_image_pairs": 2711,
+        "sparse": {
+          "registered_images": 358,
+          "points3D": 20081,
+          "mean_track_length": 8.777,
+          "mean_reprojection_error_px": 0.9272,
+          "max_pose_change_after_triangulation": 1.043499679026505e-10
+        },
+        "timing_s": {
+          "extract_features": 10.78,
+          "match_sequential": 19.79,
+          "triangulate_points": 11.69,
+          "undistort_images": 0.57,
+          "total": 43.17
+        }
+      },
+      "stereo": {
+        "status": "ok",
+        "versions": {
+          "python": "3.13.18",
+          "pycolmap": "4.2.1",
+          "pycolmap_cuda": true,
+          "numpy": "2.4.6",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+        },
+        "depth_map_type": "geometric",
+        "depth_maps_written": 358,
+        "timing_s": {
+          "patch_match_stereo": 5011.97
+        }
+      },
+      "export": {
+        "status": "ok",
+        "versions": {
+          "python": "3.13.18",
+          "pycolmap": "4.2.1",
+          "pycolmap_cuda": true,
+          "numpy": "2.4.6",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+        },
+        "depth_map_type": "geometric",
+        "frames_exported": 358,
+        "missing_depth_maps": 0,
+        "valid_depth_fraction_mean": 0.4971,
+        "median_depth_m_mean": 1.116,
+        "timing_s": {
+          "export": 30.16
+        }
+      }
+    },
+    "gpu": "Tesla T4, 15360 MiB, 580.82.07"
+  },
+  "mvs_valid_fraction_per_frame": {
+    "mean": 0.4971,
+    "median": 0.5081,
+    "p10": 0.0809,
+    "frames_below_10pct": 39
+  },
+  "compare_lidar": {
+    "mvs_run": "outputs/mvs_known_pose_001",
+    "depth_source": "colmap_patch_match_geometric",
+    "reference": "ARKit LiDAR lowres_depth, confidence >= 2, 0.1-4.0 m",
+    "frames_compared": 348,
+    "skipped": {
+      "no_lidar_frame": 0
+    },
+    "max_time_gap_s": 0.0,
+    "coverage": 0.5,
+    "all_pixels": {
+      "pixels": 8017734,
+      "abs_error_mean_m": 0.0529,
+      "abs_error_median_m": 0.025,
+      "abs_error_p90_m": 0.124,
+      "signed_error_median_m": -0.003,
+      "within_2cm": 0.4191,
+      "within_5cm": 0.7093,
+      "within_10cm": 0.8609
+    },
+    "abs_rel_error_median": 0.023,
+    "per_frame_abs_error_median_m": {
+      "median": 0.026,
+      "p90": 0.1093,
+      "worst": [
+        {
+          "name": "47333462_57354.187.png",
+          "coverage": 0.0001,
+          "abs_error_median_m": 0.4515
+        },
+        {
+          "name": "47333462_57354.287.png",
+          "coverage": 0.0001,
+          "abs_error_median_m": 0.439
+        },
+        {
+          "name": "47333462_57353.288.png",
+          "coverage": 0.0,
+          "abs_error_median_m": 0.394
+        },
+        {
+          "name": "47333462_57353.188.png",
+          "coverage": 0.0,
+          "abs_error_median_m": 0.253
+        },
+        {
+          "name": "47333462_57353.088.png",
+          "coverage": 0.0,
+          "abs_error_median_m": 0.252
+        }
+      ]
+    }
+  },
+  "tsdf_runs": {
+    "tsdf_mvs_001": {
+      "depth_source": "frames_manifest",
+      "frames_manifest": "outputs/mvs_known_pose_001/export/frames.json",
+      "frames_integrated": 358,
+      "valid_depth_fraction_mean": 0.497,
+      "mesh": {
+        "vertices": 200225,
+        "triangles": 308162,
+        "bbox_min": [
+          -0.23,
+          -2.61,
+          -1.61
+        ],
+        "bbox_max": [
+          7.1158,
+          3.35,
+          2.51
+        ],
+        "bbox_extent_m": [
+          7.3458,
+          5.96,
+          4.12
+        ]
+      },
+      "timing_s": {
+        "integrate": 5.72,
+        "total": 6.17
+      },
+      "compare_arkit": {
+        "distance": "sampled point to nearest triangle",
+        "ours_to_arkit": {
+          "mean_m": 0.0465,
+          "median_m": 0.0287,
+          "p90_m": 0.1041,
+          "within_2cm": 0.3743,
+          "within_5cm": 0.7023,
+          "within_10cm": 0.8923
+        },
+        "arkit_to_ours": {
+          "mean_m": 0.3883,
+          "median_m": 0.0731,
+          "p90_m": 1.2897,
+          "within_2cm": 0.2349,
+          "within_5cm": 0.4329,
+          "within_10cm": 0.5505
+        },
+        "chamfer_mean_m": 0.2174,
+        "f_score": {
+          "2cm": {
+            "precision": 0.3743,
+            "recall": 0.2349,
+            "f_score": 0.2886
+          },
+          "5cm": {
+            "precision": 0.7023,
+            "recall": 0.4329,
+            "f_score": 0.5356
+          },
+          "10cm": {
+            "precision": 0.8923,
+            "recall": 0.5505,
+            "f_score": 0.6809
+          }
+        }
+      }
+    },
+    "tsdf_baseline_002": {
+      "depth_source": null,
+      "frames_manifest": null,
+      "frames_integrated": 596,
+      "valid_depth_fraction_mean": 0.9325,
+      "mesh": {
+        "vertices": 188583,
+        "triangles": 359520,
+        "bbox_min": [
+          -1.1007,
+          -1.0647,
+          -0.6655
+        ],
+        "bbox_max": [
+          6.2054,
+          2.6297,
+          2.13
+        ],
+        "bbox_extent_m": [
+          7.3062,
+          3.6944,
+          2.7955
+        ]
+      },
+      "timing_s": {
+        "integrate": 6.05,
+        "total": 6.56
+      },
+      "compare_arkit": {
+        "distance": "sampled point to nearest triangle",
+        "ours_to_arkit": {
+          "mean_m": 0.0149,
+          "median_m": 0.013,
+          "p90_m": 0.0281,
+          "within_2cm": 0.7469,
+          "within_5cm": 0.9898,
+          "within_10cm": 0.9987
+        },
+        "arkit_to_ours": {
+          "mean_m": 0.066,
+          "median_m": 0.0149,
+          "p90_m": 0.0399,
+          "within_2cm": 0.6447,
+          "within_5cm": 0.9288,
+          "within_10cm": 0.9598
+        },
+        "chamfer_mean_m": 0.0404,
+        "f_score": {
+          "2cm": {
+            "precision": 0.7469,
+            "recall": 0.6447,
+            "f_score": 0.692
+          },
+          "5cm": {
+            "precision": 0.9898,
+            "recall": 0.9288,
+            "f_score": 0.9584
+          },
+          "10cm": {
+            "precision": 0.9987,
+            "recall": 0.9598,
+            "f_score": 0.9789
+          }
+        }
+      }
+    },
+    "check_pose_official_002": {
+      "depth_source": null,
+      "frames_manifest": null,
+      "frames_integrated": 120,
+      "valid_depth_fraction_mean": 0.9338,
+      "mesh": {
+        "vertices": 177296,
+        "triangles": 337156,
+        "bbox_min": [
+          -1.0353,
+          -1.0454,
+          -0.643
+        ],
+        "bbox_max": [
+          6.2054,
+          2.6297,
+          2.11
+        ],
+        "bbox_extent_m": [
+          7.2408,
+          3.6751,
+          2.753
+        ]
+      },
+      "timing_s": {
+        "integrate": 0.94,
+        "total": 1.36
+      },
+      "compare_arkit": {
+        "distance": "sampled point to nearest triangle",
+        "ours_to_arkit": {
+          "mean_m": 0.0145,
+          "median_m": 0.0129,
+          "p90_m": 0.028,
+          "within_2cm": 0.7542,
+          "within_5cm": 0.9951,
+          "within_10cm": 0.9999
+        },
+        "arkit_to_ours": {
+          "mean_m": 0.072,
+          "median_m": 0.0158,
+          "p90_m": 0.0521,
+          "within_2cm": 0.6151,
+          "within_5cm": 0.8951,
+          "within_10cm": 0.9426
+        },
+        "chamfer_mean_m": 0.0433,
+        "f_score": {
+          "2cm": {
+            "precision": 0.7542,
+            "recall": 0.6151,
+            "f_score": 0.6776
+          },
+          "5cm": {
+            "precision": 0.9951,
+            "recall": 0.8951,
+            "f_score": 0.9425
+          },
+          "10cm": {
+            "precision": 0.9999,
+            "recall": 0.9426,
+            "f_score": 0.9704
+          }
+        }
+      }
+    },
+    "tsdf_lidar_same_frames_001": {
+      "depth_source": "arkit_lidar",
+      "same_frames_as": "outputs/mvs_known_pose_001/export/frames.json",
+      "frames_at_same_instants": 358,
+      "frames_integrated": 358,
+      "valid_depth_fraction_mean": 0.9113,
+      "mesh": {
+        "vertices": 120525,
+        "triangles": 227945,
+        "bbox_min": [
+          -0.23,
+          -1.0647,
+          -0.6655
+        ],
+        "bbox_max": [
+          6.2054,
+          2.6297,
+          2.13
+        ],
+        "bbox_extent_m": [
+          6.4354,
+          3.6944,
+          2.7955
+        ]
+      },
+      "timing_s": {
+        "integrate": 3.03,
+        "total": 3.34
+      },
+      "compare_arkit": {
+        "distance": "sampled point to nearest triangle",
+        "ours_to_arkit": {
+          "mean_m": 0.0166,
+          "median_m": 0.0137,
+          "p90_m": 0.0325,
+          "within_2cm": 0.6906,
+          "within_5cm": 0.983,
+          "within_10cm": 0.9979
+        },
+        "arkit_to_ours": {
+          "mean_m": 0.355,
+          "median_m": 0.0293,
+          "p90_m": 1.4128,
+          "within_2cm": 0.3859,
+          "within_5cm": 0.6252,
+          "within_10cm": 0.6681
+        },
+        "chamfer_mean_m": 0.1858,
+        "f_score": {
+          "2cm": {
+            "precision": 0.6906,
+            "recall": 0.3859,
+            "f_score": 0.4951
+          },
+          "5cm": {
+            "precision": 0.983,
+            "recall": 0.6252,
+            "f_score": 0.7643
+          },
+          "10cm": {
+            "precision": 0.9979,
+            "recall": 0.6681,
+            "f_score": 0.8004
+          }
+        }
+      }
+    }
+  },
+  "glb_exports": {
+    "tsdf_mvs_001/mesh_web.json": {
+      "input": "outputs/tsdf_mvs_001/mesh.ply",
+      "output": "outputs/tsdf_mvs_001/mesh_web.glb",
+      "triangles_before": 308162,
+      "triangles_after": 299999,
+      "has_vertex_colors": true,
+      "color_space": "linear (converted from sRGB)",
+      "material": "KHR_materials_unlit (fallback: metallic 0, roughness 1)",
+      "up_axis_in": "z",
+      "bytes": 6716156
+    }
+  },
+  "error_location_analysis": {
+    "note": "ad hoc analysis of tsdf_mvs_001/mesh.ply (triangle centroids vs ARKit mesh), 2026-12-16",
+    "connected_pieces": 7706,
+    "largest_piece_triangles": 221756,
+    "share_of_triangles_in_pieces_under_500": 0.164,
+    "triangles_over_10cm_from_arkit": 0.121,
+    "of_those_outside_lidar_room_box": 0.024,
+    "of_those_in_pieces_under_500": 0.511,
+    "within_5cm_all_triangles": 0.685,
+    "within_5cm_pieces_500_or_more": 0.742
+  },
+  "vga_pose_alignment": {
+    "note": "gap from each lowres_wide.traj pose to the nearest vga_wide frame (vga_wide_intrinsics timestamps)",
+    "poses": 596,
+    "with_vga_frame_within_5ms": 358,
+    "within_16.7ms": 519,
+    "within_20ms": 596,
+    "from_about_35.5s": "vga frames sit ~16.4 ms (half a 30 Hz frame) away from every pose until the end (59.5 s)"
+  }
+}

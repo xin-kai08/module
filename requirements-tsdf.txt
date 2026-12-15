@@ -6,3 +6,5 @@ numpy==1.26.4
 trimesh==5.2.5
 pyyaml==6.0.5
 requests==2.34.2
+# 讀圖用 Pillow：Open3D 在 Windows 讀不了路徑含中文的 JPG（run_tsdf.py、compare_depth.py）
+pillow==12.3.0

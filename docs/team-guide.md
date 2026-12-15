@@ -26,7 +26,7 @@ RGB 照片 → 前處理 → SfM：相機參數＋稀疏點雲
 | 增加抽樣密度實驗 | 最大分塊從 62/180 變成 179/360；仍有兩個獨立分塊 |
 | MVS／GLB／3DGS | 尚未實作或驗證 |
 | 上傳網站 | 尚未實作 |
-| RGB-D TSDF 保底線 | `tsdf-baseline` 分支：官方深度＋位姿 → 網格 → GLB → `web/` 檢視頁已完成；雷射真值評估未做。見 [TSDF 階段報告](tsdf-stage.md) |
+| RGB-D TSDF 保底線 | `tsdf-baseline` 分支：官方深度＋位姿 → 網格 → GLB → `web/` 檢視頁已完成；雷射真值評估未做。見 [TSDF 階段報告](tsdf-stage.md)。MVS 深度（vga 照片＋官方位姿，Colab GPU）→ TSDF 也已跑通，F-score@5cm 0.536，見 [MVS 階段報告](mvs-stage.md) |
 
 目前首要問題是窗邊附近的影像無法把兩個分塊接成一致場景。可能原因還需要檢驗，不能把低紋理或模糊直接寫成已確認原因。
 

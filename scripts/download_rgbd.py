@@ -1,7 +1,8 @@
-"""Download the ARKitScenes raw RGB-D assets needed for TSDF fusion.
+"""Download the ARKitScenes raw assets listed in a config (TSDF or MVS).
 
-Unlike prepare_scene.py (RGB only, for SfM), this script fetches the official
-LiDAR depth, confidence, intrinsics, camera trajectory and ARKit mesh.
+Unlike prepare_scene.py (RGB only, for SfM), the default TSDF config fetches the
+official LiDAR depth, confidence, intrinsics, camera trajectory and ARKit mesh;
+configs/mvs_known_pose.yaml fetches the vga_wide images, intrinsics and trajectory.
 Files go to data/raw/<scene>/ and are never overwritten.
 """
 import argparse
@@ -106,9 +107,15 @@ def main():
             print(f'extracted {name}: {written} file(s) written', flush=True)
             record['extracted_to'] = show_path(out_dir)
         records.append(record)
+    # Merge by asset name, so running with another config (e.g. MVS) keeps earlier records.
     manifest = raw_dir / 'rgbd_download_manifest.json'
+    merged = {}
+    if manifest.exists():
+        merged = {r['asset']: r for r in json.loads(manifest.read_text(encoding='utf-8'))['assets']}
+    merged.update({r['asset']: r for r in records})
     manifest.write_text(json.dumps({'scene_id': scene, 'split': cfg['split'],
-                                    'assets': records}, indent=2) + '\n', encoding='utf-8')
+                                    'assets': list(merged.values())}, indent=2) + '\n',
+                        encoding='utf-8')
     print(json.dumps(records, indent=2))
 
 
