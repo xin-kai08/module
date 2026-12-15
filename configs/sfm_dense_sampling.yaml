@@ -1,0 +1,15 @@
+scene_id: '47333462'
+split: Training
+asset: vga_wide
+max_frames: 360
+camera_model: SIMPLE_RADIAL
+camera_mode: SINGLE
+max_image_size: 1600
+max_num_features: 8192
+matching: sequential
+sequential_overlap: 10
+quadratic_overlap: true
+loop_detection: false
+num_threads: 8
+device: cpu
+seed: 0

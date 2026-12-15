@@ -1,0 +1,39 @@
+{
+  "python": "3.10.20 (main, Aug  7 2026, 02:25:15) [Clang 22.1.3 ]",
+  "executable": "/root/module/final/.venv/bin/python",
+  "prefix": "/root/module/final/.venv",
+  "base_prefix": "/root/module/final/.python/cpython-3.10-linux-x86_64-gnu",
+  "isolated": true,
+  "numpy": "1.26.4",
+  "torch": "2.1.2+cu118",
+  "torch_cuda": "11.8",
+  "cuda_available": true,
+  "compiled_architectures": [
+    "sm_50",
+    "sm_60",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_37",
+    "sm_90"
+  ],
+  "tools": {
+    "colmap": null,
+    "nvcc": null,
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "ns-train": null
+  },
+  "gpu": "Tesla V100-PCIE-32GB",
+  "compute_capability": [
+    7,
+    0
+  ],
+  "gpu_result": [
+    0.0,
+    1.0,
+    4.0,
+    9.0
+  ],
+  "gpu_test_passed": true
+}

@@ -1,0 +1,91 @@
+[
+  {
+    "run": "sfm_baseline_001",
+    "status": "completed",
+    "started_utc": "2026-12-15T05:49:33.451528+00:00",
+    "input_images": 180,
+    "verified_pairs": 481,
+    "features": {
+      "min": 55,
+      "max": 2102,
+      "mean": 804.7388888888889
+    },
+    "models": [
+      {
+        "id": 0,
+        "registered_images": 62,
+        "points3D": 5222,
+        "mean_reprojection_error_px": 0.4706496496465223,
+        "mean_track_length": 5.131175794714669
+      },
+      {
+        "id": 1,
+        "registered_images": 46,
+        "points3D": 2887,
+        "mean_reprojection_error_px": 0.4938143295246816,
+        "mean_track_length": 4.851749220644267
+      },
+      {
+        "id": 2,
+        "registered_images": 19,
+        "points3D": 829,
+        "mean_reprojection_error_px": 0.662962704807501,
+        "mean_track_length": 3.655006031363088
+      }
+    ],
+    "best_model_id": 0,
+    "registration_ratio": 0.34444444444444444,
+    "timings_seconds": {
+      "extraction": 12.95491487160325,
+      "matching": 27.99679123982787,
+      "mapping": 43.669127237051725,
+      "total": 84.98438437841833
+    }
+  },
+  {
+    "run": "sfm_dense_002",
+    "status": "interrupted",
+    "started_utc": "2026-12-15T05:51:50.239140+00:00",
+    "input_images": 360,
+    "timings_seconds": {},
+    "exit_code": 143,
+    "interruption": "SIGTERM during matching; cause unknown; no cgroup OOM events observed"
+  },
+  {
+    "run": "sfm_dense_003",
+    "status": "completed",
+    "started_utc": "2026-12-15T05:53:41.448316+00:00",
+    "input_images": 360,
+    "verified_pairs": 1306,
+    "features": {
+      "min": 35,
+      "max": 2203,
+      "mean": 792.775
+    },
+    "models": [
+      {
+        "id": 0,
+        "registered_images": 179,
+        "points3D": 11400,
+        "mean_reprojection_error_px": 0.4728341571184297,
+        "mean_track_length": 8.078508771929824
+      },
+      {
+        "id": 1,
+        "registered_images": 148,
+        "points3D": 9562,
+        "mean_reprojection_error_px": 0.5374812723691266,
+        "mean_track_length": 6.06797741058356
+      }
+    ],
+    "best_model_id": 0,
+    "registration_ratio": 0.49722222222222223,
+    "timings_seconds": {
+      "extraction": 0.17498032934963703,
+      "matching": 13.693425675854087,
+      "mapping": 124.90079033188522,
+      "total": 139.57548893988132
+    },
+    "database_reused_from": "outputs/sfm_dense_002/database.db"
+  }
+]

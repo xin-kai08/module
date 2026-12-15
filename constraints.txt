@@ -1,0 +1,4 @@
+torch==2.1.2+cu118
+torchvision==0.16.2+cu118
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
