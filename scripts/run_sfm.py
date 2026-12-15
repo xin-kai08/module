@@ -13,6 +13,8 @@ import numpy as np
 import pycolmap
 import yaml
 
+from sfm_pairs import add_subset_matches, cache_compatible
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -28,8 +30,10 @@ def main():
                         help='Reuse a previous run database with identical config and input frames')
     args = parser.parse_args()
     cfg = yaml.safe_load(args.config.read_text())
-    if (cfg['device'], cfg['camera_mode'], cfg['matching']) != ('cpu', 'SINGLE', 'sequential'):
-        raise ValueError('This baseline supports CPU, SINGLE camera, sequential matching only')
+    if cfg['device'] != 'cpu' or cfg['camera_mode'] != 'SINGLE' or cfg['matching'] not in {
+        'sequential', 'sequential_plus_subset_exhaustive'
+    }:
+        raise ValueError('Supported: CPU, SINGLE camera, sequential matching with optional subset supplement')
     prepared = ROOT/'data/prepared'/f'{cfg["scene_id"]}_{cfg["asset"]}_{cfg["max_frames"]}'
     manifest = json.loads((prepared/'manifest.json').read_text())
     if Path(args.run_name).name != args.run_name:
@@ -46,20 +50,24 @@ def main():
               'used_provided_poses': False, 'timings_seconds': {}}
     write_json(output/'report.json', report)
     database = output/'database.db'
-    if args.reuse_database:
-        previous_dir = args.reuse_database.resolve().parent
-        previous_manifest = json.loads((previous_dir/'input_manifest.json').read_text())
-        previous_cfg = yaml.safe_load((previous_dir/'config.yaml').read_text())
-        if previous_manifest != manifest or previous_cfg != cfg:
-            raise ValueError('Cannot reuse database with different inputs or configuration')
-        with sqlite3.connect(args.reuse_database) as source, sqlite3.connect(database) as destination:
-            if source.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
-                raise ValueError('Source database integrity check failed')
-            source.backup(destination)
-        report['database_reused_from'] = str(args.reuse_database)
     image_dir = prepared/'images'
     start = time.monotonic()
     try:
+        if args.reuse_database:
+            previous_dir = args.reuse_database.resolve().parent
+            previous_manifest = json.loads((previous_dir/'input_manifest.json').read_text())
+            previous_cfg = yaml.safe_load((previous_dir/'config.yaml').read_text())
+            previous_report = json.loads((previous_dir/'report.json').read_text())
+            if previous_manifest != manifest or not cache_compatible(previous_cfg, cfg):
+                raise ValueError('Cannot reuse database with changed inputs, features or baseline options')
+            if previous_report['pycolmap_version'] != pycolmap.__version__:
+                raise ValueError('Cannot reuse database from a different PyCOLMAP version')
+            with sqlite3.connect(f'file:{args.reuse_database.resolve()}?mode=ro', uri=True) as source:
+                with sqlite3.connect(database) as destination:
+                    if source.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
+                        raise ValueError('Source database integrity check failed')
+                    source.backup(destination)
+            report['database_reused_from'] = str(args.reuse_database)
         pycolmap.set_random_seed(cfg['seed'])
         extraction = pycolmap.SiftExtractionOptions()
         extraction.num_threads = cfg['num_threads']
@@ -91,6 +99,12 @@ def main():
         pycolmap.match_sequential(str(database), sift_options=matching,
                                  matching_options=pairs, device=pycolmap.Device.cpu)
         report['timings_seconds']['matching'] = time.monotonic()-stage
+        if cfg['matching'] == 'sequential_plus_subset_exhaustive':
+            report['stage'] = 'supplemental_matching'
+            write_json(output/'report.json', report)
+            report['supplemental_matching'] = add_subset_matches(database, manifest, cfg, matching)
+            report['timings_seconds']['supplemental_matching'] = report['supplemental_matching']['elapsed_seconds']
+            write_json(output/'report.json', report)
         report['stage'] = 'mapping'
         with sqlite3.connect(database) as con:
             feature_counts = [row[0] for row in con.execute('SELECT rows FROM keypoints')]
