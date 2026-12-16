@@ -3,6 +3,15 @@
 目標：上傳多視角 RGB 照片，估計相機位置，分別產生可整合的網格與供展示的 3DGS。
 開發資料先使用 ARKitScenes 的 RGB；自拍資料作完整應用驗收。
 
+## 共同流程與 Agent 接手
+
+- [固定流程、目前進度、接口與下一階段](docs/project-plan.md)
+- [Agent 接手、PR 登記與人工合併規範](docs/agent-handoff.md)
+- [工作登記入口與本組員下一步](docs/work-register.md)
+- [本次文件交付](docs/collaboration-stage.md)
+
+三位組員不固定分工，接手者需遵守階段接口並公開工作登記。**Agent 只能提交／更新 PR，合併 main 由組員本人操作。** 目前先確定共同基準，下一項實驗合併後再由使用者選定。
+
 ## 執行完整重建
 
 [RGB 重建與網頁 API 串接說明](docs/reconstruction-api.md) 包含環境、命令列與上傳範例。需要 Linux、Python 3.10 和支援 CUDA 11.8 的 NVIDIA GPU，影片輸出需要 ffmpeg。
