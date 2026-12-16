@@ -11,9 +11,13 @@ from .texture import textured_glb
 from .train import C0
 
 
-def bundle(root):
+def bundle(root, kind="all"):
+    if kind not in ("all", "mesh", "gaussians"):
+        raise ValueError("Unsupported export kind")
+    texture = textured_glb(root) if kind in ("all", "mesh") else None
+    if kind == "mesh":
+        return dict(files=["scene.glb"], texture=texture)
     folder = root
-    textured_glb(root)
     p = torch.load(root / "params.pt", map_location="cpu", weights_only=True)
     n = len(p["means"])
     dc, rest = p["sh0"][:, 0], p["shN"]
@@ -68,7 +72,7 @@ def bundle(root):
     sh = np.full((-(-n // 341) * 341, 48), 128, "u1")
     sh[:n, :45] = np.clip(np.round(values / sh_range * 127) + 128, 1, 255)
     cams = json.loads((folder / "cameras.json").read_text())
-    mesh = np.load(folder / "mesh.npz")
+    mesh = np.load(folder / "mesh.npz") if kind == "all" else dict(vertices=np.empty((0,3), "<f4"), faces=np.empty((0,3), "<u4"), colors=np.empty((0,3), "u1"))
 
     def enc(x):
         return base64.b64encode(x.tobytes()).decode()
@@ -165,3 +169,4 @@ def bundle(root):
         code = proc.wait()
     if code:
         raise RuntimeError("FFmpeg encoding failed")
+    return dict(files=["viewer.html", "scene.ply", "preview.jpg", "tour.mp4"] + (["scene.glb"] if kind == "all" else []), texture=texture)

@@ -13,7 +13,7 @@ footer{color:#b0c5c7;padding-top:0;font-size:13px}input{accent-color:#8ad9be}#pa
 <button id="prev">上一張</button><button id="next">下一張</button><select id="pose" aria-label="拍攝相機"></select><button id="reset">回到相機 R</button></header>
 <main><canvas width="WIDTH" height="HEIGHT"></canvas></main>
 <nav>拍攝路徑 <input id="path" type="range" min="0" aria-label="拍攝路徑"><label><input type="checkbox" id="guard" checked>網格避障</label><label><input type="checkbox" id="range" checked>限制在拍攝範圍</label><label>畫質 <select id="quality"><option value="1920">高</option><option value="1280">中</option><option value="640">省電</option></select></label><span id="status"></span></nav>
-<footer>拖曳轉頭 · 滾輪縮放 · WASD 移動 · Q / E 升降 · Shift 加速 · 網格缺口無法避障</footer>
+<footer>拖曳轉頭 · 滾輪縮放 · WASD 移動 · Q / E 升降 · Shift 加速 · 網格缺口無法避障 · SfM 相對尺度，未校準公尺／垂直方向</footer>
 <script>
 
 const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{alpha:false}),pose=document.querySelector('#pose');
@@ -70,6 +70,7 @@ const add=(a,b,t)=>a.map((x,i)=>x+t*b[i]),dot=(a,b)=>a.reduce((r,x,i)=>r+x*b[i],
 
 const $=id=>document.getElementById(id), decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const verts=new Float32Array(decode('MESH_vertices').buffer),faces=new Uint32Array(decode('MESH_faces').buffer),colors=decode('MESH_colors');
+if(!faces.length){$('mesh').disabled=true;$('mesh').textContent='無 TSDF 網格';$('guard').checked=false;$('guard').disabled=true;}
 const mp=gl.createProgram(),vao=gl.createVertexArray();
 gl.bindVertexArray(vao);
 for(const [type,src] of [[gl.VERTEX_SHADER,`layout(location=0) in vec3 p;layout(location=1) in vec3 c;uniform mat3 V;uniform vec3 eye;uniform float zoom;out vec3 col;

@@ -28,9 +28,10 @@ def depth_maps(out, stats, progress, held_out=lambda i: i % 8 == 0, stereo=None)
     cams = []
     points = {j: p.xyz for j, p in rec.points3D.items()}
     values = []
-    for i, im in enumerate(sorted(rec.images.values(), key=lambda x: x.name)):
+    selected = set(stats.get('image_names', [im.name for im in rec.images.values() if im.has_pose]))
+    for i, im in enumerate(sorted((im for im in rec.images.values() if im.name in selected), key=lambda x: x.name)):
         t = im.cam_from_world.matrix()
-        pts = np.asarray([points[p.point3D_id] for p in im.points2D if p.has_point3D()])
+        pts = np.asarray([points[p.point3D_id] for p in im.points2D if p.has_point3D()]).reshape(-1, 3)
         z = pts @ t[2, :3] + t[2, 3]
         values.extend(z[z > 0])
         img = cv2.remap(
