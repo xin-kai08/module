@@ -113,6 +113,7 @@ python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
 - [分塊診斷與補配對](docs/sfm-bridge-stage.md)：同樣 360 張照片，檢驗額外配對與接合線索。
 - [技術理解筆記](docs/learning-notes.md)：整理討論後的概念，供組員查閱。
 - [每階段交付範本](docs/stage-template.md)：後續沿用同一格式，避免保存整份聊天紀錄。
+- [RGB-D TSDF 保底線](docs/tsdf-stage.md)：官方 LiDAR 深度＋位姿 → TSDF 網格 → GLB → 網頁瀏覽。
 
 目前已串接 RGB、SfM、MVS、TSDF、3DGS 和離線 Viewer。以下 360 張照片等舊紀錄僅供對照。
 
@@ -120,6 +121,12 @@ python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
 
 上圖是 PCA 二維投影示意，橘色為相機中心；只顯示最大分塊，並在 PNG 中隱藏最遠 2% 點以便閱讀。
 它不是完整房間、網格或 3DGS，尺度也未校正。使用 ARKitScenes RGB 建立，資料來源見階段報告。
+
+**RGB-D 保底線：同場景以官方 LiDAR 深度與位姿完成 TSDF 網格（596 張影格、359,520 面），未對齊下與 ARKit 網格 F-score@5cm 0.958（點到網格面距離）；已輸出 GLB 與網頁檢視。雷射真值評估尚未進行。** 詳見 [TSDF 階段報告](docs/tsdf-stage.md)。
+
+![TSDF 保底網格在網頁檢視頁的畫面](docs/assets/tsdf_baseline_002.jpg)
+
+**MVS（只用 RGB 算深度）：同場景 vga 照片＋官方位姿在 Colab T4 跑完 PatchMatch，358 張深度圖和 LiDAR 比中位數誤差 2.5 cm、涵蓋 50% 像素；融合成網格後 F-score@5cm 0.536（相同時刻的 LiDAR 為 0.764）。目前只用到掃描前 60%。** 詳見 [MVS 階段報告](docs/mvs-stage.md)。
 
 ## 使用專案環境（第一階段 SfM）
 
@@ -175,6 +182,44 @@ python scripts/view_sfm.py outputs/my_sfm_001
 最大分塊只是按註冊照片數選出的預覽對象，各分塊座標與尺度獨立，不能直接拼在一起。
 這些成果是稀疏點雲，不是完整房間網格，也沒有公尺尺度。
 實驗結論、比較與後續工作見 [SfM 階段紀錄](docs/sfm-stage.md)。
+
+## RGB-D TSDF 保底線（只需 CPU，Windows／Linux 皆可）
+
+請另建 `.venv-tsdf`，不要裝進 SfM 用的 `.venv`：`requirements-tsdf.txt` 的 `requests` 版本與 Open3D 的相依套件（dash、flask 等）會改動 SfM 環境鎖定的版本。
+
+```bash
+python -m venv .venv-tsdf
+source .venv-tsdf/bin/activate  # Windows：.venv-tsdf\Scripts\activate
+python -m pip install -r requirements-tsdf.txt
+python scripts/download_rgbd.py                           # 約 380 MB；已存在的檔案不重下，中斷的解壓會補齊
+python scripts/run_tsdf.py --run-name tsdf_baseline_002   # 約 20 秒
+python scripts/compare_to_arkit.py --run outputs/tsdf_baseline_002
+python scripts/export_glb.py --input outputs/tsdf_baseline_002/mesh.ply --output outputs/tsdf_baseline_002/mesh_web.glb --up-axis z
+python scripts/export_glb.py --input data/raw/47333462/47333462_3dod_mesh.ply --output outputs/tsdf_baseline_002/arkit_mesh_web.glb --up-axis z
+python -m http.server 8765                                # 開 http://localhost:8765/web/
+```
+
+`open3d` 需固定 0.19.0（0.20.0 的 TSDF 會產出空網格）。`frames.json` 內有每張影格的 RGB／深度檔路徑、內參與 camera→world 位姿（OpenCV 慣例），可供 3DGS 使用。
+網頁要顯示的模型列在 `web/models.json`，路徑相對於 `web/`；run 名稱改了就要同步修改，否則網頁會顯示「模型載入失敗」。
+
+## MVS 深度圖（只用 RGB；PatchMatch 需要 CUDA，可用 Colab）
+
+手機照片沒有深度，所以改用 COLMAP PatchMatch 從多張照片算深度，再丟進同一套 TSDF。
+目前先用同場景的 vga_wide 照片（640x480，358 張）＋官方位姿（固定不動、公尺尺度），算深度時不讀 LiDAR；之後換成 SfM 的位姿即可接手機照片。
+
+1. 在 Colab 開 `notebooks/mvs_known_pose_colab.ipynb`，執行階段選 T4 GPU，全部執行，下載 `mvs_known_pose_001.zip`。
+2. 把 zip 解壓到專案根目錄（得到 `outputs/mvs_known_pose_001/export/`），然後：
+
+```bash
+python scripts/compare_depth.py --mvs-run outputs/mvs_known_pose_001      # 和同一時刻的 LiDAR 深度比較
+python scripts/run_tsdf.py --frames-manifest outputs/mvs_known_pose_001/export/frames.json --run-name tsdf_mvs_001
+python scripts/compare_to_arkit.py --run outputs/tsdf_mvs_001
+# 公平對照：LiDAR 只用和 MVS 相同的時刻
+python scripts/run_tsdf.py --run-name tsdf_lidar_same_frames_001 --same-frames-as outputs/mvs_known_pose_001/export/frames.json
+```
+
+有 GPU 的 Linux 機器可直接 `pip install pycolmap-cuda12==4.2.1` 後執行 `python scripts/run_mvs.py --run-name <名稱>`。
+筆記本內嵌 `run_mvs.py` 等檔案的副本，改過這些檔案要重跑 `python scripts/build_mvs_notebook.py`。
 
 ## 環境決策與紀錄
 

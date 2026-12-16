@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>室內 3D 重建檢視</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, "Microsoft JhengHei", sans-serif; }
+  body { margin: 0; padding: 16px; background: Canvas; color: CanvasText; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.note { margin: 0 0 16px; opacity: .75; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  figure { margin: 0; border: 1px solid color-mix(in srgb, CanvasText 20%, transparent); border-radius: 8px; overflow: hidden; }
+  figcaption { padding: 8px 12px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+  figcaption a { font-size: 13px; }
+  model-viewer { width: 100%; height: 60vh; background: #1e1e1e; }
+  .error { padding: 12px; color: #ffb4a8; background: #3a1d1a; font-size: 14px; }
+  .error code { word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>室內 3D 重建檢視</h1>
+<p class="note">滑鼠拖曳旋轉、滾輪縮放、右鍵平移。模型清單在 <code>web/models.json</code>；請從專案根目錄用 <code>python -m http.server</code> 開啟本頁。</p>
+<div class="grid" id="grid"></div>
+<script type="module">
+  const grid = document.getElementById('grid');
+  function showError(parent, text, path) {
+    const box = document.createElement('div');
+    box.className = 'error';
+    box.append(text + ' ');
+    const code = document.createElement('code');
+    code.textContent = path;
+    box.append(code);
+    parent.append(box);
+  }
+  let models = [];
+  try {
+    const response = await fetch('models.json');
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    models = await response.json();
+  } catch (err) {
+    showError(grid, `讀不到模型清單（${err.message}），請確認是從專案根目錄啟動 http.server：`, 'web/models.json');
+  }
+  for (const m of models) {
+    const fig = document.createElement('figure');
+    const viewer = document.createElement('model-viewer');
+    viewer.addEventListener('error', () => {
+      if (!fig.querySelector('.error')) {
+        showError(fig, '模型載入失敗，請先產生這個檔案或修改 web/models.json：', m.src);
+      }
+    });
+    viewer.setAttribute('src', m.src);
+    viewer.setAttribute('camera-controls', '');
+    viewer.setAttribute('shadow-intensity', '0');
+    viewer.setAttribute('exposure', '1.1');
+    viewer.setAttribute('alt', m.title);
+    const cap = document.createElement('figcaption');
+    const title = document.createElement('span');
+    title.textContent = m.title;
+    const link = document.createElement('a');
+    link.href = m.src;
+    link.textContent = '下載 .glb';
+    link.download = '';
+    cap.append(title, link);
+    fig.append(viewer, cap);
+    grid.append(fig);
+  }
+</script>
+</body>
+</html>

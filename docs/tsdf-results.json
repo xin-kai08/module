@@ -1,0 +1,671 @@
+{
+  "scene_id": "47333462",
+  "config": "configs/tsdf_baseline.yaml",
+  "primary_run": "tsdf_baseline_002",
+  "inputs": [
+    {
+      "asset": "lowres_wide.zip",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Training/47333462/lowres_wide.zip",
+      "bytes": 268393149,
+      "sha256": "c9c51569821a88b3b57f992040dae1993d5fe30d9dbf898faeda693c4f597654",
+      "members": 3611
+    },
+    {
+      "asset": "lowres_depth.zip",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Training/47333462/lowres_depth.zip",
+      "bytes": 88437780,
+      "sha256": "594ca34250a4d7b3d0fd75d97b9af32a2772e60f76578735936a69f899806525",
+      "members": 3610
+    },
+    {
+      "asset": "confidence.zip",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Training/47333462/confidence.zip",
+      "bytes": 3560346,
+      "sha256": "77db6ba3805e09b7f00c19d3875b4b77e4fd8cae267371ac740f4f3f36e8613c",
+      "members": 3610
+    },
+    {
+      "asset": "lowres_wide_intrinsics.zip",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Training/47333462/lowres_wide_intrinsics.zip",
+      "bytes": 738552,
+      "sha256": "aec877f5e0cb7ff489eef533f302dc9e4000c676200ee2fc31aceb9a00f0e9e0",
+      "members": 3611
+    },
+    {
+      "asset": "lowres_wide.traj",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Training/47333462/lowres_wide.traj",
+      "bytes": 59655,
+      "sha256": "353a743efa50c613117b43941aa63d100fe8c2b6d2f18ac59dd8ba4afe5a0ecd"
+    },
+    {
+      "asset": "47333462_3dod_mesh.ply",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Training/47333462/47333462_3dod_mesh.ply",
+      "bytes": 17607687,
+      "sha256": "0b8dbd396211decd558b10f76d7d56f49662ae30ed614561c6dca7f9b5dfaa14"
+    }
+  ],
+  "runs": {
+    "check_pose_official": {
+      "pose_mode": "official",
+      "versions": {
+        "python": "3.10.9",
+        "open3d": "0.20.0",
+        "numpy": "1.26.4",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "frames_available": 3610,
+      "frames_considered": 600,
+      "frames_integrated": 114,
+      "skipped": {
+        "no_pose_within_tolerance": 486
+      },
+      "max_pose_time_gap_s": 0.000491,
+      "valid_depth_fraction_mean": 0.9333,
+      "mesh": {
+        "vertices": 0,
+        "triangles": 0,
+        "bbox_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_extent_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "timing_s": {
+        "integrate": 3.92,
+        "total": 3.99
+      },
+      "code_version": "before review fixes (sampled depth frames before pose pairing)"
+    },
+    "check_pose_inverted": {
+      "pose_mode": "inverted",
+      "versions": {
+        "python": "3.10.9",
+        "open3d": "0.20.0",
+        "numpy": "1.26.4",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "frames_available": 3610,
+      "frames_considered": 600,
+      "frames_integrated": 114,
+      "skipped": {
+        "no_pose_within_tolerance": 486
+      },
+      "max_pose_time_gap_s": 0.000491,
+      "valid_depth_fraction_mean": 0.9333,
+      "mesh": {
+        "vertices": 0,
+        "triangles": 0,
+        "bbox_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_extent_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "timing_s": {
+        "integrate": 0.61,
+        "total": 0.66
+      },
+      "code_version": "before review fixes (sampled depth frames before pose pairing)"
+    },
+    "check_pose_official_o3d019": {
+      "pose_mode": "official",
+      "versions": {
+        "python": "3.10.9",
+        "open3d": "0.19.0",
+        "numpy": "1.26.4",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "frames_available": 3610,
+      "frames_considered": 600,
+      "frames_integrated": 114,
+      "skipped": {
+        "no_pose_within_tolerance": 486
+      },
+      "max_pose_time_gap_s": 0.000491,
+      "valid_depth_fraction_mean": 0.9333,
+      "mesh": {
+        "vertices": 59172,
+        "triangles": 111707,
+        "bbox_min": [
+          -0.23,
+          -0.8843,
+          -0.5943
+        ],
+        "bbox_max": [
+          4.89,
+          2.176,
+          2.0561
+        ],
+        "bbox_extent_m": [
+          5.12,
+          3.0603,
+          2.6505
+        ]
+      },
+      "timing_s": {
+        "integrate": 0.83,
+        "total": 0.98
+      },
+      "code_version": "before review fixes (sampled depth frames before pose pairing)",
+      "compare_arkit": {
+        "alignment": "none (raw world coordinates)",
+        "distance": "sampled point to nearest sampled point",
+        "sample_points_each": 50000,
+        "ours_to_arkit": {
+          "mean_m": 0.0233,
+          "median_m": 0.0221,
+          "p90_m": 0.036,
+          "within_2cm": 0.4071,
+          "within_5cm": 0.9855,
+          "within_10cm": 0.9994
+        },
+        "arkit_to_ours": {
+          "mean_m": 0.5503,
+          "median_m": 0.4098,
+          "p90_m": 1.2763,
+          "within_2cm": 0.2072,
+          "within_5cm": 0.3146,
+          "within_10cm": 0.3544
+        },
+        "chamfer_mean_m": 0.2868,
+        "f_score": {
+          "2cm": {
+            "precision": 0.4071,
+            "recall": 0.2072,
+            "f_score": 0.2746
+          },
+          "5cm": {
+            "precision": 0.9855,
+            "recall": 0.3146,
+            "f_score": 0.4769
+          },
+          "10cm": {
+            "precision": 0.9994,
+            "recall": 0.3544,
+            "f_score": 0.5233
+          }
+        }
+      }
+    },
+    "check_pose_inverted_o3d019": {
+      "pose_mode": "inverted",
+      "versions": {
+        "python": "3.10.9",
+        "open3d": "0.19.0",
+        "numpy": "1.26.4",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "frames_available": 3610,
+      "frames_considered": 600,
+      "frames_integrated": 114,
+      "skipped": {
+        "no_pose_within_tolerance": 486
+      },
+      "max_pose_time_gap_s": 0.000491,
+      "valid_depth_fraction_mean": 0.9333,
+      "mesh": {
+        "vertices": 188033,
+        "triangles": 352164,
+        "bbox_min": [
+          -2.4184,
+          -2.2061,
+          -3.5914
+        ],
+        "bbox_max": [
+          4.3731,
+          0.4522,
+          1.49
+        ],
+        "bbox_extent_m": [
+          6.7915,
+          2.6583,
+          5.0814
+        ]
+      },
+      "timing_s": {
+        "integrate": 0.84,
+        "total": 1.26
+      },
+      "code_version": "before review fixes (sampled depth frames before pose pairing)",
+      "compare_arkit": {
+        "alignment": "none (raw world coordinates)",
+        "distance": "sampled point to nearest sampled point",
+        "sample_points_each": 50000,
+        "ours_to_arkit": {
+          "mean_m": 1.058,
+          "median_m": 1.0179,
+          "p90_m": 2.099,
+          "within_2cm": 0.0087,
+          "within_5cm": 0.0346,
+          "within_10cm": 0.0697
+        },
+        "arkit_to_ours": {
+          "mean_m": 1.4228,
+          "median_m": 1.2238,
+          "p90_m": 2.7213,
+          "within_2cm": 0.0082,
+          "within_5cm": 0.0233,
+          "within_10cm": 0.0456
+        },
+        "chamfer_mean_m": 1.2404,
+        "f_score": {
+          "2cm": {
+            "precision": 0.0087,
+            "recall": 0.0082,
+            "f_score": 0.0084
+          },
+          "5cm": {
+            "precision": 0.0346,
+            "recall": 0.0233,
+            "f_score": 0.0279
+          },
+          "10cm": {
+            "precision": 0.0697,
+            "recall": 0.0456,
+            "f_score": 0.0551
+          }
+        }
+      }
+    },
+    "tsdf_baseline_001": {
+      "pose_mode": "official",
+      "versions": {
+        "python": "3.10.9",
+        "open3d": "0.19.0",
+        "numpy": "1.26.4",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "frames_available": 3610,
+      "frames_considered": 3610,
+      "frames_integrated": 596,
+      "skipped": {
+        "no_pose_within_tolerance": 3014
+      },
+      "max_pose_time_gap_s": 0.0005,
+      "valid_depth_fraction_mean": 0.9325,
+      "mesh": {
+        "vertices": 188583,
+        "triangles": 359520,
+        "bbox_min": [
+          -1.1007,
+          -1.0647,
+          -0.6655
+        ],
+        "bbox_max": [
+          6.2054,
+          2.6297,
+          2.13
+        ],
+        "bbox_extent_m": [
+          7.3062,
+          3.6944,
+          2.7955
+        ]
+      },
+      "timing_s": {
+        "integrate": 18.23,
+        "total": 18.8
+      },
+      "code_version": "before review fixes (sampled depth frames before pose pairing)",
+      "compare_arkit": {
+        "alignment": "none (raw world coordinates)",
+        "distance": "sampled point to nearest sampled point",
+        "sample_points_each": 200000,
+        "ours_to_arkit": {
+          "mean_m": 0.0194,
+          "median_m": 0.0173,
+          "p90_m": 0.0315,
+          "within_2cm": 0.6181,
+          "within_5cm": 0.983,
+          "within_10cm": 0.998
+        },
+        "arkit_to_ours": {
+          "mean_m": 0.0698,
+          "median_m": 0.0184,
+          "p90_m": 0.0431,
+          "within_2cm": 0.5579,
+          "within_5cm": 0.9212,
+          "within_10cm": 0.9588
+        },
+        "chamfer_mean_m": 0.0446,
+        "f_score": {
+          "2cm": {
+            "precision": 0.6181,
+            "recall": 0.5579,
+            "f_score": 0.5865
+          },
+          "5cm": {
+            "precision": 0.983,
+            "recall": 0.9212,
+            "f_score": 0.9511
+          },
+          "10cm": {
+            "precision": 0.998,
+            "recall": 0.9588,
+            "f_score": 0.978
+          }
+        }
+      }
+    },
+    "check_pose_official_002": {
+      "status": "ok",
+      "pose_mode": "official",
+      "max_frames": 120,
+      "versions": {
+        "python": "3.10.9",
+        "open3d": "0.19.0",
+        "numpy": "1.26.4",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "depth_frames_total": 3610,
+      "paired_frames_available": 596,
+      "frames_selected": 120,
+      "frames_integrated": 120,
+      "skipped": {
+        "no_pose_within_tolerance": 3014
+      },
+      "warnings": {},
+      "max_pose_time_gap_s": 0.0005,
+      "valid_depth_fraction_mean": 0.9338,
+      "mesh": {
+        "vertices": 177296,
+        "triangles": 337156,
+        "bbox_min": [
+          -1.0353,
+          -1.0454,
+          -0.643
+        ],
+        "bbox_max": [
+          6.2054,
+          2.6297,
+          2.11
+        ],
+        "bbox_extent_m": [
+          7.2408,
+          3.6751,
+          2.753
+        ]
+      },
+      "timing_s": {
+        "integrate": 0.94,
+        "total": 1.36
+      },
+      "code_version": "after agy review fixes (pair poses first, then sample)",
+      "compare_arkit": {
+        "alignment": "none (raw world coordinates)",
+        "distance": "sampled point to nearest triangle",
+        "sample_points_each": 200000,
+        "ours_to_arkit": {
+          "mean_m": 0.0145,
+          "median_m": 0.0129,
+          "p90_m": 0.028,
+          "within_2cm": 0.7542,
+          "within_5cm": 0.9951,
+          "within_10cm": 0.9999
+        },
+        "arkit_to_ours": {
+          "mean_m": 0.072,
+          "median_m": 0.0158,
+          "p90_m": 0.0521,
+          "within_2cm": 0.6151,
+          "within_5cm": 0.8951,
+          "within_10cm": 0.9426
+        },
+        "chamfer_mean_m": 0.0433,
+        "f_score": {
+          "2cm": {
+            "precision": 0.7542,
+            "recall": 0.6151,
+            "f_score": 0.6776
+          },
+          "5cm": {
+            "precision": 0.9951,
+            "recall": 0.8951,
+            "f_score": 0.9425
+          },
+          "10cm": {
+            "precision": 0.9999,
+            "recall": 0.9426,
+            "f_score": 0.9704
+          }
+        }
+      }
+    },
+    "check_pose_inverted_002": {
+      "status": "ok",
+      "pose_mode": "inverted",
+      "max_frames": 120,
+      "versions": {
+        "python": "3.10.9",
+        "open3d": "0.19.0",
+        "numpy": "1.26.4",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "depth_frames_total": 3610,
+      "paired_frames_available": 596,
+      "frames_selected": 120,
+      "frames_integrated": 120,
+      "skipped": {
+        "no_pose_within_tolerance": 3014
+      },
+      "warnings": {},
+      "max_pose_time_gap_s": 0.0005,
+      "valid_depth_fraction_mean": 0.9338,
+      "mesh": {
+        "vertices": 559544,
+        "triangles": 1025753,
+        "bbox_min": [
+          -4.69,
+          -2.2061,
+          -4.11
+        ],
+        "bbox_max": [
+          4.3628,
+          2.1154,
+          1.83
+        ],
+        "bbox_extent_m": [
+          9.0528,
+          4.3215,
+          5.94
+        ]
+      },
+      "timing_s": {
+        "integrate": 1.11,
+        "total": 2.45
+      },
+      "code_version": "after agy review fixes (pair poses first, then sample)",
+      "compare_arkit": {
+        "alignment": "none (raw world coordinates)",
+        "distance": "sampled point to nearest triangle",
+        "sample_points_each": 200000,
+        "ours_to_arkit": {
+          "mean_m": 1.4729,
+          "median_m": 1.3606,
+          "p90_m": 2.8323,
+          "within_2cm": 0.0085,
+          "within_5cm": 0.0229,
+          "within_10cm": 0.0486
+        },
+        "arkit_to_ours": {
+          "mean_m": 1.1732,
+          "median_m": 0.9473,
+          "p90_m": 2.4622,
+          "within_2cm": 0.0167,
+          "within_5cm": 0.0481,
+          "within_10cm": 0.099
+        },
+        "chamfer_mean_m": 1.323,
+        "f_score": {
+          "2cm": {
+            "precision": 0.0085,
+            "recall": 0.0167,
+            "f_score": 0.0113
+          },
+          "5cm": {
+            "precision": 0.0229,
+            "recall": 0.0481,
+            "f_score": 0.031
+          },
+          "10cm": {
+            "precision": 0.0486,
+            "recall": 0.099,
+            "f_score": 0.0652
+          }
+        }
+      }
+    },
+    "tsdf_baseline_002": {
+      "status": "ok",
+      "pose_mode": "official",
+      "max_frames": 0,
+      "versions": {
+        "python": "3.10.9",
+        "open3d": "0.19.0",
+        "numpy": "1.26.4",
+        "platform": "Windows-10-10.0.26300-SP0"
+      },
+      "depth_frames_total": 3610,
+      "paired_frames_available": 596,
+      "frames_selected": 596,
+      "frames_integrated": 596,
+      "skipped": {
+        "no_pose_within_tolerance": 3014
+      },
+      "warnings": {},
+      "max_pose_time_gap_s": 0.0005,
+      "valid_depth_fraction_mean": 0.9325,
+      "mesh": {
+        "vertices": 188583,
+        "triangles": 359520,
+        "bbox_min": [
+          -1.1007,
+          -1.0647,
+          -0.6655
+        ],
+        "bbox_max": [
+          6.2054,
+          2.6297,
+          2.13
+        ],
+        "bbox_extent_m": [
+          7.3062,
+          3.6944,
+          2.7955
+        ]
+      },
+      "timing_s": {
+        "integrate": 6.05,
+        "total": 6.56
+      },
+      "code_version": "after agy review fixes (pair poses first, then sample)",
+      "compare_arkit": {
+        "alignment": "none (raw world coordinates)",
+        "distance": "sampled point to nearest triangle",
+        "sample_points_each": 200000,
+        "ours_to_arkit": {
+          "mean_m": 0.0149,
+          "median_m": 0.013,
+          "p90_m": 0.0281,
+          "within_2cm": 0.7469,
+          "within_5cm": 0.9898,
+          "within_10cm": 0.9987
+        },
+        "arkit_to_ours": {
+          "mean_m": 0.066,
+          "median_m": 0.0149,
+          "p90_m": 0.0399,
+          "within_2cm": 0.6447,
+          "within_5cm": 0.9288,
+          "within_10cm": 0.9598
+        },
+        "chamfer_mean_m": 0.0404,
+        "f_score": {
+          "2cm": {
+            "precision": 0.7469,
+            "recall": 0.6447,
+            "f_score": 0.692
+          },
+          "5cm": {
+            "precision": 0.9898,
+            "recall": 0.9288,
+            "f_score": 0.9584
+          },
+          "10cm": {
+            "precision": 0.9987,
+            "recall": 0.9598,
+            "f_score": 0.9789
+          }
+        }
+      }
+    }
+  },
+  "glb_exports": {
+    "arkit_mesh_47333462/arkit_mesh_web.json": {
+      "input": "data\\raw\\47333462\\47333462_3dod_mesh.ply",
+      "output": "outputs\\arkit_mesh_47333462\\arkit_mesh_web.glb",
+      "triangles_before": 813586,
+      "triangles_after": 299999,
+      "has_vertex_colors": true,
+      "up_axis_in": "z",
+      "bytes": 6295188
+    },
+    "tsdf_baseline_001/mesh_web.json": {
+      "input": "outputs\\tsdf_baseline_001\\mesh.ply",
+      "output": "outputs\\tsdf_baseline_001\\mesh_web.glb",
+      "triangles_before": 359520,
+      "triangles_after": 300000,
+      "has_vertex_colors": true,
+      "up_axis_in": "z",
+      "bytes": 6130140
+    },
+    "tsdf_baseline_002/arkit_mesh_web.json": {
+      "input": "data/raw/47333462/47333462_3dod_mesh.ply",
+      "output": "outputs/tsdf_baseline_002/arkit_mesh_web.glb",
+      "triangles_before": 813586,
+      "triangles_after": 299999,
+      "has_vertex_colors": true,
+      "color_space": "linear (converted from sRGB)",
+      "material": "KHR_materials_unlit (fallback: metallic 0, roughness 1)",
+      "up_axis_in": "z",
+      "bytes": 6295424
+    },
+    "tsdf_baseline_002/mesh_web.json": {
+      "input": "outputs/tsdf_baseline_002/mesh.ply",
+      "output": "outputs/tsdf_baseline_002/mesh_web.glb",
+      "triangles_before": 359520,
+      "triangles_after": 300000,
+      "has_vertex_colors": true,
+      "color_space": "linear (converted from sRGB)",
+      "material": "KHR_materials_unlit (fallback: metallic 0, roughness 1)",
+      "up_axis_in": "z",
+      "bytes": 6130376
+    }
+  },
+  "color_check": {
+    "input_srgb": 128,
+    "rendered_before_fix": 178,
+    "rendered_after_fix": 128,
+    "viewer": "model-viewer 4.0.0 (web/index.html), center pixel of a flat gray patch"
+  }
+}

@@ -1,0 +1,20 @@
+scene_id: '47333462'
+split: Training
+# 官方 raw 資產：低解析 RGB 與 LiDAR 深度已對齊（同為 256x192），內參與位姿屬於 lowres_wide 相機。
+assets:
+  - lowres_wide.zip
+  - lowres_depth.zip
+  - confidence.zip
+  - lowres_wide_intrinsics.zip
+  - lowres_wide.traj
+  - '{scene}_3dod_mesh.ply'
+# 前處理
+pose_time_tolerance_s: 0.005   # 影格與 .traj 時間戳的最大差距
+min_confidence: 2              # ARKit 信心度 0/1/2，只保留 2（高）
+depth_min_m: 0.1
+depth_max_m: 4.0
+frame_stride: 1                # 每幾張取一張
+# TSDF 融合
+voxel_length_m: 0.02
+sdf_trunc_m: 0.08
+# GLB 面數由 export_glb.py 的 --target-triangles 控制（預設 300000）
