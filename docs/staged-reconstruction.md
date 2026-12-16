@@ -1,6 +1,6 @@
 # 分段執行與成果接手
 
-適用 PR #7 的正式 RGB 後端，使用 `.venv-recon`（PyCOLMAP 3.11.1、V100／CUDA 11.8）。完整網頁上傳仍自動跑全部階段；以下為開發者 CLI。官方位姿／毫米深度的研究線另用原工具，不能直接混入此格式。
+適用 PR #8 的正式 RGB 後端，使用 `.venv-recon`（PyCOLMAP 3.11.1、V100／CUDA 11.8）。完整網頁上傳仍自動跑全部階段；以下為開發者 CLI。官方位姿／毫米深度的研究線另用原工具，不能直接混入此格式。
 
 ## 階段與完成條件
 
@@ -83,3 +83,52 @@ PYTHONPATH=. python scripts/check_staged_workspace.py outputs/your-full \
 ```
 
 實際驗證、失敗紀錄與成果位置見 [本階段交付](staged-reconstruction-stage.md)。Agent 只更新 PR，由組員審查合併。
+
+## 資料與驗收工具重現
+
+本輪兩個 RGB-only 資料集可用下列工具取得，照片與 archive hash 會記入 dataset.json。這是本次有界下載工具，未改動舊 SfM baseline 的 prepare_scene.py。下載需要既有 `.venv` 的 requests／Pillow；不需官方深度或位姿。兩份合計約2.6GB；本輪P1已有archive，只有P2是新下載。
+
+```bash
+.venv/bin/python scripts/prepare_staged_data.py --root . --scene 47333462 --split Training
+.venv/bin/python scripts/prepare_staged_data.py --root . --scene 41069021 --split Validation
+```
+
+工具拒絕覆蓋既有 prepared 目錄。輸出為 `data/prepared/<scene>_vga_wide_all/images`；PR #2 原交付的 `_1805/images` 與本工具 `_all/images` 在照片名稱／像素一致時都可用。官方來源與hash見 [資料紀錄](results/staged/datasets.json)。
+
+小型48張案例的像素與原名固定於 [p0-input.json](results/staged/p0-input.json)。下載P1後可從相同archive還原：
+
+```bash
+python - <<'PY'
+import hashlib, json, shutil
+from pathlib import Path
+source = Path('data/prepared/47333462_vga_wide_all/images')
+index = {p.name.split('_', 1)[1]: p for p in source.iterdir()}
+out = Path('data/prepared/p0-48/images')
+out.mkdir(parents=True, exist_ok=False)
+for frame in json.loads(Path('docs/results/staged/p0-input.json').read_text())['frames']:
+    p = index[frame['archive_basename']]
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == frame['sha256']
+    shutil.copy2(p, out / frame['name'])
+PY
+python reconstruct.py --input data/prepared/p0-48/images --output outputs/repro-small --limit 48 --steps 100
+```
+
+GLB與瀏覽器檢查用可選環境，與CUDA隔離；本機實際沿用兩個已有檢查環境，版本見environment.json，沒有宣稱重新建立這個新環境已驗收：
+
+```bash
+python3.10 -m venv .venv-validation
+.venv-validation/bin/pip install -r requirements-validation.txt
+.venv-validation/bin/python -m playwright install --with-deps chromium
+.venv-validation/bin/python scripts/check_artifact_geometry.py outputs/your-full --report outputs/your-glb-report.json
+.venv-validation/bin/python scripts/check_viewer.py outputs/your-full
+.venv-validation/bin/python scripts/check_gs_viewer.py outputs/your-gs-only
+```
+
+本地展示入口不代替原上傳API：
+
+```bash
+python scripts/build_showcase.py --runs outputs/p1-rgb300-v1 outputs/p1-pr2-300-v1 outputs/p2-rgb300-v1 --output outputs/showcase/index.html
+python -m http.server 8765 --bind 127.0.0.1 --directory outputs
+```
+
+VS Code轉送8765，開啟 `http://localhost:8765/showcase/`。模型／RGB不在Git，只有pull程式不會得到展示檔；在本次遠端worktree的outputs可直接使用。換機可用SFTP複製整個完成工作目錄，再以 `--import-workspace` 接手，不用原raw路徑；不必複製虛擬環境。
