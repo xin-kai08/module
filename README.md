@@ -3,6 +3,109 @@
 目標：上傳多視角 RGB 照片，估計相機位置，分別產生可整合的網格與供展示的 3DGS。
 開發資料先使用 ARKitScenes 的 RGB；自拍資料作完整應用驗收。
 
+## 執行完整重建
+
+[RGB 重建與網頁 API 串接說明](docs/reconstruction-api.md) 包含環境、命令列與上傳範例。需要 Linux、Python 3.10 和支援 CUDA 11.8 的 NVIDIA GPU，影片輸出需要 ffmpeg。
+請另建一個環境安裝正式流程的套件，它和下方第一階段 SfM 的 `.venv` 不同：
+
+```bash
+python -m pip install -r requirements-reconstruction.txt
+python reconstruct.py --input data/room/images --output outputs/my_room
+python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+第二行重建一個場景，`--input` 請換成自己的照片資料夾或影片。第三行啟動可上傳照片或影片的測試頁。兩者可以單獨使用。
+
+## 系統流程
+
+使用者上傳照片或影片，後端算出相機位置和 3D 模型，網頁再顯示結果。
+
+```text
+網頁上傳照片／影片
+      │  POST /jobs
+      ▼
+後端排隊，一次處理一個工作                     server.py
+      │
+ 1. 整理影像   抽影格、挑清楚的、去除近似重複     recon/inputs.py
+      │
+ 2. SfM        算出每張照片的位置和稀疏 3D 點     recon/sfm.py
+      │
+ 3. MVS        算出每張照片的深度，過濾不可靠處   recon/geometry.py、recon/stereo.py
+      │
+ 4. TSDF       把深度融合成網格                   recon/geometry.py
+      │
+ 5. 3DGS 訓練  由稠密點開始，學出逼真外觀         recon/train.py
+      │
+ 6. 匯出       貼圖、Viewer、PLY、影片            recon/texture.py、recon/export.py
+      │
+      ▼
+網頁查詢進度，完成後顯示 Viewer 並提供下載
+```
+
+第 1 到 6 步由 `reconstruct.py` 依序執行。網格和 3DGS 使用同一組相機座標，所以位置會對齊。
+
+| 輸出 | 用途 |
+|---|---|
+| `viewer.html` | 可離線開啟的 3D 檢視器，顯示 3DGS，並用網格避免穿牆 |
+| `scene.glb` | 有貼圖的網格，供 Blender、Unity、Three.js 使用 |
+| `scene.ply` | 3DGS 模型，需用支援 3DGS 的軟體開啟 |
+| `preview.jpg`、`tour.mp4` | 縮圖與短片 |
+| `manifest.json` | 定位張數、深度比例、畫質分數等統計 |
+
+目前限制：
+
+- 沒拍到或角度太少的地方會模糊或缺塊，白牆的網格容易有破洞。
+- 尺度是相對值，不是公尺，模型方向也不保證直立。
+- 尚未用真實手機影片測試。
+- API 沒有登入和流量限制，不可直接公開到網際網路。
+
+## 檔案說明
+
+### 正式流程
+
+| 檔案 | 做什麼 |
+|---|---|
+| `server.py` | 網頁 API：接收上傳、排隊、回報進度、提供下載 |
+| `reconstruct.py` | 主程式，依序執行所有步驟；也可直接用命令列執行 |
+| `recon/inputs.py` | 讀取照片或影片，挑選影格並統一尺寸 |
+| `recon/sfm.py` | 特徵擷取、照片配對、相機定位 |
+| `recon/geometry.py` | 影像去畸變、準備深度計算、TSDF 融合成網格 |
+| `recon/stereo.py` | PatchMatch 深度估計與多視角一致性過濾 |
+| `recon/train.py` | 3DGS 訓練與畫質評分 |
+| `recon/texture.py` | 展開 UV、把照片烘焙成貼圖、輸出 GLB |
+| `recon/export.py` | 輸出 PLY、Viewer、縮圖和影片 |
+| `recon/viewer.html` | Viewer 的網頁範本 |
+| `recon/upload.html` | 上傳測試頁，供串接參考，不是正式網站 |
+| `recon/glb.py` | 舊版的頂點色 GLB 匯出，供既有成果補匯出 |
+| `requirements-reconstruction.txt` | 正式流程需要的套件 |
+
+### 測試與實驗
+
+| 檔案 | 做什麼 |
+|---|---|
+| `scripts/check_rgb_upload.py` | 測試影片上傳到完成的整個流程，需先備妥 `data/room/images` |
+| `scripts/check_viewer.py` | 用無頭瀏覽器測試 Viewer 操作，需另裝 Playwright |
+| `scripts/ablation_room.py` | 比較不同 3DGS 訓練設定 |
+| `scripts/ablation_mvs.py` | 深度估計的實驗版本 |
+| `scripts/ablation_mesh.py` | 網格與深度評分 |
+| `scripts/ablation_export.py` | 匯出實驗結果；會讀取本機 `outputs/` 的舊版 Viewer，只有 clone 無法執行 |
+| `scripts/prepare_scene.py`、`run_sfm.py`、`view_sfm.py` | 第一階段的資料準備、SfM 和檢視 |
+| `scripts/sfm_pairs.py`、`diagnose_sfm.py`、`inspect_sfm_gap.py`、`compare_sfm_geometry.py`、`verify_sfm_extension.py`、`view_pair_matches.py` | 第一階段的補配對與分塊診斷 |
+| `scripts/check_environment.py` | 檢查 Python 與 GPU 環境 |
+| `configs/` | 第一階段 SfM 的設定檔 |
+
+### 文件
+
+| 檔案 | 內容 |
+|---|---|
+| `docs/reconstruction-api.md` | **網頁組先看這份**：API、JavaScript 範例、檔案格式、測試結果 |
+| `docs/ablation-room.md` | 各項改動是否有效的實驗報告 |
+| `docs/room-rgb.md`、`docs/v4-room.md` | 較早的客廳與臥室實驗紀錄，其中部分腳本未收錄 |
+| `docs/team-guide.md`、`docs/sfm-stage.md`、`docs/sfm-bridge-stage.md` | 第一階段的導覽與報告 |
+| `docs/learning-notes.md` | 名詞與觀念筆記 |
+
+照片、模型、輸出結果和虛擬環境（`data/`、`outputs/`、`.venv/`）不放進 Git，需另外取得或自行產生。
+
 ## 組員從這裡開始
 
 - [專案快速導覽](docs/team-guide.md)：目標、架構、已完成工作、目前問題及閱讀順序。
@@ -11,14 +114,14 @@
 - [技術理解筆記](docs/learning-notes.md)：整理討論後的概念，供組員查閱。
 - [每階段交付範本](docs/stage-template.md)：後續沿用同一格式，避免保存整份聊天紀錄。
 
-**目前狀態：RGB → SfM 已可執行。補配對候選最大分塊為 189/360，兩塊共用 20 張照片但尚未合併；原 baseline 保留。MVS、GLB、3DGS 及上傳網站尚未完成。**
+目前已串接 RGB、SfM、MVS、TSDF、3DGS 和離線 Viewer。以下 360 張照片等舊紀錄僅供對照。
 
 ![360 張實驗最大分塊的稀疏點雲與相機位置](docs/assets/sfm_dense_003.png)
 
 上圖是 PCA 二維投影示意，橘色為相機中心；只顯示最大分塊，並在 PNG 中隱藏最遠 2% 點以便閱讀。
 它不是完整房間、網格或 3DGS，尺度也未校正。使用 ARKitScenes RGB 建立，資料來源見階段報告。
 
-## 使用專案環境
+## 使用專案環境（第一階段 SfM）
 
 ```bash
 cd /root/module/final
@@ -32,7 +135,7 @@ VS Code 已設定預設 interpreter 為 `${workspaceFolder}/.venv/bin/python`。
 後續 Python 套件一律使用這個環境的 `python -m pip` 安裝。
 `.python/` 放置本專案下載的 Python；`.venv/` 不繼承系統 site-packages。
 
-## 重建環境
+## 重建第一階段環境
 
 ```bash
 UV_PYTHON_INSTALL_DIR="$PWD/.python" UV_CACHE_DIR="$PWD/.cache/uv" uv venv --python 3.10 --seed .venv
@@ -49,7 +152,7 @@ python -m pip check
 ```
 
 已加入 PyCOLMAP 3.11.1（COLMAP 核心的 Python 介面、CPU build），以及離線視覺化用的 Plotly。
-獨立 `colmap` CLI、CUDA 編譯工具和 Nerfstudio/Splatfacto 尚未安裝；MVS、3DGS 未驗證。
+這個環境只用於第一階段 SfM，不含 3DGS 套件；MVS 與 3DGS 請用 `requirements-reconstruction.txt`。
 GPU 基礎測試通過不代表 PyCOLMAP 使用 GPU；本階段 SfM 明確使用 CPU，最多 8 threads。
 
 ## 第一個 SfM baseline
@@ -81,10 +184,4 @@ python scripts/view_sfm.py outputs/my_sfm_001
 - 固定 NumPy 1.26.4，避免舊版 PyTorch 與 NumPy 2 的介面相容問題。
 - 選擇依據：[Nerfstudio 安裝說明](https://docs.nerf.studio/quickstart/installation.html)、[PyTorch 版本說明](https://pytorch.org/get-started/previous-versions/)。
 - 實際驗證結果見 `docs/environment-check.json`；此檔只有環境測試，沒有重建品質數據。
-- 已完成資料下載及 CPU SfM baseline；尚無 MVS 網格、3DGS 訓練或上傳網站。
-
-## 理解檢查
-
-1. 啟用 `.venv` 後，如何確認執行的是哪個 Python？
-2. 為什麼 `nvidia-smi` 看得到 GPU，不代表 PyTorch 一定能運算？
-3. CUDA runtime 與編譯 CUDA 擴充所需的 toolkit 有什麼差別？
+- 初期里程碑完成資料下載及 CPU SfM baseline。

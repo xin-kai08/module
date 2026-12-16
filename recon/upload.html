@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RGB 重建測試</title>
+<style>
+body{margin:4vh auto;width:min(94%,1050px);font:16px system-ui;color:#e4edeb;background:#10191b}
+h1{font-size:24px}button,input::file-selector-button,a{border:none;border-radius:6px;background:#94e7cb;color:#0d2923;font:inherit;padding:8px 14px;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.45}form,nav{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+progress{width:100%;accent-color:#94e7cb}iframe{width:100%;height:73vh;border:none;margin-top:18px}p{line-height:1.7;color:#b3c7c6}
+</style>
+<h1>RGB 室內重建 · 串接測試</h1>
+<p>選擇同一鏡頭、相同比例的 12 至 600 張照片，或一段影片。請按拍攝順序命名，總計限 2 GiB。</p>
+<form><input aria-label="照片或影片" type="file" multiple required accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.webm,.avi,.mkv,.m4v"><button>開始重建</button></form>
+<p id="msg" role="status">等待輸入</p><progress value="0" max="100"></progress><nav></nav>
+<iframe hidden title="互動場景"></iframe>
+<script>
+const $=q=>document.querySelector(q),msg=$('#msg'),btn=$('button');
+const labels={prepare:'準備影像',features:'SIFT 特徵',matching:'照片配對',mapping:'相機定位',mvs:'估計深度',tsdf:'融合網格',training:'訓練 3DGS',export:'匯出',done:'完成'};
+async function request(url,params){const res=await fetch(url,params),data=await res.json();if(!res.ok)throw Error(JSON.stringify(data.detail));return data}
+async function poll(url){
+ btn.disabled=true;
+ try{
+  for(;;){
+   const s=await request(url);
+   if(s.state==='failed')throw Error(s.error);
+   $('progress').value=s.percent;msg.textContent=(labels[s.stage]||'排隊中')+' · '+s.percent+'%';
+   if(s.state==='completed'){
+    const a=s.artifacts,m=await request(a['manifest.json']);
+    msg.textContent+=' · 已定位 '+m.registration.registered+' / '+m.registration.images+' 張 · 有效深度 '+(m.depth.coverage*100).toFixed(1)+'%';
+    for(const [file,label] of [['viewer.html','獨立開啟'],['tour.mp4','影片'],['scene.ply','3DGS'],['scene.glb','下載 GLB'],['mesh.ply','網格'],['manifest.json','實驗數據']]){
+     if(!a[file])continue;const link=document.createElement('a');if(file==='scene.glb')link.download=file;link.href=a[file];link.target='_blank';link.textContent=label;$('nav').append(link)
+    }
+    $('iframe').src=a['viewer.html'];$('iframe').hidden=false;break
+   }
+   await new Promise(resolve=>setTimeout(resolve,2500))
+  }
+ }catch(e){msg.textContent=e.message}finally{btn.disabled=false}
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();btn.disabled=true;$('nav').replaceChildren();$('iframe').hidden=true;$('progress').value=0;msg.textContent='上傳中';
+ try{
+ const body=new FormData();for(const file of $('input').files)body.append('files',file);
+ const job=await request('/jobs',{method:'POST',body});location.hash=job.id;await poll(job.status_url)
+ }catch(e){msg.textContent=e.message;btn.disabled=false}
+};
+if(/^#[a-f0-9]{32}$/.test(location.hash))poll('/jobs/'+location.hash.slice(1));
+</script></html>

@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.1.2+cu118
+gsplat @ https://github.com/nerfstudio-project/gsplat/releases/download/v1.5.3/gsplat-1.5.3%2Bpt21cu118-cp310-cp310-linux_x86_64.whl
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+pillow==12.3.0
+pycolmap==3.11.1
+scikit-image==0.24.0
+scipy==1.15.3
+networkx==3.4.2
+fastapi==0.162.5
+python-multipart==0.0.32
+uvicorn==0.54.0
+httpx==0.29.0
