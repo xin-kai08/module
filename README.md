@@ -24,6 +24,8 @@
 
 **MVS（只用 RGB 算深度）：同場景 vga 照片＋官方位姿在 Colab T4 跑完 PatchMatch，358 張深度圖和 LiDAR 比中位數誤差 2.5 cm、涵蓋 50% 像素；融合成網格後 F-score@5cm 0.536（相同時刻的 LiDAR 為 0.764）。目前只用到掃描前 60%。** 詳見 [MVS 階段報告](docs/mvs-stage.md)。
 
+**只用照片（薪愷 SfM 位姿＋MVS 深度）：577 張涵蓋整段掃描，在 Colab L4 跑 1 小時 51 分；深度和 LiDAR 比中位數誤差 4.0 cm，網格 F-score@5cm 0.457（同位姿的 LiDAR 對照為 0.654）。主要錯誤來自窗戶和電視螢幕的倒影。** 詳見 [MVS 第二階段報告](docs/mvs-rgb1805-stage.md)。
+
 ## 使用專案環境
 
 ```bash
@@ -114,8 +116,33 @@ python scripts/compare_to_arkit.py --run outputs/tsdf_mvs_001
 python scripts/run_tsdf.py --run-name tsdf_lidar_same_frames_001 --same-frames-as outputs/mvs_known_pose_001/export/frames.json
 ```
 
-有 GPU 的 Linux 機器可直接 `pip install pycolmap-cuda12==4.2.1` 後執行 `python scripts/run_mvs.py --run-name <名稱>`。
-筆記本內嵌 `run_mvs.py` 等檔案的副本，改過這些檔案要重跑 `python scripts/build_mvs_notebook.py`。
+**只用 RGB 的版本（薪愷的 SfM 模型 `handoff/rgb1805`）**：位姿和內參都來自 SfM，完全不讀資料集的深度、內參或軌跡；
+1,730 張已定位照片每 3 張取 1 張（577 張），深度單位是 SfM 自己的單位，網格留在 SfM 座標系（和 3DGS 相同）。
+
+1. 在 Colab 開 `notebooks/mvs_rgb1805_colab.ipynb`（執行階段選 L4 或 T4 GPU），全部執行，下載 `mvs_rgb1805_001.zip`。
+2. 解壓到專案根目錄，然後：
+
+```bash
+# 評估用：用官方軌跡的相機中心求 SfM→ARKit 的相似轉換（尺度、旋轉、平移）；重建本身沒用到軌跡
+python scripts/align_to_arkit.py --mvs-run outputs/mvs_rgb1805_001
+python scripts/compare_depth.py --mvs-run outputs/mvs_rgb1805_001 --alignment outputs/mvs_rgb1805_001/alignment.json
+# TSDF 留在 SfM 座標系；--alignment 只提供「每單位幾公尺」，讓 2 cm 體素等設定維持實際大小
+python scripts/run_tsdf.py --frames-manifest outputs/mvs_rgb1805_001/export/frames.json --alignment outputs/mvs_rgb1805_001/alignment.json --run-name tsdf_rgb1805_001
+python scripts/compare_to_arkit.py --run outputs/tsdf_rgb1805_001 --alignment outputs/mvs_rgb1805_001/alignment.json
+python scripts/export_glb.py --input outputs/tsdf_rgb1805_001/mesh.ply --output outputs/tsdf_rgb1805_001/mesh_web.glb --up-axis z --alignment outputs/mvs_rgb1805_001/alignment.json
+# 對照組（評估用，會讀 LiDAR）：同樣的影格和 SfM 位姿，只把深度換成 LiDAR，用來分開位姿誤差和深度誤差
+python scripts/make_lidar_control.py --mvs-run outputs/mvs_rgb1805_001 --alignment outputs/mvs_rgb1805_001/alignment.json --output outputs/control_lidar_sfmpose_001
+python scripts/run_tsdf.py --frames-manifest outputs/control_lidar_sfmpose_001/frames.json --alignment outputs/mvs_rgb1805_001/alignment.json --run-name tsdf_control_lidar_sfmpose_001
+# 誤差位置分析（評估用）：哪些影格、哪些表面離 ARKit 網格很遠
+python scripts/analyze_mvs_errors.py --mvs-run outputs/mvs_rgb1805_001 --control outputs/control_lidar_sfmpose_001 --alignment outputs/mvs_rgb1805_001/alignment.json --mesh outputs/tsdf_rgb1805_001/mesh.ply --output outputs/mvs_rgb1805_001/error_analysis.json
+```
+
+`scripts/subset_manifest.py` 可以依影像編號拿掉一段影格，做 what-if 比較。完整指令見 [MVS 第二階段報告](docs/mvs-rgb1805-stage.md)。
+
+手機自拍的場景沒有官方軌跡，尺度要改用量得到長度的物體（例如桌寬）來定。
+
+有 GPU 的 Linux 機器可直接 `pip install pycolmap-cuda12==4.2.1` 後執行 `python scripts/run_mvs.py --config <設定檔> --run-name <名稱>`。
+筆記本內嵌 `run_mvs.py` 等檔案的副本，改過這些檔案要重跑 `python scripts/build_mvs_notebook.py`（兩本筆記本一起重建）。
 
 ## 環境決策與紀錄
 

@@ -8,6 +8,10 @@
     "src": "../outputs/tsdf_mvs_001/mesh_web.glb"
   },
   {
+    "title": "自製 TSDF 網格（tsdf_rgb1805_001，只用照片：薪愷 SfM 位姿＋MVS 深度）",
+    "src": "../outputs/tsdf_rgb1805_001/mesh_web.glb"
+  },
+  {
     "title": "ARKit 內附網格（對照）",
     "src": "../outputs/tsdf_baseline_002/arkit_mesh_web.glb"
   }

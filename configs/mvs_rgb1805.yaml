@@ -1,0 +1,19 @@
+scene_id: '47333462'
+split: Training
+# MVS 只用 RGB：位姿與內參來自薪愷的 RGB-only SfM 模型（handoff/rgb1805/sparse/0），
+# 不讀資料集的深度、內參或軌跡。深度單位是模型自己的單位（和公尺的比例未知）。
+pose_source: sfm_model
+sfm_model: handoff/rgb1805/sparse/0
+image_dir: data/prepared/47333462_vga_wide_1805/images   # 由 scripts/prepare_scene.py --config configs/sfm_rgb1805.yaml 產生
+expected_registered_images: 1730
+# 影格選擇：在 1,730 張已定位照片中（依檔名排序）每 3 張取 1 張，30 Hz → 約 10 Hz、577 張，
+# 和 LiDAR 保底線的 596 張相當
+frame_stride: 3
+max_frames: 0
+# COLMAP PatchMatch stereo（以下皆為 COLMAP 預設值，和 mvs_known_pose.yaml 相同）
+patch_match:
+  max_image_size: -1           # -1 = 原尺寸
+  window_radius: 5
+  num_iterations: 5
+  geom_consistency: true       # 多視角幾何一致性；輸出 *.geometric.bin
+  filter: true                 # 濾掉不一致的深度

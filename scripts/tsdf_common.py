@@ -85,6 +85,28 @@ def load_traj(path):
     return rows[:, 0], mats
 
 
+def umeyama(src, dst):
+    """Similarity (scale s, rotation R, translation t) minimising |s R src + t - dst|^2 (Umeyama 1991)."""
+    src, dst = np.asarray(src, dtype=float), np.asarray(dst, dtype=float)
+    mu_s, mu_d = src.mean(axis=0), dst.mean(axis=0)
+    xs, xd = src - mu_s, dst - mu_d
+    u, d, vt = np.linalg.svd(xd.T @ xs / len(src))
+    sign = np.eye(3)
+    if np.linalg.det(u) * np.linalg.det(vt) < 0:
+        sign[2, 2] = -1.0
+    rot = u @ sign @ vt
+    scale = float(np.trace(np.diag(d) @ sign) / xs.var(axis=0).sum())
+    return scale, rot, mu_d - scale * rot @ mu_s
+
+
+def load_alignment(path):
+    """(scale, 4x4 similarity matrix) from an alignment.json written by align_to_arkit.py."""
+    import json
+
+    data = json.loads(require_file(path).read_text(encoding='utf-8'))
+    return float(data['scale_m_per_unit']), np.array(data['sim3_matrix'], dtype=float)
+
+
 def read_image(path, rgb=False):
     """Image file as a numpy array (uint16 stays uint16).
 

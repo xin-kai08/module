@@ -7,7 +7,11 @@ first (one depth frame per pose, the closest in time) and only then sub-sampled.
 
 With --frames-manifest the depth comes from another source instead, such as the
 MVS depth maps exported by run_mvs.py: the manifest lists, per frame, an RGB
-image, a uint16 depth PNG in mm, pinhole intrinsics and a 4x4 cam_to_world.
+image, a uint16 depth PNG (value / depth_scale = depth), pinhole intrinsics and a
+4x4 cam_to_world. When the depth and poses are in an SfM model's own unit, the
+mesh stays in that world, and --alignment (align_to_arkit.py) supplies only the
+metres-per-unit scale so the metric settings of the config (voxel size,
+truncation, depth range) keep their physical size.
 
 Outputs in outputs/<run-name>/:
   mesh.ply     colored triangle mesh from Open3D ScalableTSDFVolume
@@ -24,8 +28,10 @@ import numpy as np
 import open3d as o3d
 import yaml
 
-from tsdf_common import (ROOT, cli_path, find_dir, load_traj, nearest, read_image, require_file,
-                         show_path, timestamp_of)
+from tsdf_common import (ROOT, cli_path, find_dir, load_alignment, load_traj, nearest, read_image,
+                         require_file, show_path, timestamp_of)
+
+ARKIT_WORLD = 'ARKitScenes world (Z up), metres'
 
 
 def pair_frames(depth_paths, rgb_dir, traj_ts, intr_ts, tol):
@@ -96,7 +102,10 @@ def manifest_items(manifest_path):
                       'pose_time_gap_s': frame.get('pose_time_gap_s')})
     info = {'manifest_frames': len(items), 'manifest_depth_source': data.get('depth_source'),
             'manifest_pose_source': data.get('pose_source')}
-    return items, Counter(), info
+    units = {'depth_scale': float(data.get('depth_scale', 1000.0)),
+             'depth_unit': data.get('depth_unit', 'metre'),
+             'world_frame': data.get('world_frame', ARKIT_WORLD)}
+    return items, Counter(), info, units
 
 
 def main():
@@ -112,6 +121,10 @@ def main():
     parser.add_argument('--same-frames-as', type=cli_path, default=None,
                         help='a frames.json (e.g. an MVS export): keep only frames within 5 ms of '
                              'its timestamps, for comparisons at the same instants')
+    parser.add_argument('--alignment', type=cli_path, default=None,
+                        help='alignment.json from align_to_arkit.py: its scale (metres per SfM '
+                             'unit) is required for a manifest in SfM units; the mesh stays in '
+                             'the SfM world')
     parser.add_argument('--max-frames', type=int, default=0,
                         help='0 = all paired frames; otherwise uniform over paired frames')
     args = parser.parse_args()
@@ -123,12 +136,24 @@ def main():
     out_dir = ROOT / 'outputs' / args.run_name
     if out_dir.exists():
         raise FileExistsError(f'Refusing to overwrite run: {show_path(out_dir)}')
+    units = {'depth_scale': 1000.0, 'depth_unit': 'metre', 'world_frame': ARKIT_WORLD}
     if args.frames_manifest:
-        items, skipped, source_info = manifest_items(args.frames_manifest)
+        items, skipped, source_info, units = manifest_items(args.frames_manifest)
         depth_source = 'frames_manifest'
     else:
         items, skipped, source_info = arkit_items(cfg, scene, args.pose_mode)
         depth_source = 'arkit_lidar'
+    if units['depth_unit'] == 'metre':
+        if args.alignment:
+            parser.error('--alignment is only for depth in SfM units; this depth is in metres')
+        metres_per_unit, scale_source = 1.0, 'metric depth'
+    elif args.alignment:
+        metres_per_unit, _ = load_alignment(args.alignment)
+        scale_source = f'{show_path(args.alignment)} (fitted to the official camera path)'
+    else:
+        parser.error('This manifest is in SfM units: pass --alignment outputs/<mvs-run>/alignment.json '
+                     'so the voxel size and depth range keep their size in metres')
+    depth_scale = units['depth_scale']
     paired_available = len(items)
     if args.same_frames_as:
         wanted = np.sort([f['timestamp'] for f in json.loads(
@@ -141,12 +166,15 @@ def main():
         idx = np.linspace(0, len(selected) - 1, args.max_frames, dtype=int)
         selected = [selected[i] for i in idx]
 
+    # Metric settings expressed in the world unit (identical values for metric depth).
+    voxel_length = float(cfg['voxel_length_m']) / metres_per_unit
+    sdf_trunc = float(cfg['sdf_trunc_m']) / metres_per_unit
+    depth_min_raw = float(cfg['depth_min_m']) / metres_per_unit * depth_scale
+    depth_max = float(cfg['depth_max_m']) / metres_per_unit
     volume = o3d.pipelines.integration.ScalableTSDFVolume(
-        voxel_length=float(cfg['voxel_length_m']), sdf_trunc=float(cfg['sdf_trunc_m']),
+        voxel_length=voxel_length, sdf_trunc=sdf_trunc,
         color_type=o3d.pipelines.integration.TSDFVolumeColorType.RGB8)
     min_conf = int(cfg['min_confidence'])
-    depth_min_mm = float(cfg['depth_min_m']) * 1000.0
-    depth_max = float(cfg['depth_max_m'])
 
     warnings = Counter()
     frames = []
@@ -168,14 +196,14 @@ def main():
             depth[conf < min_conf] = 0
         elif conf_path is not None:
             warnings['integrated_without_confidence'] += 1
-        depth[depth < depth_min_mm] = 0
-        valid = float(np.count_nonzero((depth > 0) & (depth <= depth_max * 1000.0))) / depth.size
+        depth[depth < depth_min_raw] = 0
+        valid = float(np.count_nonzero((depth > 0) & (depth <= depth_max * depth_scale))) / depth.size
         valid_fractions.append(valid)
 
         world_to_cam = item['world_to_cam']
         cam_to_world = np.linalg.inv(world_to_cam)
         rgbd = o3d.geometry.RGBDImage.create_from_color_and_depth(
-            o3d.geometry.Image(color), o3d.geometry.Image(depth), depth_scale=1000.0,
+            o3d.geometry.Image(color), o3d.geometry.Image(depth), depth_scale=depth_scale,
             depth_trunc=depth_max, convert_rgb_to_intensity=False)
         intrinsic = o3d.camera.PinholeCameraIntrinsic(int(w), int(h), fx, fy, cx, cy)
         volume.integrate(rgbd, intrinsic, world_to_cam)
@@ -204,7 +232,7 @@ def main():
     (out_dir / 'frames.json').write_text(json.dumps({
         'scene_id': scene, 'pose_mode': pose_mode, 'depth_source': depth_source,
         'camera_convention': 'OpenCV pinhole: x right, y down, z forward; '
-                             'cam_to_world maps camera points to ARKitScenes world (Z up)',
+                             'cam_to_world maps camera points to ' + units['world_frame'],
         'frames': frames}, indent=1) + '\n', encoding='utf-8')
 
     centers = np.array([f['cam_to_world'] for f in frames])[:, :3, 3]
@@ -213,13 +241,20 @@ def main():
         bbox = mesh.get_axis_aligned_bounding_box()
         mesh_stats.update({'bbox_min': np.round(bbox.min_bound, 4).tolist(),
                            'bbox_max': np.round(bbox.max_bound, 4).tolist(),
-                           'bbox_extent_m': np.round(bbox.get_extent(), 4).tolist()})
+                           'bbox_extent_m': np.round(bbox.get_extent() * metres_per_unit, 4).tolist()})
+        if metres_per_unit != 1.0:
+            mesh_stats['bbox_extent_units'] = np.round(bbox.get_extent(), 4).tolist()
     gaps = [f['pose_time_gap_s'] for f in frames if f['pose_time_gap_s'] is not None]
     report = {
         'run_name': args.run_name, 'status': status, 'scene_id': scene, 'pose_mode': pose_mode,
         'depth_source': depth_source,
         'frames_manifest': show_path(args.frames_manifest) if args.frames_manifest else None,
         'config': cfg, 'config_file': show_path(args.config), 'max_frames': args.max_frames,
+        'world_frame': units['world_frame'], 'depth_unit': units['depth_unit'],
+        'depth_png_scale': depth_scale, 'metres_per_unit': metres_per_unit,
+        'metres_per_unit_source': scale_source,
+        'tsdf_in_world_units': {'voxel_length': round(voxel_length, 6),
+                                'sdf_trunc': round(sdf_trunc, 6), 'depth_max': round(depth_max, 6)},
         'versions': {'python': platform.python_version(), 'open3d': o3d.__version__,
                      'numpy': np.__version__, 'platform': platform.platform()},
         **source_info,
@@ -228,7 +263,7 @@ def main():
         'max_pose_time_gap_s': max(gaps) if gaps else None,
         'valid_depth_fraction_mean': round(float(np.mean(valid_fractions)), 4),
         'mesh': mesh_stats,
-        'camera_center_std_m': np.round(centers.std(axis=0), 4).tolist(),
+        'camera_center_std_m': np.round(centers.std(axis=0) * metres_per_unit, 4).tolist(),
         'timing_s': {'integrate': round(integrate_s, 2),
                      'total': round(time.monotonic() - start, 2)},
     }

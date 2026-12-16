@@ -8,6 +8,10 @@ mesh in the same world frame as the ARKit mesh (i.e. the pose convention is righ
 Distances are point-to-surface: points sampled uniformly on one mesh, measured to
 the nearest triangle of the other mesh (Open3D RaycastingScene). Point-to-point
 distances between two samplings would add sampling noise even for identical surfaces.
+
+A mesh in an RGB-only SfM world is first mapped into the ARKitScenes world with
+--alignment (align_to_arkit.py). That similarity comes from the official camera
+path, so the comparison then also includes the error of fitting the camera path.
 """
 import argparse
 import json
@@ -16,7 +20,7 @@ import numpy as np
 import open3d as o3d
 import yaml
 
-from tsdf_common import ROOT, cli_path, read_mesh, require_file, show_path
+from tsdf_common import ROOT, cli_path, load_alignment, read_mesh, require_file, show_path
 
 THRESHOLDS_M = (0.02, 0.05, 0.10)
 
@@ -41,6 +45,8 @@ def main():
     parser.add_argument('--config', type=cli_path, default=ROOT / 'configs/tsdf_baseline.yaml')
     parser.add_argument('--run', type=cli_path, required=True, help='outputs/<run-name>')
     parser.add_argument('--points', type=int, default=200000)
+    parser.add_argument('--alignment', type=cli_path, default=None,
+                        help='alignment.json from align_to_arkit.py, for a mesh in an SfM world')
     parser.add_argument('--output-name', default='compare_arkit.json')
     args = parser.parse_args()
     cfg = yaml.safe_load(require_file(args.config).read_text(encoding='utf-8'))
@@ -52,6 +58,11 @@ def main():
         o3d.utility.random.seed(0)
 
     ours = read_mesh(args.run / 'mesh.ply')
+    alignment = 'none (raw world coordinates)'
+    if args.alignment:
+        _, sim3 = load_alignment(args.alignment)
+        ours.transform(sim3)
+        alignment = f'similarity from {show_path(args.alignment)} (fitted to the official camera path)'
     arkit = read_mesh(ROOT / 'data/raw' / scene / f'{scene}_3dod_mesh.ply')
     d_ours_to_arkit = point_to_mesh(ours.sample_points_uniformly(args.points), arkit)
     d_arkit_to_ours = point_to_mesh(arkit.sample_points_uniformly(args.points), ours)
@@ -66,7 +77,7 @@ def main():
     a_box = arkit.get_axis_aligned_bounding_box()
     result = {
         'run': show_path(args.run), 'reference': f'{scene}_3dod_mesh.ply (ARKit, not laser)',
-        'alignment': 'none (raw world coordinates)', 'distance': 'sampled point to nearest triangle',
+        'alignment': alignment, 'distance': 'sampled point to nearest triangle',
         'sample_points_each': args.points,
         'ours_to_arkit': stats(d_ours_to_arkit), 'arkit_to_ours': stats(d_arkit_to_ours),
         'chamfer_mean_m': round(float((d_ours_to_arkit.mean() + d_arkit_to_ours.mean()) / 2), 4),
