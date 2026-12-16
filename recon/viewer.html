@@ -1,0 +1,175 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RGB 室內漫遊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101719;color:#e5efef;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
+header,footer,nav{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px}
+header{border-bottom:1px solid #364145}b{letter-spacing:2px;color:#92ebd1}
+button,select{background:#213033;color:#eff;border:1px solid #435658;padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+button:hover,button.active{background:#99e7ca;color:#122926}
+main{flex:1;min-height:0;container-type:size;display:grid;place-items:center;background:#0b1013}
+canvas{width:min(100cqw,ASPECT_PCTcqh);aspect-ratio:WIDTH/HEIGHT;touch-action:none;cursor:grab}
+footer{color:#b0c5c7;padding-top:0;font-size:13px}input{accent-color:#8ad9be}#path{width:min(35vw,400px)}#status{color:#ffcf8d;font-variant-numeric:tabular-nums}
+</style>
+<header><b>RGB 室內漫遊</b><button id="gs" class="active">3DGS</button><button id="mesh">TSDF 網格</button>
+<button id="prev">上一張</button><button id="next">下一張</button><select id="pose" aria-label="拍攝相機"></select><button id="reset">回到相機 R</button></header>
+<main><canvas width="WIDTH" height="HEIGHT"></canvas></main>
+<nav>拍攝路徑 <input id="path" type="range" min="0" aria-label="拍攝路徑"><label><input type="checkbox" id="guard" checked>網格避障</label><label><input type="checkbox" id="range" checked>限制在拍攝範圍</label><label>畫質 <select id="quality"><option value="1920">高</option><option value="1280">中</option><option value="640">省電</option></select></label><span id="status"></span></nav>
+<footer>拖曳轉頭 · 滾輪縮放 · WASD 移動 · Q / E 升降 · Shift 加速 · 網格缺口無法避障</footer>
+<script>
+
+const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{alpha:false}),pose=document.querySelector('#pose');
+if(!gl){document.querySelector('main').textContent='請使用支援 WebGL 2 的瀏覽器並開啟硬體加速';throw Error('WebGL2')}
+const poses=POSES_HERE, data=new Float32Array(Uint8Array.from(atob('DATA_HERE'),c=>c.charCodeAt(0)).buffer);
+const prog=gl.createProgram();
+function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(prog,s)}
+shader(gl.VERTEX_SHADER,`
+layout(location=0) in vec3 center;
+layout(location=1) in vec3 a;
+layout(location=2) in vec3 b;
+layout(location=3) in vec4 color;
+layout(location=4) in float splat;
+uniform highp sampler2D shTex;
+uniform float soft;
+uniform float zoom; uniform mat3 V; uniform vec3 eye;
+out vec2 uv; out vec4 rgba;
+vec3 shade(vec3 d){
+int id=int(splat),row=id/341,col=(id%341)*12;float c[48];
+for(int i=0;i<12;i++){vec4 t=texelFetch(shTex,ivec2(col+i,row),0);c[4*i]=t.x;c[4*i+1]=t.y;c[4*i+2]=t.z;c[4*i+3]=t.w;}
+float x=d.x,y=d.y,z=d.z,b[15];
+b[0]=-.48860251*y;b[1]=.48860251*z;b[2]=-.48860251*x;
+b[3]=1.09254843*x*y;b[4]=-1.09254843*y*z;b[5]=.94617470*z*z-.31539157;b[6]=-1.09254843*x*z;b[7]=.54627422*(x*x-y*y);
+b[8]=-.59004359*y*(3.*x*x-y*y);b[9]=2.89061144*x*y*z;b[10]=-.45704580*y*(5.*z*z-1.);b[11]=.37317633*z*(5.*z*z-3.);
+b[12]=-.45704580*x*(5.*z*z-1.);b[13]=1.44530572*z*(x*x-y*y);b[14]=-.59004359*x*(x*x-3.*y*y);
+vec3 r=vec3(0.);for(int i=0;i<15;i++)r+=b[i]*((vec3(c[3*i],c[3*i+1],c[3*i+2])*255.-128.)/127.*SHRANGE);
+return r;}
+void main(){
+vec3 p=V*(center-eye);
+if(p.z<NEAR || abs(p.x)>CLIPX*p.z || abs(p.y)>CLIPY*p.z){gl_Position=vec4(2.,2.,2.,1.);return;}
+mat3 C=mat3(a,vec3(a.y,b.xy),vec3(a.z,b.y,b.z));
+vec2 m=p.xy/p.z;
+vec3 u=vec3(1.,0.,-m.x)*V*(FOCAL/p.z), v=vec3(0.,1.,-m.y)*V*(FOCAL/p.z);
+float sx=sqrt(max(dot(u,C*u)+soft,soft)),xy=dot(u,C*v)/sx;
+float sy=sqrt(max(dot(v,C*v)+soft-xy*xy,soft));
+uv=vec2(gl_VertexID%2,gl_VertexID/2)*6.-3.;
+vec2 delta=mat2(sx,xy,0.,sy)*uv;
+gl_Position=vec4((FOCAL*m+delta)*zoom/vec2(HALFW,-HALFH),0.,1.);
+rgba=vec4(max(color.rgb+shade(normalize(center-eye)),0.),color.a);
+}`);
+shader(gl.FRAGMENT_SHADER,`precision highp float;
+in vec2 uv; in vec4 rgba; out vec4 result;
+void main(){float r=dot(uv,uv);if(r>9.)discard;result=vec4(rgba.rgb,rgba.a*exp(-.5*r));}`);
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+const shBytes=Uint8Array.from(atob('SH_HERE'),c=>c.charCodeAt(0));gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,4092,shBytes.length/16368,0,gl.RGBA,gl.UNSIGNED_BYTE,shBytes);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+const splatBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,splatBuffer);
+for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===3?4:3,gl.FLOAT,false,56,i*12);gl.vertexAttribDivisor(i,1)}
+gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,1,gl.FLOAT,false,56,52);gl.vertexAttribDivisor(4,1);
+const n=data.length/14,idx=Uint32Array.from({length:n},(_,i)=>i),depth=new Float32Array(n),buf=new Float32Array(data.length);
+const add=(a,b,t)=>a.map((x,i)=>x+t*b[i]),dot=(a,b)=>a.reduce((r,x,i)=>r+x*b[i],0);
+
+const $=id=>document.getElementById(id), decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const verts=new Float32Array(decode('MESH_vertices').buffer),faces=new Uint32Array(decode('MESH_faces').buffer),colors=decode('MESH_colors');
+const mp=gl.createProgram(),vao=gl.createVertexArray();
+gl.bindVertexArray(vao);
+for(const [type,src] of [[gl.VERTEX_SHADER,`layout(location=0) in vec3 p;layout(location=1) in vec3 c;uniform mat3 V;uniform vec3 eye;uniform float zoom;out vec3 col;
+void main(){vec3 q=V*(p-eye);gl_Position=vec4(q.xy*zoom*FOCAL/vec2(HALFW,-HALFH),q.z*1.002-NEAR*2.002,q.z);col=c;}`],
+[gl.FRAGMENT_SHADER,`precision highp float;in vec3 col;out vec4 result;void main(){result=vec4(col,1.);}`]]){
+let sh=gl.createShader(type);gl.shaderSource(sh,'#version 300 es\n'+src);gl.compileShader(sh);gl.attachShader(mp,sh)}
+gl.linkProgram(mp);if(!gl.getProgramParameter(mp,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(mp));
+[verts,colors].forEach((v,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,i?gl.UNSIGNED_BYTE:gl.FLOAT,true,0,0)});
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,faces,gl.STATIC_DRAW);
+gl.bindVertexArray(null);
+// Draw at the real screen resolution; the scene itself is defined on a WIDTH pixel wide camera.
+function fit(){
+ const w=Math.max(320,Math.min(Math.round(canvas.clientWidth*(window.devicePixelRatio||1)),+$('quality').value)),h=Math.round(w*HEIGHT/WIDTH);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ gl.viewport(0,0,w,h)
+}
+const LIMIT=SCENE_SCALE*.15;
+const distance=p=>centers.reduce((m,c)=>Math.min(m,Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])),Infinity);
+let edgeHit=false,X,Y,Z,eye,x,y,zoom,mesh=false,pending=false,dirty=true,last=0,blocked=false;
+const keys=new Set(),counts=new Uint32Array(65536);
+const centers=poses.map(([,T])=>[0,1,2].map(i=>-T.reduce((s,r)=>s+r[i]*r[3],0)));
+function queue(){if(!pending){pending=true;requestAnimationFrame(draw)}}
+function reset(){
+ const i=pose.selectedIndex;[X,Y,Z]=poses[i][1].map(r=>r.slice(0,3));eye=centers[i].slice();x=y=0;zoom=1;dirty=true;blocked=edgeHit=false;
+ $('path').value=i;queue()
+}
+function sort(front){
+ counts.fill(0);
+ for(let i=0,j=0;i<n;i++,j+=14){const k=Math.max(0,Math.min(65535,32768-Math.round((data[j]*front[0]+data[j+1]*front[1]+data[j+2]*front[2])*4800/SCENE_SCALE)));depth[i]=k;counts[k]++}
+ let at=0;for(let i=0;i<counts.length;i++){let size=counts[i];counts[i]=at;at+=size}
+ for(let i=0;i<n;i++)idx[counts[depth[i]]++]=i;
+ for(let i=0;i<n;i++)for(let j=0;j<14;j++)buf[14*i+j]=data[14*idx[i]+j];
+ gl.bindBuffer(gl.ARRAY_BUFFER,splatBuffer);gl.bufferData(gl.ARRAY_BUFFER,buf,gl.DYNAMIC_DRAW);dirty=false
+}
+// Build a uniform grid of triangle bounds. A moving sphere tests the closest point on each face.
+const radius=SCENE_SCALE*.025, cell=radius*4, cells=new Map();
+const vertex=i=>[verts[i*3],verts[i*3+1],verts[i*3+2]];
+const gridKey=(x,y,z)=>x+','+y+','+z;
+for(let i=0;i<faces.length;i+=3){
+ const a=vertex(faces[i]),b=vertex(faces[i+1]),c=vertex(faces[i+2]);
+ const lo=a.map((v,k)=>Math.floor((Math.min(v,b[k],c[k])-radius)/cell));
+ const hi=a.map((v,k)=>Math.floor((Math.max(v,b[k],c[k])+radius)/cell));
+ for(let x=lo[0];x<=hi[0];x++)for(let y=lo[1];y<=hi[1];y++)for(let z=lo[2];z<=hi[2];z++){
+ const id=gridKey(x,y,z);if(!cells.has(id))cells.set(id,[]);cells.get(id).push(i)}
+}
+const sub=(a,b)=>add(a,b,-1),len2=v=>dot(v,v);
+function edge(p,a,b){
+ const ab=sub(b,a),ap=sub(p,a);
+ return len2(add(ap,ab,-Math.max(0,Math.min(1,dot(ap,ab)/(len2(ab)||1)))))<=radius*radius
+}
+function hit(p){
+ for(const i of cells.get(gridKey(...Array.from(p,v=>Math.floor(v/cell))))||[]){
+ const a=vertex(faces[i]),b=vertex(faces[i+1]),c=vertex(faces[i+2]);
+ if(edge(p,a,b)||edge(p,b,c)||edge(p,c,a))return true;
+ const u=sub(b,a),v=sub(c,a),q=sub(p,a),uu=len2(u),vv=len2(v),uv=dot(u,v),det=uu*vv-uv*uv;
+ if(det<=0)continue;
+ const s=(vv*dot(q,u)-uv*dot(q,v))/det,t=(uu*dot(q,v)-uv*dot(q,u))/det;
+ if(s>=0&&t>=0&&s+t<=1&&len2(add(add(q,u,-s),v,-t))<=radius*radius)return true
+ }
+ return false
+}
+function blockedPath(a,b){
+ const steps=Math.max(1,Math.ceil(Math.sqrt(len2(sub(b,a)))/(radius*.5)));
+ for(let i=1;i<=steps;i++)if(hit(add(a,sub(b,a),i/steps)))return true;
+ return false
+}
+function draw(now){
+ pending=false;
+ const right=add(X.map(v=>v*Math.cos(x)),Z,-Math.sin(x)),f=add(Z.map(v=>v*Math.cos(x)),X,Math.sin(x));
+ const front=add(f.map(v=>v*Math.cos(y)),Y,Math.sin(y)),down=add(Y.map(v=>v*Math.cos(y)),f,-Math.sin(y));
+ const dt=Math.min(.04,(now-last)/1000)*(keys.has('shift')?SCENE_SCALE*.4:SCENE_SCALE*.14);last=now;
+ if(keys.size){
+ const axis=(a,b)=>dt*(Number(keys.has(a))-Number(keys.has(b)));
+ const next=add(add(add(eye,right,axis('d','a')),front,axis('w','s')),Y,axis('e','q'));
+ blocked=$('guard').checked&&blockedPath(eye,next);const d=distance(next);edgeHit=$('range').checked&&d>LIMIT&&d>distance(eye);if(!blocked&&!edgeHit)eye=next;queue()
+ }
+ fit();
+ const nearest=distance(eye);
+ let seen=false;for(let i=0;i<poses.length&&!seen;i++){const c=centers[i],r=poses[i][1][2];seen=Math.hypot(eye[0]-c[0],eye[1]-c[1],eye[2]-c[2])<SCENE_SCALE*.4&&dot(front,r)>.82}
+ $('status').textContent=zoom.toFixed(1)+'× · '+(blocked?'接近網格':edgeHit?'已到拍攝範圍邊緣':!seen?'這個方向拍攝不足，可能失真':nearest>SCENE_SCALE*.1?'遠離拍攝路徑，可能失真':'距路徑 '+nearest.toFixed(2)+' SfM');
+ const program=mesh?mp:prog;gl.useProgram(program);gl.bindVertexArray(mesh?vao:null);
+ gl.uniformMatrix3fv(gl.getUniformLocation(program,'V'),false,[0,1,2].flatMap(i=>[right[i],down[i],front[i]]));
+ gl.uniform3fv(gl.getUniformLocation(program,'eye'),eye);gl.uniform1f(gl.getUniformLocation(program,'zoom'),zoom);
+ if(!mesh){const s=WIDTH/canvas.width/zoom;gl.uniform1f(gl.getUniformLocation(program,'soft'),.3*s*s)}
+ gl.clearColor(.04,.065,.08,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ if(mesh){gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.drawElements(gl.TRIANGLES,faces.length,gl.UNSIGNED_INT,0)}
+ else{gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);if(dirty)sort(front);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n)}
+}
+poses.forEach(([s],i)=>pose.add(new Option('相機 '+s,i)));
+$('path').max=poses.length-1;
+$('path').oninput=e=>{pose.selectedIndex=+e.target.value;reset()};
+$('prev').onclick=()=>{pose.selectedIndex=Math.max(0,pose.selectedIndex-1);reset()};
+$('next').onclick=()=>{pose.selectedIndex=Math.min(poses.length-1,pose.selectedIndex+1);reset()};
+pose.onchange=$('reset').onclick=reset;
+for(let id of ['gs','mesh'])$(id).onclick=()=>{mesh=id==='mesh';$('gs').classList.toggle('active',!mesh);$('mesh').classList.toggle('active',mesh);queue()};
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){x-=.002*e.movementX/zoom;y=Math.max(-1.56,Math.min(1.56,y-.002*e.movementY/zoom));dirty=true;queue()}};
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.85,Math.min(4,zoom*Math.exp(-e.deltaY*.001)));queue()};
+$('quality').onchange=()=>queue();new ResizeObserver(()=>queue()).observe(canvas);
+window.onkeydown=e=>{let k=e.key.toLowerCase();if(e.ctrlKey||e.metaKey||e.altKey)return;if(k==='r')reset();if(['w','a','s','d','q','e','shift'].includes(k)){keys.add(k);queue()}};
+window.onkeyup=e=>keys.delete(e.key.toLowerCase());window.onblur=()=>keys.clear();
+pose.selectedIndex=Math.floor(poses.length*.45);reset();
+</script></html>
