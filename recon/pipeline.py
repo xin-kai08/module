@@ -8,6 +8,7 @@ from pathlib import Path
 from .workspace import (
     Workspace,
     STAGES,
+    PUBLIC_FILES,
     dependencies,
     inventory,
     safe,
@@ -167,6 +168,9 @@ def execute(a):
             raise ValueError("Resume input contents changed")
         for stage in existing.data["stages"]:
             existing.check(stage)
+        if "export" in a.requested and "export" in existing.data["stages"]:
+            if existing.data["stages"]["export"]["parameters"]["kind"] != a.export_kind:
+                raise ValueError("Export kind changed; import into a fresh output")
     out.mkdir(parents=True, exist_ok=a.resume)
     progress = lambda stage, percent, **extra: report(stage, percent, **extra)
 
@@ -345,7 +349,8 @@ def execute(a):
             all(s in stages for s in STAGES)
             and stages["export"]["parameters"]["kind"] == "all"
         )
-        files = sorted({n for e in stages.values() for n in e["files"]})
+        existing_files = {n for e in stages.values() for n in e["files"]}
+        files = [name for name in PUBLIC_FILES if name in existing_files]
         manifest = dict(
             version=2,
             rgb_only=True,

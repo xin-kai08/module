@@ -1,0 +1,7 @@
+# Optional independent GLB and headless browser acceptance environment.
+# Keep this separate from the CUDA reconstruction environment.
+numpy==1.26.4
+scipy==1.15.3
+pillow==12.3.0
+trimesh==5.2.5
+playwright==1.66.0

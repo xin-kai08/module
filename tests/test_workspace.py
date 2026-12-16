@@ -39,6 +39,16 @@ class ContractTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Changed/missing"):
             ws.check("prepare")
 
+    def test_empty_artifact_cannot_commit_stage(self):
+        ws = self.workspace("empty")
+        (ws.root / "empty.json").touch()
+        with self.assertRaisesRegex(ValueError, "Changed/missing"):
+            ws.record("prepare", ["empty.json"], {})
+        self.assertNotIn("prepare", Workspace(ws.root).data["stages"])
+        (ws.root / "empty.json").write_text("recovered")
+        ws.record("prepare", ["empty.json"], {})
+        self.assertIn("prepare", Workspace(ws.root).data["stages"])
+
     def test_extra_image_rejected(self):
         ws = self.prepared()
         (ws.root / "images/stranger.jpg").write_text("x")

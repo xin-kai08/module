@@ -19,6 +19,18 @@ CONVENTIONS = dict(
     split="sorted_every_8th_held_out",
 )
 STAGES = ("prepare", "sfm", "mvs", "tsdf", "train", "export")
+# Keep the public manifest compatible with server.py's downloadable artifact set.
+PUBLIC_FILES = (
+    "viewer.html",
+    "scene.ply",
+    "mesh.ply",
+    "scene.glb",
+    "cameras.json",
+    "metrics.json",
+    "preview.jpg",
+    "mvs.npz",
+    "tour.mp4",
+)
 
 
 def save(path, data):
@@ -126,7 +138,7 @@ class Workspace:
             raise ValueError(f"Empty stage {stage}")
         for name, expected in entry["files"].items():
             p = safe(self.root, name)
-            if not p.is_file() or sha(p) != expected:
+            if not p.is_file() or p.stat().st_size == 0 or sha(p) != expected:
                 raise ValueError(f"Changed/missing artifact: {name}")
         if stage == "prepare":
             actual = {
@@ -153,9 +165,18 @@ class Workspace:
             finished_unix=time.time(),
         )
         entry["signature"] = fingerprint(entry)
+        previous = self.data["stages"].get(stage)
         self.data["stages"][stage] = entry
+        try:
+            result = self.check(stage)
+        except Exception:
+            if previous is None:
+                del self.data["stages"][stage]
+            else:
+                self.data["stages"][stage] = previous
+            raise
         self.write()
-        return self.check(stage)
+        return result
 
     def import_for(self, source, requested, kind):
         src = Workspace(Path(source).resolve())
