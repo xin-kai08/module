@@ -1,4 +1,7 @@
 .venv/
+.venv-recon/
+.venv-mvs/
+.venv-tsdf/
 .python/
 .cache/
 __pycache__/

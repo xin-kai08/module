@@ -1,0 +1,23 @@
+scene_id: '47333462'
+split: Training
+# MVS 只用 RGB 算深度：vga_wide 照片（640x480，和 SfM 相同）＋官方位姿 lowres_wide.traj（同一顆 wide 相機）。
+assets:
+  - vga_wide.zip
+  - vga_wide_intrinsics.zip
+  - lowres_wide.traj
+image_asset: vga_wide
+# 影格選擇
+pose_time_tolerance_s: 0.005   # 照片與 .traj 時間戳的最大差距（本場景 358 張配得到）
+frame_stride: 1
+max_frames: 0                  # 0 = 全部配到位姿的照片
+# 特徵與配對（同 sfm_baseline.yaml）
+max_num_features: 8192
+sequential_overlap: 10
+quadratic_overlap: true
+# COLMAP PatchMatch stereo（以下皆為 COLMAP 預設值，列出來方便調整與記錄）
+patch_match:
+  max_image_size: -1           # -1 = 原尺寸
+  window_radius: 5
+  num_iterations: 5
+  geom_consistency: true       # 多視角幾何一致性；輸出 *.geometric.bin
+  filter: true                 # 濾掉不一致的深度
