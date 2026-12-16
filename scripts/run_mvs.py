@@ -28,7 +28,6 @@ from collections import Counter
 
 import numpy as np
 import pycolmap
-import yaml
 from PIL import Image
 
 from tsdf_common import (ROOT, cli_path, find_dir, load_traj, nearest, require_file, show_path,
@@ -278,6 +277,8 @@ def stage_export(cfg, run_dir, scene):
     if not frames:
         raise RuntimeError(f'No {kind} depth map found in {show_path(workspace)}; run the stereo stage')
     (export_dir / 'frames.json').write_text(json.dumps({
+        'schema_version': 1, 'path_base': 'manifest',
+        'depth_unit': 'millimetres', 'world_units': 'metres',
         'scene_id': scene, 'depth_source': f'colmap_patch_match_{kind}',
         'pose_source': 'official lowres_wide.traj, held fixed during triangulation',
         'depth_format': 'uint16 PNG, millimetres, 0 = no depth',
@@ -305,6 +306,10 @@ def main():
     if not stages or any(s not in STAGES for s in stages) or stages != sorted(stages, key=STAGES.index):
         parser.error(f'--stages must be a subset of {",".join(STAGES)} in that order')
 
+    if not hasattr(pycolmap, 'FeatureExtractionOptions'):
+        parser.error('Official-pose MVS requires PyCOLMAP 4.2.1 in a separate environment; '
+                     'keep the RGB backend on 3.11.1')
+    import yaml
     cfg = yaml.safe_load(require_file(args.config).read_text(encoding='utf-8'))
     scene = str(cfg['scene_id'])
     run_dir = ROOT / 'outputs' / args.run_name
@@ -316,6 +321,11 @@ def main():
     report = (json.loads(report_path.read_text(encoding='utf-8')) if 'prepare' not in stages else
               {'run_name': args.run_name, 'scene_id': scene, 'config': cfg,
                'config_file': show_path(args.config), 'stages': {}})
+    if 'prepare' not in stages and cfg != report['config']:
+        keys = sorted(k for k in set(cfg) | set(report['config'])
+                      if cfg.get(k) != report['config'].get(k))
+        parser.error('Resume config differs from the prepared run (' + ', '.join(keys)
+                     + '); use the original config or a new run name')
     for stage in stages:
         if report['stages'].get(stage, {}).get('status') == 'ok':
             raise FileExistsError(f'Stage {stage} already finished for {args.run_name}')
@@ -333,9 +343,12 @@ def main():
         except Exception as exc:
             if run_dir.is_dir():
                 report['stages'][stage] = {'status': f'failed: {type(exc).__name__}: {exc}',
-                                           'versions': versions()}
+                                           'versions': versions(), 'config': cfg,
+                                           'device': args.device}
                 report_path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
             raise
+        result['config'] = cfg
+        result['device'] = args.device
         report['stages'][stage] = result
         report_path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
         print(json.dumps(result, indent=2), flush=True)

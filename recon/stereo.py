@@ -110,7 +110,9 @@ def patchmatch(out, cams, scale, near, far, progress):
         ok = torch.zeros(H, W, device="cuda")
         X = ray * raw[i][..., None]
         Xw = (X - T[i, :, 3]) @ R[i]
-        for j in rank[i].argsort()[:12].tolist():
+        # A short list still contains its infinite-ranked diagonal: exclude self explicitly.
+        neighbors = [j for j in rank[i].argsort().tolist() if j != i][:12]
+        for j in neighbors:
             q = Xw @ R[j].T + T[j, :, 3]
             g = q[..., :2] / q[..., 2:].clamp_min(1e-3) * gpu([2 * f / W, 2 * f / H])
             zj = F.grid_sample(raw[j][None, None], g[None], mode="nearest", align_corners=False)[0, 0]
@@ -122,4 +124,5 @@ def patchmatch(out, cams, scale, near, far, progress):
         raise ValueError("Too few consistent depth pixels. Capture more overlapping views.")
     np.savez_compressed(out / "mvs.npz", names=[c["name"] for c in cams], T=T.cpu().numpy(), f=f,
                         rgb=(rgb * 255).byte().cpu().numpy(), depth=depth.cpu().numpy())
-    return dict(views=len(cams), width=W, height=H, coverage=coverage, median_z=scale, near=float(near), far=float(far))
+    return dict(views=len(cams), width=W, height=H, coverage=coverage, median_z=scale, near=float(near), far=float(far),
+                consistency_min_other_views=2, consistency_excludes_reference=True)

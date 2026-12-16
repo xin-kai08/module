@@ -1,6 +1,6 @@
 """Normalize one camera stream. Sample the sharpest available frame per time bin."""
 
-import cv2, re, json
+import cv2, re, json, shutil
 import numpy as np
 from PIL import Image, ImageOps
 
@@ -54,8 +54,32 @@ def candidates(source, limit):
         raise ValueError("Expected a photo directory or a video file")
 
 
-def prepare(source, out, limit):
-    folder = out / "images"
+def prepare(source, out, limit, resume=False):
+    # Publish the frame list only after all selected images are ready. A failed
+    # prepare owns only these temporary paths, so a retry can rebuild safely.
+    folder = out / "images.preparing"
+    images = out / "images"
+    frames = out / "frames.json"
+    pending = out / "frames.preparing.json"
+    owner = out / "prepare-incomplete.json"
+    identity = dict(source=str(source.resolve()), limit=limit)
+    if frames.exists():
+        raise FileExistsError("Prepared frames already exist; do not overwrite them")
+    if owner.exists() and json.loads(owner.read_text()) != identity:
+        raise ValueError("Interrupted preparation belongs to different input or settings")
+    if not resume and any(p.exists() for p in (folder, images, pending, owner)):
+        raise FileExistsError("Partial preparation exists; retry the original job with --resume")
+    # This includes old jobs interrupted after creating images/ but before frames.json.
+    for p in (folder, images):
+        if p.is_symlink():
+            raise ValueError(f"Refusing to replace a symlink during preparation: {p}")
+    owner_tmp = out / "prepare-incomplete.tmp"
+    owner_tmp.write_text(json.dumps(identity))
+    owner_tmp.replace(owner)
+    for p in (folder, images):
+        if p.exists():
+            shutil.rmtree(p)
+    pending.unlink(missing_ok=True)
     folder.mkdir()
     records = []
     last = None
@@ -104,7 +128,10 @@ def prepare(source, out, limit):
         previous = group
     if best:
         save(best)
-    (out / "frames.json").write_text(json.dumps(records, ensure_ascii=False, indent=2))
     if len(records) < 12:
         raise ValueError("Need at least 12 distinct overlapping views after sampling")
+    pending.write_text(json.dumps(records, ensure_ascii=False, indent=2))
+    folder.replace(images)
+    pending.replace(frames)
+    owner.unlink(missing_ok=True)
     return len(records)

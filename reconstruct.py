@@ -59,7 +59,7 @@ def main():
             count = (
                 len(json.loads((out / "frames.json").read_text()))
                 if args.resume and (out / "frames.json").exists()
-                else inputs.prepare(args.input, out, args.limit)
+                else inputs.prepare(args.input, out, args.limit, resume=args.resume)
             )
             progress("features", 10, images=count)
             rec, stats = sfm.reconstruct(out, progress)
@@ -71,6 +71,8 @@ def main():
 
         progress("mvs", 45, registered=stats["registered"])
         depth = stage("depth", lambda: depth_maps(out, stats, progress, stereo=patchmatch))
+        if depth["views"] <= 12 and not depth.get("consistency_excludes_reference", False):
+            raise ValueError("Cached small-scene depth predates the self-view fix; use a new output directory")
         torch.cuda.empty_cache()
         progress("tsdf", 60)
         mesh = stage("geometry", lambda: fuse(out))

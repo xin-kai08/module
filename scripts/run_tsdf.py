@@ -83,9 +83,15 @@ def arkit_items(cfg, scene, pose_mode):
 
 
 def manifest_items(manifest_path):
-    """Frames listed in a frames.json written by run_mvs.py (paths relative to the manifest)."""
+    """Read metric uint16-mm frames; accept explicit bases and legacy MVS/TSDF manifests."""
     data = json.loads(require_file(manifest_path).read_text(encoding='utf-8'))
-    base = manifest_path.parent
+    if data.get('depth_unit', 'millimetres') != 'millimetres' or data.get('world_units', 'metres') != 'metres':
+        raise ValueError('TSDF manifest requires millimetre depth and metre poses; convert SfM scale explicitly')
+    legacy_base = 'project' if 'pose_mode' in data else 'manifest'
+    path_base = data.get('path_base', legacy_base)
+    if path_base not in ('manifest', 'project'):
+        raise ValueError(f'Unknown manifest path_base: {path_base}')
+    base = ROOT if path_base == 'project' else manifest_path.parent
     items = []
     for frame in data['frames']:
         intr = frame['intrinsics']
@@ -202,6 +208,8 @@ def main():
         status = 'ok'
     pose_mode = args.pose_mode if depth_source == 'arkit_lidar' else 'frames_manifest'
     (out_dir / 'frames.json').write_text(json.dumps({
+        'schema_version': 1, 'path_base': 'project',
+        'depth_unit': 'millimetres', 'world_units': 'metres',
         'scene_id': scene, 'pose_mode': pose_mode, 'depth_source': depth_source,
         'camera_convention': 'OpenCV pinhole: x right, y down, z forward; '
                              'cam_to_world maps camera points to ARKitScenes world (Z up)',

@@ -1,0 +1,736 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "base_main": "cd0e0ba0bdad71eec04c7786e8fab6a524697b74",
+  "pr3_head": "d5653b9eba9bc9446a3dd1d79d8753dbe058cea1",
+  "merge_commit": "d7e252407dce2407d47dd8885ebaaecb12a90431",
+  "branch": "codex/integrate-tsdf-rgb",
+  "cpu": {
+    "python_syntax": {
+      "passed": true,
+      "result": 34
+    },
+    "transactional_prepare_and_recovery": {
+      "passed": true,
+      "result": {
+        "images": 16,
+        "partial_write_recovered": true,
+        "publication_gap_recovered": true,
+        "legacy_recovered": true,
+        "completed_protected": true,
+        "unrelated_and_sources_preserved": true
+      }
+    },
+    "insufficient_frames_not_marked_complete": {
+      "passed": true,
+      "result": {
+        "rejected_twice": true,
+        "no_completed_manifest": true
+      }
+    },
+    "colab_runtime_fallback_and_packaging": {
+      "passed": true,
+      "result": {
+        "embedded_files": 4,
+        "fallback_run_packed": "mvs_known_pose_002",
+        "failed_run_not_downloaded": true,
+        "drive_opt_in": true
+      }
+    }
+  },
+  "stereo": {
+    "before_one_other": {
+      "status": "ok",
+      "stats": {
+        "views": 10,
+        "width": 32,
+        "height": 24,
+        "coverage": 0.7117187976837158,
+        "median_z": 129.83136420516394,
+        "near": 55.16538991430772,
+        "far": 222.96083700371503
+      },
+      "includes_self": 10,
+      "views_observed": 10
+    },
+    "after_one_other": {
+      "status": "rejected",
+      "stats": {
+        "error": "Too few consistent depth pixels. Capture more overlapping views."
+      },
+      "includes_self": 0,
+      "views_observed": 10
+    },
+    "after_real_depth": {
+      "status": "ok",
+      "stats": {
+        "views": 10,
+        "width": 32,
+        "height": 24,
+        "coverage": 0.06809896230697632,
+        "median_z": 129.83136420516394,
+        "near": 55.16538991430772,
+        "far": 222.96083700371503,
+        "consistency_min_other_views": 2,
+        "consistency_excludes_reference": true
+      },
+      "includes_self": 0,
+      "views_observed": 10
+    }
+  },
+  "official_pose": {
+    "cpu_prepare": {
+      "status": "ok",
+      "versions": {
+        "python": "3.10.20",
+        "pycolmap": "4.2.1",
+        "pycolmap_cuda": false,
+        "numpy": "1.26.4",
+        "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39"
+      },
+      "device": "cpu",
+      "images_total": 4,
+      "traj_rows": 4,
+      "paired_frames_available": 4,
+      "frames_selected": 4,
+      "skipped": {},
+      "keypoints_per_image": {
+        "mean": 31.0,
+        "min": 30,
+        "max": 32
+      },
+      "verified_image_pairs": 5,
+      "sparse": {
+        "registered_images": 4,
+        "points3D": 29,
+        "mean_track_length": 3.931,
+        "mean_reprojection_error_px": 0.0003,
+        "max_pose_change_after_triangulation": 0.0
+      },
+      "timing_s": {
+        "extract_features": 0.14,
+        "match_sequential": 0.13,
+        "triangulate_points": 0.1,
+        "undistort_images": 0.02,
+        "total": 0.44
+      }
+    },
+    "resume_rejected_before_write": [
+      "scene_id",
+      "patch_match"
+    ],
+    "export_to_tsdf": {
+      "frames": 4,
+      "stage_config_recorded": true
+    },
+    "tsdf_roundtrip": {
+      "frames": 4,
+      "mesh": {
+        "vertices": 3408,
+        "triangles": 6580,
+        "bbox_min": [
+          -0.63,
+          -0.47,
+          1.0
+        ],
+        "bbox_max": [
+          0.77,
+          0.47,
+          1.0
+        ],
+        "bbox_extent_m": [
+          1.4,
+          0.94,
+          0.0001
+        ]
+      }
+    },
+    "reject_nonmetric_manifest": true,
+    "legacy_mvs_manifest_supported": true,
+    "glb_bytes": 134684
+  },
+  "api": {
+    "state": "completed",
+    "seconds": 56.817716455087066,
+    "input_photos": 48,
+    "training_steps_override": 100,
+    "job": "b8bffd3b0fe84f1a81d604c2550b5cee",
+    "status": {
+      "state": "completed",
+      "stage": "done",
+      "percent": 100,
+      "id": "b8bffd3b0fe84f1a81d604c2550b5cee",
+      "artifacts": {
+        "cameras.json": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/cameras.json",
+        "manifest.json": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/manifest.json",
+        "mesh.ply": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/mesh.ply",
+        "metrics.json": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/metrics.json",
+        "mvs.npz": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/mvs.npz",
+        "preview.jpg": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/preview.jpg",
+        "scene.glb": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/scene.glb",
+        "scene.ply": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/scene.ply",
+        "tour.mp4": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/tour.mp4",
+        "viewer.html": "/jobs/b8bffd3b0fe84f1a81d604c2550b5cee/files/viewer.html"
+      }
+    },
+    "downloads": {
+      "cameras.json": {
+        "bytes": 9286,
+        "matches_disk": true
+      },
+      "manifest.json": {
+        "bytes": 1390,
+        "matches_disk": true
+      },
+      "mesh.ply": {
+        "bytes": 949847,
+        "matches_disk": true
+      },
+      "metrics.json": {
+        "bytes": 522,
+        "matches_disk": true
+      },
+      "mvs.npz": {
+        "bytes": 3694305,
+        "matches_disk": true
+      },
+      "preview.jpg": {
+        "bytes": 36275,
+        "matches_disk": true
+      },
+      "scene.glb": {
+        "bytes": 2916732,
+        "matches_disk": true
+      },
+      "scene.ply": {
+        "bytes": 7752522,
+        "matches_disk": true
+      },
+      "tour.mp4": {
+        "bytes": 491174,
+        "matches_disk": true
+      },
+      "viewer.html": {
+        "bytes": 5570753,
+        "matches_disk": true
+      }
+    }
+  },
+  "api_manifest": {
+    "version": 1,
+    "rgb_only": true,
+    "units": "SfM",
+    "registration": {
+      "images": 48,
+      "model": "registered",
+      "components": [
+        25
+      ],
+      "registered": 25,
+      "points": 1553,
+      "reprojection_px": 0.6028272038330365
+    },
+    "depth": {
+      "views": 21,
+      "width": 320,
+      "height": 240,
+      "coverage": 0.17283481359481812,
+      "median_z": 25.53787018895327,
+      "near": 9.410565645383373,
+      "far": 71.29637802957095,
+      "consistency_min_other_views": 2,
+      "consistency_excludes_reference": true
+    },
+    "mesh": {
+      "voxel": 0.18763407889996922,
+      "vertices": 26493,
+      "faces": 42478
+    },
+    "metrics": {
+      "steps": 100,
+      "config": "C3: dense init, D-SSIM 0.2, SH3, depth 0.035 to 0.00035",
+      "train": 21,
+      "held_out": [
+        "0023.jpg",
+        "0031.jpg",
+        "0039.jpg",
+        "0047.jpg"
+      ],
+      "initial": 31254,
+      "final": 31254,
+      "before": [
+        11.575884773376792,
+        10.216919070065256,
+        8.827942237080212,
+        10.993180955025178
+      ],
+      "after": [
+        13.848873613467138,
+        15.022359049029125,
+        14.928602344319788,
+        13.288186673774247
+      ],
+      "mean_psnr_db": 14.272005420147575,
+      "seconds": 3.942108392715454
+    },
+    "files": [
+      "viewer.html",
+      "scene.ply",
+      "mesh.ply",
+      "scene.glb",
+      "cameras.json",
+      "metrics.json",
+      "preview.jpg",
+      "mvs.npz",
+      "tour.mp4"
+    ]
+  },
+  "legacy_tsdf_manifest": true,
+  "old_depth_cache_rejected": {
+    "state": "failed",
+    "stage": "mvs",
+    "percent": 45,
+    "registered": 12,
+    "error": "Cached small-scene depth predates the self-view fix; use a new output directory"
+  },
+  "wrong_environment_error": "usage: run_mvs.py [-h] [--config CONFIG] --run-name RUN_NAME [--stages STAGES]\n                  [--device {auto,cpu,cuda}]\nrun_mvs.py: error: Official-pose MVS requires PyCOLMAP 4.2.1 in a separate environment; keep the RGB backend on 3.11.1\n",
+  "viewer_log": "[]\nWebGL and controls OK\n",
+  "environment": {
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.6"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "exceptiongroup",
+        "version": "1.3.2"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.162.5"
+      },
+      {
+        "name": "filelock",
+        "version": "4.1.0"
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.9.0"
+      },
+      {
+        "name": "gsplat",
+        "version": "1.5.3+pt21cu118"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.29.0"
+      },
+      {
+        "name": "idna",
+        "version": "3.22"
+      },
+      {
+        "name": "ImageIO",
+        "version": "2.38.0"
+      },
+      {
+        "name": "jaxtyping",
+        "version": "0.3.7"
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6"
+      },
+      {
+        "name": "lazy-loader",
+        "version": "0.6"
+      },
+      {
+        "name": "markdown-it-py",
+        "version": "4.3.0"
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.4"
+      },
+      {
+        "name": "mdurl",
+        "version": "0.1.2"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0"
+      },
+      {
+        "name": "networkx",
+        "version": "3.4.2"
+      },
+      {
+        "name": "ninja",
+        "version": "1.13.2"
+      },
+      {
+        "name": "numpy",
+        "version": "1.26.4"
+      },
+      {
+        "name": "opencv-python-headless",
+        "version": "4.10.0.84"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.46.1"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pillow",
+        "version": "12.3.0"
+      },
+      {
+        "name": "pip",
+        "version": "26.3.1"
+      },
+      {
+        "name": "pycolmap",
+        "version": "3.11.1"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.32"
+      },
+      {
+        "name": "rich",
+        "version": "15.0.0"
+      },
+      {
+        "name": "scikit-image",
+        "version": "0.24.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.15.3"
+      },
+      {
+        "name": "setuptools",
+        "version": "75.8.0"
+      },
+      {
+        "name": "starlette",
+        "version": "1.7.0"
+      },
+      {
+        "name": "sympy",
+        "version": "1.14.0"
+      },
+      {
+        "name": "tifffile",
+        "version": "2025.5.10"
+      },
+      {
+        "name": "torch",
+        "version": "2.1.2+cu118"
+      },
+      {
+        "name": "triton",
+        "version": "2.1.0"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.54.0"
+      },
+      {
+        "name": "wadler_lindig",
+        "version": "0.1.8"
+      },
+      {
+        "name": "wheel",
+        "version": "0.48.0"
+      }
+    ],
+    "initial_seed_setuptools": "84.2.1",
+    "installed_setuptools": "75.8.0",
+    "uv_index_note": "Initial default first-index resolution failed; used --index-strategy unsafe-best-match with official PyPI/PyTorch indexes, matching pip selection semantics."
+  },
+  "inputs": [
+    {
+      "name": "0000_47333462_57352.288.png",
+      "sha256": "22356cbf5bb972cb20243df2ba97f7a636f27c3e8147d46307a2de7f0527c5a5"
+    },
+    {
+      "name": "0002_47333462_57352.621.png",
+      "sha256": "013884a0897ad582f373de44cfc58e27f7fa61cd15cfdc117cc61d966044c9ae"
+    },
+    {
+      "name": "0004_47333462_57352.954.png",
+      "sha256": "9ef0e563093a6e347c3d28727c05ae95ed5288fc3c395fc26f3d0725659dc0ee"
+    },
+    {
+      "name": "0006_47333462_57353.288.png",
+      "sha256": "db6195443d6a3da66e86ea1d1ab95d596905cb082971a4ec24926d4f8ef36e90"
+    },
+    {
+      "name": "0008_47333462_57353.621.png",
+      "sha256": "dd81481f5b33cb67b933702f4382331e59bddbab42d27bee48fa08d6f30212ff"
+    },
+    {
+      "name": "0010_47333462_57353.954.png",
+      "sha256": "f258fd26032acc724c522a4ab16bcf0868c4ca459ee45d9b82af42d911e3d2f7"
+    },
+    {
+      "name": "0012_47333462_57354.287.png",
+      "sha256": "bf8d522d9ef16c4067c5be77c2d56be6187f9f64e14e7be4d497efb0caadfe33"
+    },
+    {
+      "name": "0014_47333462_57354.620.png",
+      "sha256": "8bedeedcf6bd2c628f5a8b329b660603fbffb3a2d4f14018b09f0c1049d0121d"
+    },
+    {
+      "name": "0016_47333462_57354.954.png",
+      "sha256": "f8fb3f281d9653a89764f0258431253a5d79e669012d7e1b5dd4e87517a2659f"
+    },
+    {
+      "name": "0018_47333462_57355.287.png",
+      "sha256": "bfa84657b26080d2f34ea66fdf464ec506a440e66856cc83e906150fb17c1392"
+    },
+    {
+      "name": "0020_47333462_57355.620.png",
+      "sha256": "c140d58121356b29f283acb5352486e65da791bf37891ec48ffebada00983cf2"
+    },
+    {
+      "name": "0022_47333462_57355.953.png",
+      "sha256": "96dbadb56a1c7c36b4c99c3a19cdd03bbcb9b0ab4e42560323ea37893fc2a805"
+    },
+    {
+      "name": "0024_47333462_57356.286.png",
+      "sha256": "dbff0a1c79c685ad2b55e89be1c5e197190ccced44c48cecaa612f7b8719795b"
+    },
+    {
+      "name": "0026_47333462_57356.620.png",
+      "sha256": "f84e180ee31b22d6a4c2dcd3f92a4d9fc52088088515e372858c4b8c8ca15209"
+    },
+    {
+      "name": "0028_47333462_57356.953.png",
+      "sha256": "f7a7d77f5e15485730000ffec6b1e17bc00485db95dd6dbb9c9a31d31108f8fa"
+    },
+    {
+      "name": "0030_47333462_57357.286.png",
+      "sha256": "704be75ef7945569cd4c217dd8a905d2df8ca504b66a4a37016548c8a064d783"
+    },
+    {
+      "name": "0032_47333462_57357.619.png",
+      "sha256": "5aa0907d0875b57af0796646a65991de4d785066a6865b7957d2c8e775fa4713"
+    },
+    {
+      "name": "0034_47333462_57357.952.png",
+      "sha256": "b0443c2d4338a954572562b38a9f891fbedc1baf4421d388236307dd6ab250a5"
+    },
+    {
+      "name": "0036_47333462_57358.286.png",
+      "sha256": "5362959edca585693f600998cb0a8fbf4a9a2c033e4c0644de30cf2017c74127"
+    },
+    {
+      "name": "0038_47333462_57358.619.png",
+      "sha256": "2eb551ed23324bee174e8d4eb87939ee7fd7d99a9fd308787041cb9e1349e0ac"
+    },
+    {
+      "name": "0040_47333462_57358.985.png",
+      "sha256": "2a08d723ceb7f901c155fad24b3c399429893eb046ca97b4dceaed927f53e846"
+    },
+    {
+      "name": "0042_47333462_57359.319.png",
+      "sha256": "cac88847b013f1bd3e34298ad2a7be7ad625a93bcbcf7725f2fc45e210600c2b"
+    },
+    {
+      "name": "0044_47333462_57359.652.png",
+      "sha256": "91915b1cb6ed454edf9426ef34dac1d2b44ba7a8edde0a95d0cf1ef7fbbb9bd8"
+    },
+    {
+      "name": "0046_47333462_57359.985.png",
+      "sha256": "34726aad49ef2505c5b8ce527a2bd41a78d3b6dbee272cc307b70357fb71a1a2"
+    },
+    {
+      "name": "0048_47333462_57360.318.png",
+      "sha256": "9aa483df7a4abce676c3d2cb4b5b06aa4d967e38295b0437dac4d4f04e577a66"
+    },
+    {
+      "name": "0050_47333462_57360.651.png",
+      "sha256": "a86a0435833e60c532956e276231ee254b0bce5a43769ba2ab8932bb08fa6bc9"
+    },
+    {
+      "name": "0052_47333462_57360.985.png",
+      "sha256": "4bcd7b14c6aab65afe0027486e729aa1cf49306664f6fbe6c7ea966429f86860"
+    },
+    {
+      "name": "0054_47333462_57361.318.png",
+      "sha256": "c612244cae98a2114cd20b5bc075d957775ccda03b5a686fd2073bc311e4d9bc"
+    },
+    {
+      "name": "0056_47333462_57361.651.png",
+      "sha256": "97bb4a577828ffada191ab2e0f5ccc783dec13f426a388fd95ca7b053b789e90"
+    },
+    {
+      "name": "0058_47333462_57361.984.png",
+      "sha256": "ad3a6686ff7a2c5e7cb5267d1fb108f940640622bd2a17c86742b5da96a6cdf3"
+    },
+    {
+      "name": "0060_47333462_57362.317.png",
+      "sha256": "f1545ae826e00a46cd1840de46154986f952f71ce515e022dff10294c124754f"
+    },
+    {
+      "name": "0062_47333462_57362.651.png",
+      "sha256": "1069d05f12fdeb1b5d91c7671b37a20d94c31a6b57900271ba4dcc455498fe4d"
+    },
+    {
+      "name": "0064_47333462_57362.984.png",
+      "sha256": "f162ea86c13d44d27cfef55fd3a055ad1c1b07fda5e05fca9da9cc0fe14a0017"
+    },
+    {
+      "name": "0066_47333462_57363.317.png",
+      "sha256": "aad90cbb1e5c410933d53d79b59a182b9794f301de95b63597518a38b6fe0d4f"
+    },
+    {
+      "name": "0068_47333462_57363.650.png",
+      "sha256": "cc7ee4af34e4bc218c6d8c41ee84de7dc5c2c1de00a36200cb5d772892f7682c"
+    },
+    {
+      "name": "0070_47333462_57363.983.png",
+      "sha256": "f8cb68a1c063aab16075c7da3c1235d638ed6cd6dfcb21a41a1ce6ada809086f"
+    },
+    {
+      "name": "0072_47333462_57364.317.png",
+      "sha256": "d7ca5d6838f5a593ad606ac607f92bb7bc31baf3c198bc67ef053e652b1f5b02"
+    },
+    {
+      "name": "0074_47333462_57364.650.png",
+      "sha256": "b56f85a1906638c4b5827d58fff2dd244aa6b228132a06319948f3f64d59a504"
+    },
+    {
+      "name": "0076_47333462_57364.983.png",
+      "sha256": "9f94db7678b2054211b9b36a8b4045c90246ed500610762d8ba93d5ad34705c9"
+    },
+    {
+      "name": "0078_47333462_57365.316.png",
+      "sha256": "758ccd44d7f38b1cdc48ce29f8defb20c74865244686635c06edcc5154e47ba5"
+    },
+    {
+      "name": "0080_47333462_57365.683.png",
+      "sha256": "4b254fe3f88503799230425a8311e950f59cbcfacddd8b899893856a3554c107"
+    },
+    {
+      "name": "0082_47333462_57366.016.png",
+      "sha256": "a6723e229db57d68059ce392963a2990fc0a0b8e5e5316ec4e64ef0e42096947"
+    },
+    {
+      "name": "0084_47333462_57366.349.png",
+      "sha256": "d35cde847aed15eb1afd82fc0cfb6563875c3794d02aada954267666ea7458f8"
+    },
+    {
+      "name": "0086_47333462_57366.682.png",
+      "sha256": "db77cf01db9764234ac0a2364e6a6c48849cdc93ea8a9883739d0f4589691e55"
+    },
+    {
+      "name": "0088_47333462_57367.015.png",
+      "sha256": "c0ac2c8af411858714b476cc65271b855bce01d65a925929ce66c552efb661b9"
+    },
+    {
+      "name": "0090_47333462_57367.349.png",
+      "sha256": "b4d7c192a09c77cbe2c1ceb1f3c0e2de8360520f937b62d807f5bec18eb327b5"
+    },
+    {
+      "name": "0092_47333462_57367.682.png",
+      "sha256": "9c70199475fabd4e9a2cb115ab006ccbaa26f874ed00804a63246b78d9803e01"
+    },
+    {
+      "name": "0094_47333462_57368.015.png",
+      "sha256": "f72fe9ca59032b81772a539854f3522b9e35ab5ec540cd757095a9039e7c81fe"
+    }
+  ],
+  "harnesses": {
+    "module-integration-cpu-checks.py": {
+      "sha256": "ef531b72c770f3711cd38df7666dfe5b00186239359e219381ba945cea54a17b",
+      "source": "import ast, hashlib, importlib, json, sys, tempfile\nfrom pathlib import Path\nfrom unittest.mock import patch\nimport cv2, numpy as np\nfrom PIL import Image\n\nROOT=Path('/root/.codex/worktrees/integrate-tsdf-rgb/module')\nsys.path.insert(0,str(ROOT))\nfrom recon import inputs\nRESULT={}\ndef check(name,fn):\n    try: RESULT[name]={'passed':True,'result':fn()}\n    except Exception as e: RESULT[name]={'passed':False,'error':repr(e)}\n    Path('/tmp/module-integration-cpu-results.json').write_text(json.dumps(RESULT,indent=2))\n    print(name,RESULT[name],flush=True)\n\ndef syntax():\n    files=[ROOT/'reconstruct.py',*ROOT.glob('recon/*.py'),*ROOT.glob('scripts/*.py')]\n    for p in files:ast.parse(p.read_text())\n    return len(files)\ncheck('python_syntax',syntax)\n\ndef recovery():\n    with tempfile.TemporaryDirectory(prefix='integration-input-') as t:\n        t=Path(t);src=t/'src';src.mkdir();rng=np.random.default_rng(42)\n        for i in range(16):Image.fromarray(rng.integers(0,256,(128,160,3),dtype='u1')).save(src/f'{i:02}.png')\n        original={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in src.iterdir()}\n        out=t/'job';out.mkdir();(out/'unrelated.txt').write_text('keep')\n        real=cv2.imwrite;n=0\n        def interrupted(*a,**k):\n            nonlocal n;n+=1\n            if n==2:raise InterruptedError('injected transient failure')\n            return real(*a,**k)\n        with patch.object(cv2,'imwrite',side_effect=interrupted):\n            try: inputs.prepare(src,out,16)\n            except InterruptedError: pass\n            else: raise AssertionError('failure not triggered')\n        assert not (out/'frames.json').exists() and (out/'images.preparing').exists()\n        count=inputs.prepare(src,out,16,resume=True)\n        frames=json.loads((out/'frames.json').read_text())\n        assert count==16 and all((out/'images'/f['name']).is_file() for f in frames)\n        assert not (out/'images.preparing').exists() and not (out/'prepare-incomplete.json').exists()\n        try:inputs.prepare(src,out,16,resume=True)\n        except FileExistsError:pass\n        else:raise AssertionError('overwrote completed frames')\n        assert (out/'unrelated.txt').read_text()=='keep'\n        legacy=t/'legacy';legacy.mkdir();(legacy/'images').mkdir();(legacy/'images/stale.jpg').write_bytes(b'partial')\n        assert inputs.prepare(src,legacy,16,resume=True)==16\n        assert not (legacy/'images/stale.jpg').exists()\n        # Interrupt between publishing images and the frame list.\n        publication=t/'publication';publication.mkdir();real_replace=Path.replace\n        def interrupt_rename(p,target):\n            if p.name=='frames.preparing.json': raise InterruptedError('before manifest publish')\n            return real_replace(p,target)\n        with patch.object(Path,'replace',interrupt_rename):\n            try:inputs.prepare(src,publication,16)\n            except InterruptedError:pass\n            else:raise AssertionError('rename failure not triggered')\n        assert (publication/'images').is_dir() and not (publication/'frames.json').exists()\n        assert inputs.prepare(src,publication,16,resume=True)==16\n        wrong=t/'wrong';wrong.mkdir();(wrong/'prepare-incomplete.json').write_text(json.dumps({'source':'different','limit':16}))\n        try:inputs.prepare(src,wrong,16,resume=True)\n        except ValueError:pass\n        else:raise AssertionError('accepted changed preparation identity')\n        assert original=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in src.iterdir()}\n        return dict(images=count,partial_write_recovered=True,publication_gap_recovered=True,legacy_recovered=True,completed_protected=True,unrelated_and_sources_preserved=True)\ncheck('transactional_prepare_and_recovery',recovery)\n\ndef insufficient():\n    with tempfile.TemporaryDirectory(prefix='integration-duplicate-') as t:\n        t=Path(t);src=t/'src';src.mkdir();out=t/'out';out.mkdir()\n        for i in range(12):Image.fromarray(np.full((128,160,3),128,'u1')).save(src/f'{i}.png')\n        for resume in (False,True):\n            try:inputs.prepare(src,out,12,resume=resume)\n            except ValueError as e:assert '12 distinct' in str(e)\n            else:raise AssertionError('accepted duplicate frames')\n            assert not (out/'frames.json').exists()\n        return dict(rejected_twice=True,no_completed_manifest=True)\ncheck('insufficient_frames_not_marked_complete',insufficient)\n\ndef notebook():\n    import subprocess,types,zipfile\n    nb=json.loads((ROOT/'notebooks/mvs_known_pose_colab.ipynb').read_text())\n    codes=[''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code']\n    embedded={s.splitlines()[0].split(' ',1)[1]:s.split('\\n',1)[1] for s in codes if s.startswith('%%writefile ')}\n    for name,source in embedded.items():assert source.rstrip()==(ROOT/name).read_text().rstrip(),name\n    for s in codes:\n        if not s.startswith('%%'):ast.parse('\\n'.join(l for l in s.splitlines() if not l.startswith(('!','%'))))\n    with tempfile.TemporaryDirectory(prefix='integration-colab-') as t:\n        t=Path(t);project=t/'project';downloads=[];calls=[]\n        google=types.ModuleType('google');colab=types.ModuleType('google.colab')\n        colab.files=types.SimpleNamespace(download=lambda p:downloads.append(p));google.colab=colab\n        cfg=next(s for s in codes if s.startswith('# 3.'))\n        env={};exec('\\n'.join(l for l in cfg.splitlines() if not l.startswith('%')).replace(\"Path('/content/module')\",f\"Path({str(project)!r})\"),env)\n        # repr(Path) needs the imported class; replace assignment with the local Path directly.\n        env.update(PROJECT=project,RUN='mvs_known_pose_002',DEVICE='cpu')\n        rd=project/'outputs'/env['RUN'];(rd/'export').mkdir(parents=True);(rd/'sparse').mkdir()\n        for name in ('export/frames.json','sparse/cameras.bin','selected_frames.json'):(rd/name).write_text('fixture')\n        report={'run_name':env['RUN'],'stages':{s:{'status':'ok'} for s in ('prepare','stereo','export')}}\n        (rd/'report.json').write_text(json.dumps(report))\n        def run(args,**kwargs):calls.append(args);return subprocess.CompletedProcess(args,0,stdout='fixture GPU')\n        env['subprocess']=types.SimpleNamespace(run=run);env['sys']=sys\n        with patch.dict(sys.modules,{'google':google,'google.colab':colab}):\n            exec(next(s for s in codes if s.startswith('# 5.')),env)\n            pack=next(s for s in codes if s.startswith('# 6.')).replace(\"Path('/content')\",f\"Path({str(t)!r})\")\n            exec(pack,env)\n            exec(next(s for s in codes if s.startswith('# 7.')),env)\n            with zipfile.ZipFile(downloads[-1]) as z:\n                assert all(n.startswith('outputs/mvs_known_pose_002/') for n in z.namelist())\n            assert calls[0][calls[0].index('--run-name')+1]=='mvs_known_pose_002'\n            assert calls[0][calls[0].index('--device')+1]=='cpu'\n            report['stages']['export']['status']='failed';(rd/'report.json').write_text(json.dumps(report));n=len(downloads)\n            try:exec(pack,env)\n            except AssertionError:pass\n            else:raise AssertionError('packaged failed run')\n            assert len(downloads)==n\n        return dict(embedded_files=len(embedded),fallback_run_packed='mvs_known_pose_002',failed_run_not_downloaded=True,drive_opt_in=True)\ncheck('colab_runtime_fallback_and_packaging',notebook)\n\nassert all(r['passed'] for r in RESULT.values()),RESULT\n"
+    },
+    "module-integration-stereo-checks.py": {
+      "sha256": "3c052c19721f949e36ef37fe2abecec172ffc527656ad6507eae26f486d97401",
+      "source": "import importlib.util,inspect,json,sys\nfrom pathlib import Path\nimport numpy as np,torch\nROOT=Path('/root/.codex/worktrees/integrate-tsdf-rgb/module')\nsys.path.insert(0,str(ROOT))\nfrom recon import stereo\nspec=importlib.util.spec_from_file_location('old_stereo','/tmp/module-pr4-review-eeef559/recon/stereo.py')\nold=importlib.util.module_from_spec(spec);spec.loader.exec_module(old)\nfixture=Path('/tmp/module-pr4-neighbor-check')\ncams=[c for c in json.loads(Path('/tmp/module-pr4-e2e/cameras.json').read_text()) if not c['held_out']]\nfor c in cams:c.update(width=64,height=48,f=c['f']/10)\nd=json.loads(Path('/tmp/module-pr4-e2e/depth.json').read_text())\nreal=stereo.F.grid_sample\ndef run(module,name,force_one=False):\n    out=ROOT/'outputs'/name;(out/'rgb').mkdir(parents=True)\n    for c in cams:(out/'rgb'/c['name']).symlink_to(fixture/'rgb'/c['name'])\n    rows={};first={}\n    def sample(*args,**kwargs):\n        value=real(*args,**kwargs)\n        frame=inspect.currentframe().f_back\n        if frame.f_code.co_name=='patchmatch':\n            v=frame.f_locals\n            if 'j' in v and 'ok' in v:\n                i,j=int(v['i']),int(v['j']);rows.setdefault(i,[]).append(j)\n                if j!=i:first.setdefault(i,j)\n                if force_one:\n                    # Exactly one external supporting view; a self-view must not make it pass.\n                    value=torch.zeros_like(value)\n                    if j==i or j==first.get(i):value[0,0]=v['q'][...,2].clamp_min(0)\n        return value\n    module.F.grid_sample=sample\n    try:\n        stats=module.patchmatch(out,cams,d['median_z'],d['near'],d['far'],lambda *a,**k:None)\n        status='ok'\n    except ValueError as e:\n        if 'Too few consistent depth' not in str(e):raise\n        stats={'error':str(e)};status='rejected'\n    finally:module.F.grid_sample=real\n    return dict(status=status,stats=stats,includes_self=sum(i in js for i,js in rows.items()),views_observed=len(rows))\nresult={'before_one_other':run(old,'integration_old_one_other',True),\n        'after_one_other':run(stereo,'integration_fixed_one_other',True),\n        'after_real_depth':run(stereo,'integration_fixed_neighbors',False)}\nassert result['before_one_other']['status']=='ok' and result['before_one_other']['includes_self']==10\nassert result['after_one_other']['status']=='rejected' and result['after_one_other']['includes_self']==0\nassert result['after_real_depth']['includes_self']==0 and result['after_real_depth']['views_observed']==10\nPath('/tmp/module-integration-stereo-results.json').write_text(json.dumps(result,indent=2))\nprint(json.dumps(result,indent=2))\n"
+    },
+    "module-integration-official-checks.py": {
+      "sha256": "51626a15cde1c04bd9c0aef6670e4670af21e3a3824337caca1404b6db359bb8",
+      "source": "import hashlib,json,subprocess,sys\nfrom pathlib import Path\nimport numpy as np,pycolmap as pc,yaml\nROOT=Path('/root/.codex/worktrees/integrate-tsdf-rgb/module')\nsys.path.insert(0,str(ROOT/'scripts'))\nimport run_mvs,run_tsdf\nresult={}\ndef run(name,args):\n    p=subprocess.run([sys.executable,*map(str,args)],cwd=ROOT,text=True,capture_output=True)\n    Path('/tmp/'+name+'.log').write_text(p.stdout+p.stderr)\n    return p\n\ncfg=yaml.safe_load((ROOT/'configs/mvs_known_pose.yaml').read_text())\nraw=Path('/tmp/module-pr3-review-d5653b9/review_fixtures/raw')\nout=ROOT/'outputs/integration_known_pose'\nprepared=run_mvs.stage_prepare(cfg,out,raw,pc.Device.cpu)\nreport=dict(run_name=out.name,scene_id=cfg['scene_id'],config=cfg,config_file='configs/mvs_known_pose.yaml',stages={'prepare':prepared})\n(out/'report.json').write_text(json.dumps(report))\nresult['cpu_prepare']=prepared\nrec=pc.Reconstruction(out/'mvs/sparse')\ndd=out/'mvs/stereo/depth_maps';dd.mkdir(parents=True,exist_ok=True)\nfor im in rec.images.values():\n    cam=rec.cameras[im.camera_id];a=np.ones((cam.height,cam.width),np.float32)\n    (dd/f'{im.name}.geometric.bin').write_bytes(f'{cam.width}&{cam.height}&1&'.encode()+a.T[...,None].tobytes(order='F'))\noriginal=(out/'report.json').read_bytes()\nrejections=[]\nfor key in ('scene_id','patch_match'):\n    wrong=json.loads(json.dumps(cfg))\n    if key=='scene_id':wrong[key]='99999999'\n    else:wrong[key]['window_radius']+=1\n    path=Path('/tmp/integration-wrong-'+key+'.yaml');path.write_text(yaml.safe_dump(wrong))\n    p=run('integration-resume-reject-'+key,['scripts/run_mvs.py','--run-name',out.name,'--stages','export','--config',path])\n    assert p.returncode!=0 and 'Resume config differs' in p.stderr,(p.stdout,p.stderr)\n    assert (out/'report.json').read_bytes()==original and not (out/'export').exists()\n    rejections.append(key)\nresult['resume_rejected_before_write']=rejections\np=run('integration-mvs-export',['scripts/run_mvs.py','--run-name',out.name,'--stages','export','--config',ROOT/'configs/mvs_known_pose.yaml'])\nassert p.returncode==0,(p.stdout,p.stderr)\nreport=json.loads((out/'report.json').read_text());assert report['stages']['export']['config']==cfg\nmanifest=out/'export/frames.json';items=run_tsdf.manifest_items(manifest)[0]\nassert len(items)==4\nresult['export_to_tsdf']=dict(frames=len(items),stage_config_recorded=True)\np=run('integration-tsdf',['scripts/run_tsdf.py','--frames-manifest',manifest,'--run-name','integration_tsdf_known_pose'])\nassert p.returncode==0,(p.stdout,p.stderr)\ntsdf=ROOT/'outputs/integration_tsdf_known_pose'\nroundtrip=run_tsdf.manifest_items(tsdf/'frames.json')[0]\nassert len(roundtrip)==4 and all(i['rgb'].is_file() and i['depth'].is_file() for i in roundtrip)\nresult['tsdf_roundtrip']=dict(frames=len(roundtrip),mesh=json.loads((tsdf/'report.json').read_text())['mesh'])\nwrong=json.loads(manifest.read_text());wrong['world_units']='SfM'\npath=out/'export/wrong-units.json';path.write_text(json.dumps(wrong))\ntry:run_tsdf.manifest_items(path)\nexcept ValueError as e:assert 'convert SfM scale' in str(e)\nelse:raise AssertionError('accepted arbitrary SfM units as metric')\nresult['reject_nonmetric_manifest']=True\nlegacy=json.loads(manifest.read_text())\nfor k in ('schema_version','world_units','depth_unit','path_base'):legacy.pop(k)\npath=out/'export/legacy.json';path.write_text(json.dumps(legacy))\nassert len(run_tsdf.manifest_items(path)[0])==4\nresult['legacy_mvs_manifest_supported']=True\np=run('integration-glb',['scripts/export_glb.py','--input',tsdf/'mesh.ply','--output',tsdf/'mesh_web.glb','--up-axis','z'])\nassert p.returncode==0,(p.stdout,p.stderr)\nresult['glb_bytes']=(tsdf/'mesh_web.glb').stat().st_size\nPath('/tmp/module-integration-official-results.json').write_text(json.dumps(result,indent=2))\nprint(json.dumps(result,indent=2))\n"
+    },
+    "module-integration-real-api.py": {
+      "sha256": "71ac3735cd3ecfc631f748d32f2fc0db6109503ef0584c84d4878cf7f2faddb9",
+      "source": "import json,sys,time\nfrom pathlib import Path\nsys.path.insert(0,'/root/.codex/worktrees/integrate-tsdf-rgb/module')\nfrom fastapi.testclient import TestClient\nimport server\n\nserver.ROOT=Path('/root/.codex/worktrees/integrate-tsdf-rgb/module/outputs/integration_api_jobs')\noriginal=server.subprocess.run\ndef short_training(cmd,*args,**kwargs):\n    # Keep the actual worker, child process, queue, reconstruction and artifact routes.\n    # Only reduce training from 10,000 to 100 steps for an execution smoke test.\n    if any(str(x).endswith('/reconstruct.py') for x in cmd):\n        cmd=list(cmd)+['--steps','100']\n    return original(cmd,*args,**kwargs)\nserver.subprocess.run=short_training\nstart=time.monotonic()\nwith TestClient(server.app) as client:\n    files=[('files',(p.name,p.read_bytes(),'image/png')) for p in sorted(Path('/tmp/module-integration-input48').glob('*.png'))]\n    r=client.post('/jobs',files=files);assert r.status_code==202,r.text\n    initial=r.json();print('accepted',initial,flush=True)\n    last=None\n    for n in range(300):\n        status=client.get(initial['status_url']).json()\n        if status!=last:print('status',status,flush=True);last=status\n        if status['state'] in ('failed','completed'):break\n        time.sleep(2)\n    downloads={}\n    if status['state']=='completed':\n        for name,url in status['artifacts'].items():\n            r=client.get(url);assert r.status_code==200 and r.content,name\n            downloads[name]=dict(bytes=len(r.content),matches_disk=r.content==(server.ROOT/initial['id']/'result'/name).read_bytes())\n        assert client.get(initial['status_url']+'/files/params.pt').status_code==404\n    result=dict(state=status['state'],seconds=time.monotonic()-start,input_photos=len(files),training_steps_override=100,job=initial['id'],status=status,downloads=downloads)\n    Path('/tmp/module-integration-api-results.json').write_text(json.dumps(result,indent=2))\n    assert status['state']=='completed',status\nprint(json.dumps(result,indent=2))\n"
+    }
+  },
+  "source_files": {
+    "reconstruct.py": "f0e507a8b2147f29f5f939ba7513500212c95637575f7c56b18361812fafa2b6",
+    "requirements-reconstruction.txt": "f2e6b81a32fe38d358edbaf4838980e4569c9b0602902ef542efe7f37a4cd8e2",
+    "recon/stereo.py": "359a6b2de460cdd4a704a7053892e026360249922028e4a49bcf7591405d7fc2",
+    "recon/texture.py": "b24df3a6a077883e6f302cf316cfee42603dff15368cf0f849526be6b7232653",
+    "recon/train.py": "dd2c21055074ac533e8a7fe38db388a391ff7a620db3cadaa82c51526e5865e2",
+    "recon/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recon/geometry.py": "0675dfea0519304e5337e43f28225a87b2fb180ea22cc804f4a17137b03d0fb8",
+    "recon/sfm.py": "0fd6781d5a13630b8bf481dff305f1054f354266c095b135f48cc5772d4411bc",
+    "recon/glb.py": "ac2fab042fe3309060654e2c68645bcf675bf8690e8442dfdca2fc3234173e03",
+    "recon/export.py": "748eee15e11c7c9e403dc41f29a3bff760e62fec63fc78d149f481cb0b74c3b7",
+    "recon/inputs.py": "3daf40f25ada3be1b8ce55b96be0a7186d98ffdea8a89b5de37e754da720beba",
+    "scripts/run_mvs.py": "5e1594390a42e22a718c6b62fb499c69dd05fbb4566a11708b7323f91a41a4de",
+    "scripts/run_tsdf.py": "441083fc72f09efac219cc5ed7420841c29571623aa90ce1b5f97a593f67372d",
+    "scripts/build_mvs_notebook.py": "1205b1b3e7e0fb0113dfa2aa7c88f1e367b66eab9e841a4ed8a7bc41c295fe4d",
+    "notebooks/mvs_known_pose_colab.ipynb": "4054915328c22d06b2cbb170bbf32b626072f8006c76a2980820e63dc799f685"
+  },
+  "local_merge_commit": "75afbe5",
+  "publication": {
+    "method": "connected GitHub Git objects API",
+    "merge_tree": "321043a21fdccb57173ebfdfb9ea9de8705f0e83",
+    "preserves_pr3_parent": true
+  }
+}

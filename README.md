@@ -9,12 +9,25 @@
 請另建一個環境安裝正式流程的套件，它和下方第一階段 SfM 的 `.venv` 不同：
 
 ```bash
+python3.10 -m venv .venv-recon
+source .venv-recon/bin/activate
 python -m pip install -r requirements-reconstruction.txt
 python reconstruct.py --input data/room/images --output outputs/my_room
 python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-第二行重建一個場景，`--input` 請換成自己的照片資料夾或影片。第三行啟動可上傳照片或影片的測試頁。兩者可以單獨使用。
+`reconstruct.py` 重建一個場景，`--input` 請換成自己的照片資料夾或影片；`uvicorn` 啟動上傳測試頁，兩者可以單獨使用。
+
+此環境固定 setuptools 75.8.0，因 PyTorch 2.1.2 載入 gsplat CUDA 時仍需要 pkg_resources。 若用 uv 安裝，使用 `uv pip install --index-strategy unsafe-best-match -r requirements-reconstruction.txt`，讓官方 PyPI 與 PyTorch 索引採用和 pip 相同的選版方式；uv 預設可能只查到 PyTorch 索引的舊 setuptools。完成狀態只表示產物齊全，仍須檢查定位比例、網格缺口與自拍資料畫質。
+
+| 流程 | 環境 | 資料與用途 |
+|---|---|---|
+| 第一階段 SfM | `.venv`，PyCOLMAP 3.11.1 | 保存原 baseline、抽樣及補配對實驗 |
+| 正式 RGB 後端 | `.venv-recon`，PyCOLMAP 3.11.1／gsplat | RGB→SfM→自製 PatchMatch→TSDF／3DGS→上傳成果 |
+| 官方深度 TSDF／評估 | `.venv-tsdf`，Open3D 0.19.0 | LiDAR 保底或毫米深度 manifest 的融合與比較 |
+| 官方位姿 COLMAP MVS | Colab，或獨立 `.venv-mvs`，PyCOLMAP 4.2.1 CUDA | 官方位姿驗證線；不裝入正式 RGB 後端環境 |
+
+三條研究／產品流程可共存在儲存庫中；其深度檔案與座標不會因合併程式而自動互通。接口與驗證見 [整合交付](docs/integration-stage.md)。
 
 ## 系統流程
 
@@ -139,7 +152,7 @@ python scripts/check_environment.py
 
 VS Code 已設定預設 interpreter 為 `${workspaceFolder}/.venv/bin/python`。
 若既有視窗沒有切換，使用 `Python: Select Interpreter` 選取該路徑，再開新終端機。
-後續 Python 套件一律使用這個環境的 `python -m pip` 安裝。
+本節第一階段的套件使用此環境的 `python -m pip`；正式 RGB、Open3D 與官方位姿 MVS 請依上表各用自己的環境。
 `.python/` 放置本專案下載的 Python；`.venv/` 不繼承系統 site-packages。
 
 ## 重建第一階段環境
@@ -213,12 +226,14 @@ python -m http.server 8765                                # 開 http://localhost
 ```bash
 python scripts/compare_depth.py --mvs-run outputs/mvs_known_pose_001      # 和同一時刻的 LiDAR 深度比較
 python scripts/run_tsdf.py --frames-manifest outputs/mvs_known_pose_001/export/frames.json --run-name tsdf_mvs_001
+python scripts/export_glb.py --input outputs/tsdf_mvs_001/mesh.ply --output outputs/tsdf_mvs_001/mesh_web.glb --up-axis z
 python scripts/compare_to_arkit.py --run outputs/tsdf_mvs_001
 # 公平對照：LiDAR 只用和 MVS 相同的時刻
 python scripts/run_tsdf.py --run-name tsdf_lidar_same_frames_001 --same-frames-as outputs/mvs_known_pose_001/export/frames.json
 ```
 
-有 GPU 的 Linux 機器可直接 `pip install pycolmap-cuda12==4.2.1` 後執行 `python scripts/run_mvs.py --run-name <名稱>`。
+有 GPU 的 Linux 機器若自行執行，請另建 `.venv-mvs` 安裝 `pycolmap-cuda12==4.2.1 pyyaml requests pillow`，不要升級 `.venv` 或 `.venv-recon` 的 PyCOLMAP。本機 CUDA PatchMatch 的驅動組合仍需個別驗證；目前完整 GPU 紀錄來自 Colab。
+續跑必須使用與 prepare 完全相同的 YAML；要改場景、抽樣或 PatchMatch 參數，請另開 run。Notebook 的 RUN／DEVICE 在共用設定格修改，執行與打包會同步沿用。
 筆記本內嵌 `run_mvs.py` 等檔案的副本，改過這些檔案要重跑 `python scripts/build_mvs_notebook.py`。
 
 ## 環境決策與紀錄

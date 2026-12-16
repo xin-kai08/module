@@ -4,11 +4,11 @@
 
 ```bash
 cd /root/module/final
-source /tmp/module-gs310/bin/activate
+source .venv-recon/bin/activate
 python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-換環境時用 Linux x86_64、Python 3.10、支援 CUDA 11.8 的 NVIDIA GPU 與有 libx264 的 ffmpeg。建立乾淨虛擬環境後執行 `python -m pip install -r requirements-reconstruction.txt`。既有環境實測 V100 32 GB。若透過 VS Code 遠端開發，轉送 8000 到本機。
+換環境時用 Linux x86_64、Python 3.10、支援 CUDA 11.8 的 NVIDIA GPU 與有 libx264 的 ffmpeg。建立獨立 `.venv-recon` 後執行 `python -m pip install -r requirements-reconstruction.txt`；不要在此環境安裝官方位姿 MVS 的 PyCOLMAP 4.2.1。套件清單含 setuptools 75.8.0，供舊版 PyTorch 載入 gsplat。既有環境實測 V100 32 GB。若透過 VS Code 遠端開發，轉送 8000 到本機。
 
 ## 網頁串接
 
@@ -103,3 +103,10 @@ Viewer 在 1484 像素寬時與訓練渲染器相差 42 dB，幾乎一致。移�
 照片配對時 COLMAP 3.11.1 偶爾會在原生程式中崩潰（unordered_map::at）。此步驟已移到子程序並自動重試，最後一次限制為單核心。
 
 尚未測試：真實手機影片、實機瀏覽器、多人同時使用。尚無登入、使用者隔離與流量限制，不可直接公開到網際網路。
+
+## 整合修正（2026-12-16）
+
+- 小場景 MVS 的一致性計數現在明確排除參考影像自己，要求至少兩個其他視角。新的 depth.json 記錄此契約；12 個以下視角的舊快取沒有標記時，續跑會要求使用新輸出目錄，避免沿用舊過濾結果。
+- prepare 先寫 images.preparing／frames.preparing.json，完成後才發布 images／frames.json。若尚未完成可用原設定 --resume 重建該任務的半成品；已完成的資料與其他任務不會被清理。
+- 這次是環境、恢復與正確性修正，未以保留影像調參，也不宣稱房間覆蓋或 PSNR 改善。驗證與限制見 [整合交付](integration-stage.md)。
+- PR #2 的 handoff/rgb1805 是另一份可用 SfM 交付；目前正式入口仍由自己的照片重算 SfM。若要共用既有模型，需要額外入口及照片／內參適配，不能只把 PINHOLE 去畸變模型覆蓋 registered。

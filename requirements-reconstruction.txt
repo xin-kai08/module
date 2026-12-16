@@ -1,5 +1,7 @@
 --extra-index-url https://download.pytorch.org/whl/cu118
 torch==2.1.2+cu118
+# torch 2.1 cpp_extension imports pkg_resources when gsplat first loads CUDA.
+setuptools==75.8.0
 gsplat @ https://github.com/nerfstudio-project/gsplat/releases/download/v1.5.3/gsplat-1.5.3%2Bpt21cu118-cp310-cp310-linux_x86_64.whl
 numpy==1.26.4
 opencv-python-headless==4.10.0.84

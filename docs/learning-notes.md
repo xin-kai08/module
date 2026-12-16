@@ -6,12 +6,13 @@
 
 | 名稱 | 類型與工作 |
 |---|---|
-| COLMAP／PyCOLMAP | 重建工具／Python 介面；目前使用 CPU 版 PyCOLMAP |
+| COLMAP／PyCOLMAP | 重建工具／Python 介面；RGB 後端用 3.11.1 CPU，官方位姿 MVS 用獨立 4.2.1 CUDA |
 | SfM | 方法：由多視角照片估計相機與稀疏點雲 |
 | MVS | 方法：利用照片及已知相機參數估計稠密深度，再融合幾何 |
-| TSDF | 表示與融合方法：融合已知深度，從零交界提取表面；RGB-D 保底線使用（`scripts/run_tsdf.py`） |
+| TSDF | 表示與融合方法：融合已知深度，從零交界提取表面；RGB 後端 `recon/geometry.py` 與官方深度保底線 `scripts/run_tsdf.py` 各有實作 |
 | 3DGS | 用許多具有位置、形狀、顏色與不透明度的高斯表示場景，逐場景最佳化 |
-| Splatfacto | Nerfstudio 中的一套 3DGS 實作；目前尚未安裝與驗證 |
+| Splatfacto | Nerfstudio 的 3DGS 實作；本專案正式流程目前使用 gsplat 自寫訓練，未採用 Splatfacto |
+| gsplat | Gaussian rasterization 與增密工具；正式訓練邏輯在 recon/train.py |
 
 SfM／MVS baseline 主要使用幾何演算法，不需先訓練通用的照片轉深度網路。
 3DGS 的訓練是針對每個場景調整其高斯參數，不是訓練一次就能直接輸出所有房間。
@@ -109,3 +110,11 @@ HTML 最多抽樣顯示 25,000 點，PNG 暫隱藏最遠 2% 點，不影響原�
 - BA 的求解警告是品質檢查的一部分，程序結束碼 0 不代表每次最佳化步驟都成功。
 
 本階段實際例子及數據見 [分塊診斷與補配對報告](sfm-bridge-stage.md)。
+
+## 整合時的接口
+
+- 正式 RGB 後端的 mvs.npz 是相機 Z 深度、0 無效、浮點 SfM 相對單位；T 是 world→camera。
+- 官方 MVS／TSDF 的 frames.json 指定 millimetres 深度、metres 世界位姿與 cam_to_world；path_base 是 manifest 或 project。舊 MVS manifest 仍預設為 manifest-relative。
+- uint16 毫米深度與公尺位姿不能直接接任意 SfM 單位；要有同一尺度、內參、照片順序及完整座標轉換。
+- 「自己加一個其他視角」不等於「兩個其他視角」。排序將自己放最後，仍需要在短列表中明確排除。
+- 續跑依賴完成標記，目錄存在可能只是半成品。
