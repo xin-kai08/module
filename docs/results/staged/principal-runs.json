@@ -1,0 +1,75 @@
+{
+  "runs": [
+    {
+      "label": "p1-rgb300-v1",
+      "command": [
+        "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--input",
+        "data/prepared/47333462_vga_wide_all/images",
+        "--output",
+        "/root/.codex/worktrees/staged-reconstruction/module/outputs/p1-rgb300-v1",
+        "--limit",
+        "300",
+        "--steps",
+        "10000"
+      ],
+      "start_unix": 1797432291.0229795,
+      "seconds": 420.2105164527893,
+      "exit": 0,
+      "stop_reason": null
+    },
+    {
+      "label": "p1-pr2-300-v1",
+      "start_unix": 1797432711.233496,
+      "seconds": 649.3424768447876,
+      "exit": null,
+      "exit_observation": "parent interrupted; terminal status observed independently",
+      "state": "completed",
+      "stop_reason": null,
+      "command": [
+        "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--input",
+        "data/prepared/47333462_vga_wide_all/images",
+        "--sfm-model",
+        "handoff/rgb1805/sparse/0",
+        "--image-hashes",
+        "handoff/rgb1805/images.sha256",
+        "--output",
+        "/root/.codex/worktrees/staged-reconstruction/module/outputs/p1-pr2-300-v1",
+        "--limit",
+        "300",
+        "--steps",
+        "10000"
+      ],
+      "command_source": "Captured running process argv; original supervisor exit not observed"
+    },
+    {
+      "label": "p2-rgb300-v1",
+      "command": [
+        "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--input",
+        "data/prepared/41069021_vga_wide_all/images",
+        "--output",
+        "/root/.codex/worktrees/staged-reconstruction/module/outputs/p2-rgb300-v1",
+        "--limit",
+        "300",
+        "--steps",
+        "10000"
+      ],
+      "start_unix": 1797433360.5807502,
+      "seconds": 432.1948413848877,
+      "exit": 0,
+      "stop_reason": null
+    }
+  ],
+  "conservative_seconds": 1501.7478346824646,
+  "p0_reserved_seconds": 300,
+  "supervisor_interruption": {
+    "state": "original supervisor exited SIGTERM; cause unverified",
+    "child_pid": 64841,
+    "child_continued": true
+  }
+}

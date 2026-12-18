@@ -8,9 +8,11 @@
 - [固定流程、目前進度、接口與下一階段](docs/project-plan.md)
 - [Agent 接手、PR 登記與人工合併規範](docs/agent-handoff.md)
 - [工作登記入口與本組員下一步](docs/work-register.md)
-- [本次文件交付](docs/collaboration-stage.md)
+- [分段執行、SfM／深度接手使用方式](docs/staged-reconstruction.md)
+- [本次實作與場景驗證交付](docs/staged-reconstruction-stage.md)
+- [原共同流程文件交付](docs/collaboration-stage.md)
 
-三位組員不固定分工，接手者需遵守階段接口並公開工作登記。**Agent 只能提交／更新 PR，合併 main 由組員本人操作。** 目前先確定共同基準，下一項實驗合併後再由使用者選定。
+三位組員不固定分工，接手者需遵守階段接口並公開工作登記。**Agent 只能提交／更新 PR，合併 main 由組員本人操作。** 本分支新增分段執行與成果接手；場景驗證的實際結果及限制見本次實作交付。
 
 ## 執行完整重建
 

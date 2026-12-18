@@ -1,0 +1,113 @@
+{
+  "runs": [
+    {
+      "label": "p0-sfm-stop-v1",
+      "command": [
+        "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--input",
+        "/root/.codex/worktrees/staged-reconstruction/module/outputs/p0-full-v1/images",
+        "--sfm-model",
+        "/root/.codex/worktrees/staged-reconstruction/module/outputs/p0-full-v1/registered",
+        "--image-hashes",
+        "/root/.codex/worktrees/staged-reconstruction/module/outputs/p0-image-hashes.sha256",
+        "--output",
+        "outputs/p0-sfm-stop-v1",
+        "--limit",
+        "48",
+        "--steps",
+        "100",
+        "--to-stage",
+        "sfm"
+      ],
+      "exit": 0,
+      "seconds": 0.6048500537872314,
+      "log": "outputs/p0-sfm-stop-v1.log"
+    },
+    {
+      "label": "p0-sfm-resume-v1",
+      "command": [
+        "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--output",
+        "/root/.codex/worktrees/staged-reconstruction/module/outputs/p0-sfm-stop-v1",
+        "--resume",
+        "--from-stage",
+        "mvs"
+      ],
+      "exit": 0,
+      "seconds": 47.14564228057861,
+      "log": "outputs/p0-sfm-resume-v1.log"
+    },
+    {
+      "label": "p0-mesh-only-v1",
+      "command": [
+        "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--import-workspace",
+        "/root/.codex/worktrees/staged-reconstruction/module/outputs/p0-full-v1",
+        "--output",
+        "outputs/p0-mesh-only-v1",
+        "--stages",
+        "tsdf",
+        "export",
+        "--export-kind",
+        "mesh"
+      ],
+      "exit": 0,
+      "seconds": 8.077577590942383,
+      "log": "outputs/p0-mesh-only-v1.log"
+    },
+    {
+      "label": "p0-gs-only-v1",
+      "command": [
+        "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--import-workspace",
+        "/root/.codex/worktrees/staged-reconstruction/module/outputs/p0-full-v1",
+        "--output",
+        "outputs/p0-gs-only-v1",
+        "--stages",
+        "train",
+        "export",
+        "--export-kind",
+        "gaussians"
+      ],
+      "exit": 0,
+      "seconds": 12.782238006591797,
+      "log": "outputs/p0-gs-only-v1.log"
+    },
+    {
+      "label": "p0-pr2-import-v1",
+      "command": [
+        "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--input",
+        "data/prepared/47333462_vga_wide_all/images",
+        "--sfm-model",
+        "handoff/rgb1805/sparse/0",
+        "--image-hashes",
+        "handoff/rgb1805/images.sha256",
+        "--output",
+        "outputs/p0-pr2-import-v1",
+        "--limit",
+        "24",
+        "--steps",
+        "100",
+        "--to-stage",
+        "sfm"
+      ],
+      "exit": 0,
+      "seconds": 4.788847923278809,
+      "log": "outputs/p0-pr2-import-v1.log"
+    }
+  ],
+  "equivalence": {
+    "T": 0.0,
+    "f": 0.0,
+    "rgb": 0.0,
+    "depth": 0.0
+  },
+  "independent_branches": true,
+  "pr2_import": true
+}

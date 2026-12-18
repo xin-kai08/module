@@ -1,0 +1,50 @@
+[
+  {
+    "label": "p0-raw-stop-v1",
+    "command": [
+      "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+      "reconstruct.py",
+      "--input",
+      "data/prepared/p0-48/images",
+      "--output",
+      "/root/.codex/worktrees/staged-reconstruction/module/outputs/p0-raw-stop-v1",
+      "--limit",
+      "48",
+      "--steps",
+      "100",
+      "--to-stage",
+      "sfm"
+    ],
+    "seconds": 30.355647563934326,
+    "exit": 0
+  },
+  {
+    "label": "p0-raw-resume-v1",
+    "command": [
+      "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+      "reconstruct.py",
+      "--output",
+      "/root/.codex/worktrees/staged-reconstruction/module/outputs/p0-raw-stop-v1",
+      "--resume",
+      "--from-stage",
+      "mvs"
+    ],
+    "seconds": 71.96887421607971,
+    "exit": 0
+  },
+  {
+    "label": "p1-handoff-export-v1",
+    "command": [
+      "/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/bin/python",
+      "reconstruct.py",
+      "--import-workspace",
+      "/root/.codex/worktrees/staged-reconstruction/module/outputs/p1-pr2-300-v1",
+      "--output",
+      "/root/.codex/worktrees/staged-reconstruction/module/outputs/p1-handoff-export-v1",
+      "--stages",
+      "export"
+    ],
+    "seconds": 47.4051992893219,
+    "exit": 0
+  }
+]

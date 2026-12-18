@@ -1,0 +1,946 @@
+{"state": "running", "stage": "validation", "percent": 0}
+{"state": "running", "stage": "prepare", "percent": 1}
+{"state": "running", "stage": "sfm", "percent": 10}
+I20261216 22:40:21.800423 128060902864576 misc.cc:44]
+==============================================================================
+Feature extraction
+==============================================================================
+I20261216 22:40:21.801521 128060422616768 sift.cc:727] Creating SIFT CPU feature extractor
+I20261216 22:40:21.801776 128060414224064 sift.cc:727] Creating SIFT CPU feature extractor
+I20261216 22:40:21.801818 128060405831360 sift.cc:727] Creating SIFT CPU feature extractor
+I20261216 22:40:21.801908 128060397438656 sift.cc:727] Creating SIFT CPU feature extractor
+I20261216 22:40:22.144320 128060389045952 feature_extraction.cc:258] Processed file [1/48]
+I20261216 22:40:22.144397 128060389045952 feature_extraction.cc:261]   Name:            0000.jpg
+I20261216 22:40:22.144413 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.144425 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.144446 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.144465 128060389045952 feature_extraction.cc:280]   Features:        729
+I20261216 22:40:22.166774 128060389045952 feature_extraction.cc:258] Processed file [2/48]
+I20261216 22:40:22.166852 128060389045952 feature_extraction.cc:261]   Name:            0003.jpg
+I20261216 22:40:22.166872 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.166888 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.166906 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.166931 128060389045952 feature_extraction.cc:280]   Features:        697
+I20261216 22:40:22.188521 128060389045952 feature_extraction.cc:258] Processed file [3/48]
+I20261216 22:40:22.188590 128060389045952 feature_extraction.cc:261]   Name:            0001.jpg
+I20261216 22:40:22.188615 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.188648 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.188681 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.188706 128060389045952 feature_extraction.cc:280]   Features:        747
+I20261216 22:40:22.191244 128060389045952 feature_extraction.cc:258] Processed file [4/48]
+I20261216 22:40:22.191288 128060389045952 feature_extraction.cc:261]   Name:            0002.jpg
+I20261216 22:40:22.191306 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.191322 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.191338 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.191360 128060389045952 feature_extraction.cc:280]   Features:        740
+I20261216 22:40:22.413670 128060389045952 feature_extraction.cc:258] Processed file [5/48]
+I20261216 22:40:22.413760 128060389045952 feature_extraction.cc:261]   Name:            0004.jpg
+I20261216 22:40:22.413780 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.413797 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.413815 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.413840 128060389045952 feature_extraction.cc:280]   Features:        716
+I20261216 22:40:22.456527 128060389045952 feature_extraction.cc:258] Processed file [6/48]
+I20261216 22:40:22.456625 128060389045952 feature_extraction.cc:261]   Name:            0005.jpg
+I20261216 22:40:22.456646 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.456663 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.456681 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.456736 128060389045952 feature_extraction.cc:280]   Features:        738
+I20261216 22:40:22.484964 128060389045952 feature_extraction.cc:258] Processed file [7/48]
+I20261216 22:40:22.485026 128060389045952 feature_extraction.cc:261]   Name:            0007.jpg
+I20261216 22:40:22.485037 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.485071 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.485080 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.485109 128060389045952 feature_extraction.cc:280]   Features:        725
+I20261216 22:40:22.486951 128060389045952 feature_extraction.cc:258] Processed file [8/48]
+I20261216 22:40:22.486977 128060389045952 feature_extraction.cc:261]   Name:            0006.jpg
+I20261216 22:40:22.486986 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.486994 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.487003 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.487016 128060389045952 feature_extraction.cc:280]   Features:        723
+I20261216 22:40:22.687982 128060389045952 feature_extraction.cc:258] Processed file [9/48]
+I20261216 22:40:22.688049 128060389045952 feature_extraction.cc:261]   Name:            0008.jpg
+I20261216 22:40:22.688061 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.688072 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.688083 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.688119 128060389045952 feature_extraction.cc:280]   Features:        712
+I20261216 22:40:22.739459 128060389045952 feature_extraction.cc:258] Processed file [10/48]
+I20261216 22:40:22.739544 128060389045952 feature_extraction.cc:261]   Name:            0009.jpg
+I20261216 22:40:22.739561 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.739575 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.739590 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.739612 128060389045952 feature_extraction.cc:280]   Features:        745
+I20261216 22:40:22.755861 128060389045952 feature_extraction.cc:258] Processed file [11/48]
+I20261216 22:40:22.755934 128060389045952 feature_extraction.cc:261]   Name:            0010.jpg
+I20261216 22:40:22.755951 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.755965 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.755979 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.756001 128060389045952 feature_extraction.cc:280]   Features:        729
+I20261216 22:40:22.817427 128060389045952 feature_extraction.cc:258] Processed file [12/48]
+I20261216 22:40:22.817504 128060389045952 feature_extraction.cc:261]   Name:            0011.jpg
+I20261216 22:40:22.817519 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.817531 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.817545 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.817566 128060389045952 feature_extraction.cc:280]   Features:        709
+I20261216 22:40:22.963582 128060389045952 feature_extraction.cc:258] Processed file [13/48]
+I20261216 22:40:22.963663 128060389045952 feature_extraction.cc:261]   Name:            0012.jpg
+I20261216 22:40:22.963689 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:22.963712 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:22.963743 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:22.963796 128060389045952 feature_extraction.cc:280]   Features:        698
+I20261216 22:40:23.023352 128060389045952 feature_extraction.cc:258] Processed file [14/48]
+I20261216 22:40:23.023402 128060389045952 feature_extraction.cc:261]   Name:            0013.jpg
+I20261216 22:40:23.023410 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.023440 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.023447 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.023459 128060389045952 feature_extraction.cc:280]   Features:        688
+I20261216 22:40:23.044390 128060389045952 feature_extraction.cc:258] Processed file [15/48]
+I20261216 22:40:23.044438 128060389045952 feature_extraction.cc:261]   Name:            0014.jpg
+I20261216 22:40:23.044445 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.044451 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.044457 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.044468 128060389045952 feature_extraction.cc:280]   Features:        707
+I20261216 22:40:23.098144 128060389045952 feature_extraction.cc:258] Processed file [16/48]
+I20261216 22:40:23.098203 128060389045952 feature_extraction.cc:261]   Name:            0015.jpg
+I20261216 22:40:23.098210 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.098217 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.098224 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.098236 128060389045952 feature_extraction.cc:280]   Features:        758
+I20261216 22:40:23.258744 128060389045952 feature_extraction.cc:258] Processed file [17/48]
+I20261216 22:40:23.258788 128060389045952 feature_extraction.cc:261]   Name:            0016.jpg
+I20261216 22:40:23.258794 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.258800 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.258806 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.258818 128060389045952 feature_extraction.cc:280]   Features:        932
+I20261216 22:40:23.272731 128060389045952 feature_extraction.cc:258] Processed file [18/48]
+I20261216 22:40:23.272774 128060389045952 feature_extraction.cc:261]   Name:            0018.jpg
+I20261216 22:40:23.272781 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.272788 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.272795 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.272806 128060389045952 feature_extraction.cc:280]   Features:        517
+I20261216 22:40:23.355866 128060389045952 feature_extraction.cc:258] Processed file [19/48]
+I20261216 22:40:23.355923 128060389045952 feature_extraction.cc:261]   Name:            0017.jpg
+I20261216 22:40:23.355930 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.355936 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.355943 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.355954 128060389045952 feature_extraction.cc:280]   Features:        1091
+I20261216 22:40:23.359465 128060389045952 feature_extraction.cc:258] Processed file [20/48]
+I20261216 22:40:23.359491 128060389045952 feature_extraction.cc:261]   Name:            0019.jpg
+I20261216 22:40:23.359497 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.359503 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.359510 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.359530 128060389045952 feature_extraction.cc:280]   Features:        315
+I20261216 22:40:23.540027 128060389045952 feature_extraction.cc:258] Processed file [21/48]
+I20261216 22:40:23.540119 128060389045952 feature_extraction.cc:261]   Name:            0020.jpg
+I20261216 22:40:23.540138 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.540184 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.540196 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.540215 128060389045952 feature_extraction.cc:280]   Features:        516
+I20261216 22:40:23.552421 128060389045952 feature_extraction.cc:258] Processed file [22/48]
+I20261216 22:40:23.552493 128060389045952 feature_extraction.cc:261]   Name:            0021.jpg
+I20261216 22:40:23.552510 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.552524 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.552538 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.552559 128060389045952 feature_extraction.cc:280]   Features:        558
+I20261216 22:40:23.599745 128060389045952 feature_extraction.cc:258] Processed file [23/48]
+I20261216 22:40:23.599841 128060389045952 feature_extraction.cc:261]   Name:            0023.jpg
+I20261216 22:40:23.599861 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.599880 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.599898 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.599926 128060389045952 feature_extraction.cc:280]   Features:        413
+I20261216 22:40:23.607726 128060389045952 feature_extraction.cc:258] Processed file [24/48]
+I20261216 22:40:23.607797 128060389045952 feature_extraction.cc:261]   Name:            0022.jpg
+I20261216 22:40:23.607814 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.607828 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.607842 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.607864 128060389045952 feature_extraction.cc:280]   Features:        478
+I20261216 22:40:23.782002 128060389045952 feature_extraction.cc:258] Processed file [25/48]
+I20261216 22:40:23.782057 128060389045952 feature_extraction.cc:261]   Name:            0025.jpg
+I20261216 22:40:23.782065 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.782072 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.782080 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.782093 128060389045952 feature_extraction.cc:280]   Features:        299
+I20261216 22:40:23.835203 128060389045952 feature_extraction.cc:258] Processed file [26/48]
+I20261216 22:40:23.835261 128060389045952 feature_extraction.cc:261]   Name:            0024.jpg
+I20261216 22:40:23.835268 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.835274 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.835281 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.835293 128060389045952 feature_extraction.cc:280]   Features:        302
+I20261216 22:40:23.848328 128060389045952 feature_extraction.cc:258] Processed file [27/48]
+I20261216 22:40:23.848370 128060389045952 feature_extraction.cc:261]   Name:            0026.jpg
+I20261216 22:40:23.848377 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.848383 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.848389 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.848411 128060389045952 feature_extraction.cc:280]   Features:        261
+I20261216 22:40:23.856983 128060389045952 feature_extraction.cc:258] Processed file [28/48]
+I20261216 22:40:23.857026 128060389045952 feature_extraction.cc:261]   Name:            0027.jpg
+I20261216 22:40:23.857032 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:23.857038 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:23.857064 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:23.857075 128060389045952 feature_extraction.cc:280]   Features:        257
+I20261216 22:40:24.017432 128060389045952 feature_extraction.cc:258] Processed file [29/48]
+I20261216 22:40:24.017488 128060389045952 feature_extraction.cc:261]   Name:            0028.jpg
+I20261216 22:40:24.017494 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.017500 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.017507 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.017518 128060389045952 feature_extraction.cc:280]   Features:        347
+I20261216 22:40:24.079881 128060389045952 feature_extraction.cc:258] Processed file [30/48]
+I20261216 22:40:24.079939 128060389045952 feature_extraction.cc:261]   Name:            0029.jpg
+I20261216 22:40:24.079947 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.079953 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.079960 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.079973 128060389045952 feature_extraction.cc:280]   Features:        403
+I20261216 22:40:24.089278 128060389045952 feature_extraction.cc:258] Processed file [31/48]
+I20261216 22:40:24.089323 128060389045952 feature_extraction.cc:261]   Name:            0030.jpg
+I20261216 22:40:24.089330 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.089336 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.089342 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.089353 128060389045952 feature_extraction.cc:280]   Features:        505
+I20261216 22:40:24.097194 128060389045952 feature_extraction.cc:258] Processed file [32/48]
+I20261216 22:40:24.097237 128060389045952 feature_extraction.cc:261]   Name:            0031.jpg
+I20261216 22:40:24.097243 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.097249 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.097255 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.097267 128060389045952 feature_extraction.cc:280]   Features:        330
+I20261216 22:40:24.274643 128060389045952 feature_extraction.cc:258] Processed file [33/48]
+I20261216 22:40:24.274711 128060389045952 feature_extraction.cc:261]   Name:            0032.jpg
+I20261216 22:40:24.274721 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.274729 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.274738 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.274753 128060389045952 feature_extraction.cc:280]   Features:        596
+I20261216 22:40:24.383305 128060389045952 feature_extraction.cc:258] Processed file [34/48]
+I20261216 22:40:24.383363 128060389045952 feature_extraction.cc:261]   Name:            0033.jpg
+I20261216 22:40:24.383372 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.383379 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.383388 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.383418 128060389045952 feature_extraction.cc:280]   Features:        963
+I20261216 22:40:24.415369 128060389045952 feature_extraction.cc:258] Processed file [35/48]
+I20261216 22:40:24.415425 128060389045952 feature_extraction.cc:261]   Name:            0034.jpg
+I20261216 22:40:24.415433 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.415441 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.415469 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.415483 128060389045952 feature_extraction.cc:280]   Features:        1189
+I20261216 22:40:24.429724 128060389045952 feature_extraction.cc:258] Processed file [36/48]
+I20261216 22:40:24.429847 128060389045952 feature_extraction.cc:261]   Name:            0035.jpg
+I20261216 22:40:24.429877 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.429908 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.429956 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.429983 128060389045952 feature_extraction.cc:280]   Features:        1196
+I20261216 22:40:24.595354 128060389045952 feature_extraction.cc:258] Processed file [37/48]
+I20261216 22:40:24.595402 128060389045952 feature_extraction.cc:261]   Name:            0036.jpg
+I20261216 22:40:24.595409 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.595413 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.595419 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.595428 128060389045952 feature_extraction.cc:280]   Features:        1232
+I20261216 22:40:24.714013 128060389045952 feature_extraction.cc:258] Processed file [38/48]
+I20261216 22:40:24.714139 128060389045952 feature_extraction.cc:261]   Name:            0037.jpg
+I20261216 22:40:24.714158 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.714173 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.714193 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.714215 128060389045952 feature_extraction.cc:280]   Features:        1195
+I20261216 22:40:24.744901 128060389045952 feature_extraction.cc:258] Processed file [39/48]
+I20261216 22:40:24.744964 128060389045952 feature_extraction.cc:261]   Name:            0039.jpg
+I20261216 22:40:24.744975 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.744984 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.744993 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.745008 128060389045952 feature_extraction.cc:280]   Features:        759
+I20261216 22:40:24.750135 128060389045952 feature_extraction.cc:258] Processed file [40/48]
+I20261216 22:40:24.750176 128060389045952 feature_extraction.cc:261]   Name:            0038.jpg
+I20261216 22:40:24.750186 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.750194 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.750203 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.750216 128060389045952 feature_extraction.cc:280]   Features:        971
+I20261216 22:40:24.833940 128060389045952 feature_extraction.cc:258] Processed file [41/48]
+I20261216 22:40:24.834003 128060389045952 feature_extraction.cc:261]   Name:            0040.jpg
+I20261216 22:40:24.834012 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.834020 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.834029 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.834043 128060389045952 feature_extraction.cc:280]   Features:        467
+I20261216 22:40:24.951226 128060389045952 feature_extraction.cc:258] Processed file [42/48]
+I20261216 22:40:24.951286 128060389045952 feature_extraction.cc:261]   Name:            0041.jpg
+I20261216 22:40:24.951295 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:24.951303 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:24.951338 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:24.951352 128060389045952 feature_extraction.cc:280]   Features:        381
+I20261216 22:40:25.002636 128060389045952 feature_extraction.cc:258] Processed file [43/48]
+I20261216 22:40:25.002693 128060389045952 feature_extraction.cc:261]   Name:            0042.jpg
+I20261216 22:40:25.002701 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:25.002708 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:25.002717 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:25.002731 128060389045952 feature_extraction.cc:280]   Features:        532
+I20261216 22:40:25.032515 128060389045952 feature_extraction.cc:258] Processed file [44/48]
+I20261216 22:40:25.032567 128060389045952 feature_extraction.cc:261]   Name:            0043.jpg
+I20261216 22:40:25.032575 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:25.032583 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:25.032591 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:25.032604 128060389045952 feature_extraction.cc:280]   Features:        626
+I20261216 22:40:25.090279 128060389045952 feature_extraction.cc:258] Processed file [45/48]
+I20261216 22:40:25.090337 128060389045952 feature_extraction.cc:261]   Name:            0044.jpg
+I20261216 22:40:25.090345 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:25.090353 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:25.090361 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:25.090375 128060389045952 feature_extraction.cc:280]   Features:        619
+I20261216 22:40:25.198359 128060389045952 feature_extraction.cc:258] Processed file [46/48]
+I20261216 22:40:25.198422 128060389045952 feature_extraction.cc:261]   Name:            0045.jpg
+I20261216 22:40:25.198430 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:25.198437 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:25.198445 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:25.198459 128060389045952 feature_extraction.cc:280]   Features:        514
+I20261216 22:40:25.240655 128060389045952 feature_extraction.cc:258] Processed file [47/48]
+I20261216 22:40:25.240742 128060389045952 feature_extraction.cc:261]   Name:            0046.jpg
+I20261216 22:40:25.240762 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:25.240778 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:25.240796 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:25.240822 128060389045952 feature_extraction.cc:280]   Features:        242
+I20261216 22:40:25.348594 128060389045952 feature_extraction.cc:258] Processed file [48/48]
+I20261216 22:40:25.348673 128060389045952 feature_extraction.cc:261]   Name:            0047.jpg
+I20261216 22:40:25.348691 128060389045952 feature_extraction.cc:270]   Dimensions:      640 x 480
+I20261216 22:40:25.348705 128060389045952 feature_extraction.cc:273]   Camera:          #1 - SIMPLE_RADIAL
+I20261216 22:40:25.348720 128060389045952 feature_extraction.cc:276]   Focal Length:    768.00px
+I20261216 22:40:25.348742 128060389045952 feature_extraction.cc:280]   Features:        605
+I20261216 22:40:25.356361 128060902864576 timer.cc:91] Elapsed time: 0.059 [minutes]
+{"state": "running", "stage": "matching", "percent": 19}
+I20261216 22:40:27.990155 135304214214336 misc.cc:44]
+==============================================================================
+Feature matching
+==============================================================================
+I20261216 22:40:27.992299 135304205821632 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.992385 135304197428928 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.992526 135304189036224 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.992618 135304180643520 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.992727 135304172250816 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.992878 135304163858112 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.993028 135303817852608 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.993299 135303809459904 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.993424 135303792674496 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.993465 135303801067200 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.993719 135303784281792 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.993766 135303775889088 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.993889 135303767496384 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.994036 135303213872832 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.994085 135303205480128 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.994269 135303197087424 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.994360 135303188694720 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.994444 135303180302016 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.994529 135303171909312 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.994644 135303163516608 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.994787 135302677001920 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.994843 135302668609216 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995028 135302660216512 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995156 135302651823808 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995219 135302643431104 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995311 135302635038400 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995378 135302626645696 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995503 135302140131008 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995541 135302131738304 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995634 135302123345600 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995721 135302114952896 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995837 135302106560192 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995901 135302098167488 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.995976 135302089774784 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996072 135301603260096 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996148 135301594867392 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996274 135301586474688 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996377 135301578081984 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996499 135301569689280 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996576 135301561296576 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996704 135301552903872 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996770 135301066389184 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996846 135301057996480 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.996957 135301049603776 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997014 135301041211072 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997142 135301032818368 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997212 135301024425664 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997325 135301016032960 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997386 135300529518272 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997442 135300521125568 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997559 135300512732864 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997624 135300504340160 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997748 135300495947456 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997817 135300487554752 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997924 135300479162048 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.997994 135299992647360 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998064 135299984254656 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998203 135299975861952 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998276 135299967469248 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998389 135299959076544 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998470 135299950683840 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998575 135299942291136 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998623 135299455776448 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998689 135299447383744 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998818 135299438991040 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998877 135299430598336 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.998986 135299422205632 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.999090 135299413812928 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.999155 135299405420224 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.999229 135298918905536 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.999360 135298910512832 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:27.999426 135298902120128 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:28.004615 135304214214336 pairing.cc:742] Importing image pairs...
+I20261216 22:40:28.006532 135304214214336 pairing.cc:775] Matching block [1/1]
+I20261216 22:40:28.311217 135304214214336 feature_matching.cc:46] in 0.305s
+I20261216 22:40:28.321208 135304214214336 timer.cc:91] Elapsed time: 0.006 [minutes]
+I20261216 22:40:29.507606 130206081742528 misc.cc:44]
+==============================================================================
+Feature matching
+==============================================================================
+I20261216 22:40:29.510117 130206064957120 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.510154 130206073349824 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.510228 130206056564416 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.510404 130206048171712 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.510512 130206039779008 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.510657 130205691672256 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.510798 130205557454528 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.510870 130205683279552 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511166 130205658101440 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511207 130205666494144 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511240 130205674886848 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511364 130205649708736 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511420 130205641316032 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511637 130205549061824 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511663 130205540669120 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511757 130205532276416 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511839 130205523883712 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511921 130205515491008 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.511990 130205507098304 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.512141 130205289019072 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.512175 130205280626368 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.512344 130205272233664 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.512428 130205263840960 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.512513 130205255448256 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.512580 130205247055552 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.512711 130205238662848 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.512800 130204081059520 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.512956 130204072666816 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.513116 130204064274112 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.513243 130204055881408 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.513349 130204047488704 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.513490 130204039096000 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.513651 130204030703296 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.513737 130203544188608 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.513852 130203535795904 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514036 130203527403200 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514140 130203519010496 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514227 130203510617792 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514317 130203502225088 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514429 130203493832384 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514502 130203007317696 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514580 130202998924992 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514702 130202990532288 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514818 130202982139584 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.514921 130202973746880 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515017 130202965354176 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515111 130202956961472 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515188 130202470446784 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515288 130202462054080 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515411 130202453661376 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515491 130202445268672 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515618 130202436875968 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515697 130202428483264 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515786 130202420090560 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515867 130201933575872 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.515951 130201925183168 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516049 130201916790464 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516145 130201908397760 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516250 130201900005056 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516338 130201891612352 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516423 130201883219648 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516499 130201396704960 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516573 130201388312256 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516668 130201379919552 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516759 130201371526848 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516865 130201363134144 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.516936 130201354741440 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.517027 130201346348736 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.517108 130200859834048 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.517187 130200851441344 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.517277 130200843048640 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.517356 130200834655936 sift.cc:1432] Creating SIFT CPU feature matcher
+I20261216 22:40:29.523327 130206081742528 pairing.cc:742] Importing image pairs...
+I20261216 22:40:29.524977 130206081742528 pairing.cc:775] Matching block [1/1]
+I20261216 22:40:29.546743 130206081742528 feature_matching.cc:46] in 0.022s
+I20261216 22:40:29.547655 130206081742528 timer.cc:91] Elapsed time: 0.001 [minutes]
+{"state": "running", "stage": "mapping", "percent": 30}
+I20261216 22:40:29.620335 128067104442176 incremental_pipeline.cc:237] Loading database
+I20261216 22:40:29.637111 128067104442176 database_cache.cc:66] Loading cameras...
+I20261216 22:40:29.638063 128067104442176 database_cache.cc:76]  1 in 0.001s
+I20261216 22:40:29.638149 128067104442176 database_cache.cc:84] Loading matches...
+I20261216 22:40:29.640552 128067104442176 database_cache.cc:89]  243 in 0.002s
+I20261216 22:40:29.640597 128067104442176 database_cache.cc:105] Loading images...
+I20261216 22:40:29.661531 128067104442176 database_cache.cc:153]  48 in 0.021s (connected 48)
+I20261216 22:40:29.661562 128067104442176 database_cache.cc:164] Loading pose priors...
+I20261216 22:40:29.683323 128067104442176 database_cache.cc:175]  0 in 0.022s
+I20261216 22:40:29.683376 128067104442176 database_cache.cc:184] Building correspondence graph...
+I20261216 22:40:29.697976 128067104442176 database_cache.cc:210]  in 0.015s (ignored 0)
+I20261216 22:40:29.698029 128067104442176 timer.cc:91] Elapsed time: 0.001 [minutes]
+I20261216 22:40:29.699655 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:30.448737 128067104442176 incremental_pipeline.cc:306] Initializing with image pair #37 and #39
+I20261216 22:40:30.449375 128067104442176 incremental_pipeline.cc:311] Global bundle adjustment
+I20261216 22:40:30.476041 128067104442176 incremental_pipeline.cc:390] Registering image #40 (3)
+I20261216 22:40:30.476072 128067104442176 incremental_pipeline.cc:393] => Image sees 125 / 759 points
+I20261216 22:40:30.511364 128067104442176 incremental_pipeline.cc:42] Retriangulation and Global bundle adjustment
+I20261216 22:40:30.621891 128067104442176 incremental_pipeline.cc:390] Registering image #38 (4)
+I20261216 22:40:30.621926 128067104442176 incremental_pipeline.cc:393] => Image sees 413 / 886 points
+I20261216 22:40:30.678955 128067104442176 incremental_pipeline.cc:390] Registering image #36 (5)
+I20261216 22:40:30.678990 128067104442176 incremental_pipeline.cc:393] => Image sees 415 / 923 points
+I20261216 22:40:30.763390 128067104442176 incremental_pipeline.cc:42] Retriangulation and Global bundle adjustment
+I20261216 22:40:30.856692 128067104442176 incremental_pipeline.cc:390] Registering image #35 (6)
+I20261216 22:40:30.856730 128067104442176 incremental_pipeline.cc:393] => Image sees 508 / 888 points
+I20261216 22:40:30.983777 128067104442176 incremental_pipeline.cc:390] Registering image #34 (7)
+I20261216 22:40:30.983818 128067104442176 incremental_pipeline.cc:393] => Image sees 512 / 749 points
+I20261216 22:40:31.023142 128067104442176 incremental_pipeline.cc:42] Retriangulation and Global bundle adjustment
+I20261216 22:40:31.153414 128067104442176 incremental_pipeline.cc:390] Registering image #33 (8)
+I20261216 22:40:31.153455 128067104442176 incremental_pipeline.cc:393] => Image sees 295 / 457 points
+I20261216 22:40:31.189188 128067104442176 incremental_pipeline.cc:390] Registering image #41 (9)
+I20261216 22:40:31.189225 128067104442176 incremental_pipeline.cc:393] => Image sees 167 / 309 points
+I20261216 22:40:31.212954 128067104442176 incremental_pipeline.cc:390] Registering image #32 (10)
+I20261216 22:40:31.212982 128067104442176 incremental_pipeline.cc:393] => Image sees 68 / 217 points
+I20261216 22:40:31.236469 128067104442176 incremental_pipeline.cc:42] Retriangulation and Global bundle adjustment
+I20261216 22:40:31.342261 128067104442176 incremental_pipeline.cc:390] Registering image #48 (11)
+I20261216 22:40:31.342311 128067104442176 incremental_pipeline.cc:393] => Image sees 55 / 152 points
+I20261216 22:40:31.369741 128067104442176 incremental_pipeline.cc:390] Registering image #31 (12)
+I20261216 22:40:31.369793 128067104442176 incremental_pipeline.cc:393] => Image sees 59 / 357 points
+I20261216 22:40:31.390886 128067104442176 incremental_pipeline.cc:390] Registering image #30 (13)
+I20261216 22:40:31.390922 128067104442176 incremental_pipeline.cc:393] => Image sees 72 / 331 points
+I20261216 22:40:31.410010 128067104442176 incremental_pipeline.cc:390] Registering image #29 (14)
+I20261216 22:40:31.410034 128067104442176 incremental_pipeline.cc:393] => Image sees 98 / 221 points
+I20261216 22:40:31.425600 128067104442176 incremental_pipeline.cc:42] Retriangulation and Global bundle adjustment
+I20261216 22:40:31.675104 128067104442176 incremental_pipeline.cc:390] Registering image #44 (15)
+I20261216 22:40:31.675173 128067104442176 incremental_pipeline.cc:393] => Image sees 99 / 466 points
+I20261216 22:40:31.686150 128067104442176 incremental_pipeline.cc:390] Registering image #43 (16)
+I20261216 22:40:31.686186 128067104442176 incremental_pipeline.cc:393] => Image sees 117 / 441 points
+I20261216 22:40:31.706364 128067104442176 incremental_pipeline.cc:390] Registering image #45 (17)
+I20261216 22:40:31.706396 128067104442176 incremental_pipeline.cc:393] => Image sees 253 / 430 points
+I20261216 22:40:31.737680 128067104442176 incremental_pipeline.cc:390] Registering image #46 (18)
+I20261216 22:40:31.737708 128067104442176 incremental_pipeline.cc:393] => Image sees 249 / 344 points
+I20261216 22:40:31.764775 128067104442176 incremental_pipeline.cc:390] Registering image #42 (19)
+I20261216 22:40:31.764797 128067104442176 incremental_pipeline.cc:393] => Image sees 242 / 312 points
+I20261216 22:40:31.813918 128067104442176 incremental_pipeline.cc:390] Registering image #25 (20)
+I20261216 22:40:31.813941 128067104442176 incremental_pipeline.cc:393] => Image sees 122 / 201 points
+I20261216 22:40:31.832436 128067104442176 incremental_pipeline.cc:42] Retriangulation and Global bundle adjustment
+I20261216 22:40:32.247260 128067104442176 incremental_pipeline.cc:390] Registering image #28 (21)
+I20261216 22:40:32.247306 128067104442176 incremental_pipeline.cc:393] => Image sees 118 / 174 points
+I20261216 22:40:32.281256 128067104442176 incremental_pipeline.cc:390] Registering image #27 (22)
+I20261216 22:40:32.281288 128067104442176 incremental_pipeline.cc:393] => Image sees 116 / 151 points
+I20261216 22:40:32.298648 128067104442176 incremental_pipeline.cc:390] Registering image #26 (23)
+I20261216 22:40:32.298675 128067104442176 incremental_pipeline.cc:393] => Image sees 120 / 182 points
+I20261216 22:40:32.313456 128067104442176 incremental_pipeline.cc:390] Registering image #47 (24)
+I20261216 22:40:32.313483 128067104442176 incremental_pipeline.cc:393] => Image sees 43 / 103 points
+I20261216 22:40:32.327835 128067104442176 incremental_pipeline.cc:390] Registering image #23 (25)
+I20261216 22:40:32.327857 128067104442176 incremental_pipeline.cc:393] => Image sees 46 / 126 points
+I20261216 22:40:32.337997 128067104442176 incremental_pipeline.cc:390] Registering image #24 (26)
+I20261216 22:40:32.338017 128067104442176 incremental_pipeline.cc:393] => Image sees 36 / 146 points
+I20261216 22:40:32.351204 128067104442176 incremental_pipeline.cc:390] Registering image #22 (27)
+I20261216 22:40:32.351224 128067104442176 incremental_pipeline.cc:393] => Image sees 39 / 201 points
+I20261216 22:40:32.358994 128067104442176 incremental_pipeline.cc:42] Retriangulation and Global bundle adjustment
+I20261216 22:40:32.879759 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.885448 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.885888 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.888780 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.889145 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.892023 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.892356 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.895766 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.896165 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.899905 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.900293 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.903934 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.904318 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.907992 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.908368 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.911585 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.911897 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.914820 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.915140 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.918015 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.918330 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.921186 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.921494 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.924515 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.924839 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.927777 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.928081 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.930887 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.931195 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.934083 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.934413 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.938352 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.938936 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.942669 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.943149 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.946884 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.947282 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.950365 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.950782 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.953723 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.954042 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.956746 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.957046 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.959843 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.960168 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.963071 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.963377 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.966089 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.966397 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.969933 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.970314 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.973476 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.973819 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.976882 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.977210 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.980280 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.980599 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.983662 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.983984 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.986935 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.987247 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.990027 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.990323 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.993211 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.993549 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:32.996618 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:32.996935 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.000051 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.000392 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.003497 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.003816 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.007195 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.007803 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.011575 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.011958 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.015090 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.015412 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.018261 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.018562 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.021405 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.021710 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.025153 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.025501 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.028588 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.028915 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.031967 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.032295 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.035179 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.035488 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.038351 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.038654 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.041561 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.041867 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.044759 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.045060 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.047962 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.048292 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.051449 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.051859 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.054787 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.055173 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.058270 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.058590 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.061485 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.061793 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.064789 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.065106 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.068070 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.068412 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.071506 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.071838 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.075049 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.075380 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.078655 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.078992 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.082057 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.082401 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.085329 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.085655 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.088542 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.088853 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.091732 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.092040 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.095413 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.095799 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.099619 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.100001 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.103839 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.104241 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.107932 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.108285 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.111415 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.111732 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.114691 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.115011 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.117894 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.118220 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.121217 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.121544 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.124627 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.124961 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.127984 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.128311 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.131205 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.131516 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.134411 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.134724 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.137698 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.138065 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.141779 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.142340 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.145638 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.146007 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.148897 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.149242 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.152126 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.152471 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.155375 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.155702 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.158584 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.158916 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.161923 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.162263 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.165150 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.165474 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.168369 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.168685 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.171588 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.171922 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.174824 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.175141 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.178030 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.178348 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.181266 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.181592 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.184520 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.184830 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.187716 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.188023 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.190907 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.191220 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.194207 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.194536 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.197706 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.198040 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.201456 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.201852 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.205646 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.206024 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.209836 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.210221 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.214054 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.214437 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.218201 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.218574 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.221683 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.222006 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.225028 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.225362 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.228258 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.228563 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.231463 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.231768 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.234669 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.234972 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.237875 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.238186 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.241107 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.241409 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.244303 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.244604 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.247481 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.247781 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.250700 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.251059 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.253965 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.254273 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.257150 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.257448 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.260315 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.260614 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.263503 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.263801 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.266656 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.267042 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.270837 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.271221 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.274983 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.275360 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.278571 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.278894 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.282063 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.282391 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.285513 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.285816 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.288706 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.289007 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.291902 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.292211 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.295109 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.295409 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.298303 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.298604 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.301505 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.301806 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.304701 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.305018 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.307911 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.308220 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.311117 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.311422 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.314364 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.314674 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.317553 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.317861 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.320740 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.321043 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.323964 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.324285 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.328063 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.328468 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.331460 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.331782 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.334749 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.335058 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.337946 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.338258 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.341152 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.341454 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.344386 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.344704 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.347645 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.347949 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.350980 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.351304 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.354294 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.354598 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.357492 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.357795 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.360743 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.361059 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.364018 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.364342 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.367402 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.367755 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.370931 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.371269 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.374439 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.374764 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.377934 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.378268 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.381425 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.381749 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.384870 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.385210 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.388290 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.388633 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.391689 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.392015 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.395171 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.395502 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.398524 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.398857 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.401759 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.402082 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.404980 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.405303 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.408211 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.408524 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.411417 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.411728 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.414635 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.414945 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.417884 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.418203 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.421102 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.421415 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.424300 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.424608 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.427471 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.427776 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.430655 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.430958 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.433838 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.434168 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.437019 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.437331 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.440292 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.440601 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.443493 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.443800 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.446694 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.446998 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.449898 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.450209 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.453103 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.453406 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.456305 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.456620 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.459520 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.459829 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.462736 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.463044 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.465938 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.466251 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.469152 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.469460 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.472347 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.472652 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.475546 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.475854 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.478741 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.479050 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.481938 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.482261 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.485143 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.485455 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.488344 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.488655 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.492326 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.492903 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.496312 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.496694 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.499575 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.499897 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.502795 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.503118 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.505998 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.506326 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.511039 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.511863 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.516432 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.516887 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.520733 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.521175 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.524917 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.525319 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.528169 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.528502 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.531393 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.531719 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.534582 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.534884 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.537689 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.537988 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.540841 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.541153 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.544048 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.544359 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.547245 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.547547 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.550502 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.550826 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.553816 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.554130 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.557019 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.557327 128067104442176 incremental_pipeline.cc:282] Finding good initial image pair
+I20261216 22:40:33.560217 128067104442176 incremental_pipeline.cc:286] => No good initial image pair found.
+I20261216 22:40:33.560288 128067104442176 timer.cc:91] Elapsed time: 0.066 [minutes]
+{"state": "running", "stage": "mvs", "percent": 45}
+{"state": "running", "stage": "mvs", "percent": 45, "view": 0, "total": 23}
+{"state": "running", "stage": "mvs", "percent": 48, "view": 5, "total": 23}
+{"state": "running", "stage": "mvs", "percent": 51, "view": 10, "total": 23}
+{"state": "running", "stage": "mvs", "percent": 54, "view": 15, "total": 23}
+{"state": "running", "stage": "mvs", "percent": 57, "view": 20, "total": 23}
+{"state": "running", "stage": "tsdf", "percent": 60}
+38805 62338
+{"state": "running", "stage": "train", "percent": 68}
+{"state": "running", "stage": "training", "percent": 68, "step": 0, "total": 100, "loss": 0.2857614755630493}
+{"state": "running", "stage": "export", "percent": 96}
+/root/.codex/worktrees/staged-reconstruction/module/.venv-recon/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()

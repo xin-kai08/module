@@ -4,7 +4,7 @@
 
 1. [共同流程與計畫](project-plan.md)：固定流程、現況、各段接口、下一階段與驗收。
 2. [Agent 接手規範](agent-handoff.md)：Agent 填工作登記、保護既有成果、提出可審查 PR；合併由人操作。
-3. [工作登記入口](work-register.md)：查開啟 PR 與候選工作；本組員下一項尚未認領。
+3. [工作登記入口](work-register.md)：查開啟 PR 的活動登記與候選工作；PIPE-001 的狀態見 PR #8。
 
 本頁是技術導覽；協作與未來計畫以以上文件為入口，歷史實驗仍以各階段報告為準。
 
@@ -29,6 +29,7 @@ POST /jobs → 排隊 → 進度 → 離線 Viewer／下載
 | PR #2 RGB1805 模型 | handoff/rgb1805：1,730 張定位、47,812 點；照片 hash 與模型索引驗證通過，未做真實幾何精度驗收 |
 | PR #4 RGB 原型 | 上傳、SfM、MVS、TSDF、3DGS、GLB、Viewer 已實作並有小型流程驗證；真實手機與完整房間品質尚未驗收 |
 | PR #3 官方資料線 | LiDAR TSDF 與官方位姿 MVS 已有作者紀錄；官方 MVS 的完整 CUDA 實驗未由整合階段重跑 |
+| PR #8 分段接手與驗證 | 本分支P0接口通過；兩個RGB場景流程及本地展示通過，整房／網格品質部分通過；見 [實作交付](staged-reconstruction-stage.md) |
 | 整合修正 | 排除 MVS 自己計票、修正 prepare 中斷恢復、固定 setuptools、檢查 MVS 續跑設定、共用 notebook RUN；見 integration-stage.md |
 
 **completed 表示程式產物齊全，不表示房間完整、尺度正確或任意位置都能清楚觀看。** 先看定位比例、分塊與網格缺口；不同 SfM 解的原點／尺度也不同。
@@ -53,13 +54,13 @@ python reconstruct.py --input /path/to/photos --output outputs/my_scene
 
 VS Code 遠端轉送 8000 後開啟首頁。API／輸入格式及限制見 [串接說明](reconstruction-api.md)。資料、環境與模型輸出不會隨 clone 自動取得。
 
-PR #2 模型可交給其他組作後續輸入；正式 reconstruct.py 目前仍重算自己的 SfM。共用既有模型或交換兩套深度需要明確的適配程式，不能只換路徑。
+PR #8 加入正式單相機 SIMPLE_RADIAL 模型匯入與同座標 MVS 工作區交接；詳見 [分段使用說明](staged-reconstruction.md)。正式 RGB 深度可分別供 TSDF／3DGS 使用；官方毫米深度／另一份位姿仍需額外座標適配，不能只換路徑。
 
 ## 建議閱讀順序與交付
 
 1. README 與 [整合交付](integration-stage.md)：確認各條流程與這次測過的範圍。
 2. [技術筆記](learning-notes.md)：SfM、位姿、深度、TSDF、3DGS 的差別。
-3. reconstruct.py：prepare → registration → depth → geometry → metrics → export。
+3. reconstruct.py、recon/pipeline.py、recon/workspace.py：prepare → sfm → mvs → tsdf／train → export；分段、依賴與驗證。
 4. recon/stereo.py、recon/train.py：深度一致性與外觀訓練。
 5. server.py 與 [API 說明](reconstruction-api.md)：上傳、排隊、查詢與下載。
 6. handoff/rgb1805/README.md、docs/tsdf-stage.md、docs/mvs-stage.md：模型交付與官方資料研究線。

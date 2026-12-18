@@ -1,0 +1,29 @@
+{
+  "valid_workspace": true,
+  "rejected": [
+    {
+      "case": "held_out_split",
+      "error": "Changed train/held-out split"
+    },
+    {
+      "case": "pose_translation_scale",
+      "error": "Changed SfM pose or scale"
+    },
+    {
+      "case": "rectified_intrinsics",
+      "error": "Rectified intrinsics changed from source camera"
+    },
+    {
+      "case": "image_order",
+      "error": "Camera image order mismatch"
+    },
+    {
+      "case": "depth_name_order",
+      "error": "Depth image order mismatch"
+    },
+    {
+      "case": "invalid_negative_depth",
+      "error": "Depth must be finite camera-Z float, invalid=0"
+    }
+  ]
+}

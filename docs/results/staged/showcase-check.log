@@ -1,0 +1,17 @@
+127.0.0.1 - - [16/Dec/2026 23:19:03] "GET /showcase/ HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "GET /p1-rgb300-v1/preview.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "GET /p1-pr2-300-v1/preview.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "GET /p2-rgb300-v1/preview.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p1-rgb300-v1/viewer.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p1-rgb300-v1/tour.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p1-rgb300-v1/scene.glb HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p1-rgb300-v1/scene.ply HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p1-pr2-300-v1/viewer.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p1-pr2-300-v1/tour.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p1-pr2-300-v1/scene.glb HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p1-pr2-300-v1/scene.ply HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p2-rgb300-v1/viewer.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p2-rgb300-v1/tour.mp4 HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p2-rgb300-v1/scene.glb HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:19:03] "HEAD /p2-rgb300-v1/scene.ply HTTP/1.1" 200 -
+Showcase 3 cards, 12 valid links, previews loaded

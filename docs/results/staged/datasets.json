@@ -1,0 +1,28 @@
+{
+  "47333462": {
+    "scene": "47333462",
+    "split": "Training",
+    "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Training/47333462/vga_wide.zip",
+    "rgb_only": true,
+    "archive_sha256": "2286e8e6341d0e4a2e59548ce2a57496c81f5452c5d4445da8b9f898b40ab7db",
+    "seconds": 12.547298669815063,
+    "frame_count": 1805,
+    "dataset_manifest_sha256": "b2fa279a044bad32ac5cda70109510348dca15a721f0de942b30f2b0a771b98c",
+    "archive_bytes": 670242432,
+    "visit_id": 467138,
+    "split_csv_git_blob_sha": "2b347453aff47f4bb1dc79c71a8ed9e25e2bb5f3"
+  },
+  "41069021": {
+    "scene": "41069021",
+    "split": "Validation",
+    "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Validation/41069021/vga_wide.zip",
+    "rgb_only": true,
+    "archive_sha256": "fa5ee6eb7df7dc96364e416df0c9d0a829839e589929cacd7fef56008e5f9d2e",
+    "seconds": 52.93154573440552,
+    "frame_count": 5656,
+    "dataset_manifest_sha256": "28b32c0664e6633f6e54f7e107de7c2af7da2765e86c3f96655d183b1b1ce109",
+    "archive_bytes": 2060732003,
+    "visit_id": 381658,
+    "split_csv_git_blob_sha": "2b347453aff47f4bb1dc79c71a8ed9e25e2bb5f3"
+  }
+}
