@@ -1,0 +1,10 @@
+{
+  "asset_bytes": 3743632939,
+  "metadata_bytes": 287232,
+  "wheel_bytes": 642315653,
+  "browser_unpacked_bytes": 308777254,
+  "conservative_total": 4759420706,
+  "limit": 5368709120,
+  "note": "unpacked browser runtime counted as conservative proxy for compressed transfer",
+  "browser_support_packages_and_index_bytes": 64407628
+}

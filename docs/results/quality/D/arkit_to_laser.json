@@ -1,0 +1,42 @@
+{
+  "matrix_arkit_to_laser": [
+    [
+      0.5093839071270161,
+      -0.8605393016407982,
+      -0.00038143358882570947,
+      -1.1094249089084656
+    ],
+    [
+      0.8605374151864421,
+      0.509383639068848,
+      -0.0019145007745884628,
+      -1.4238908400664554
+    ],
+    [
+      0.0018417991890943548,
+      0.000646978010163867,
+      0.9999980945957858,
+      -25.604685638581596
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "global_fitness": 0.9467167501391207,
+  "global_rmse_m": 0.06523547612482347,
+  "icp_fitness": 0.9270659432387313,
+  "icp_rmse_m": 0.04072020446468251,
+  "held_laser_check_median_m": 0.028983790737024548,
+  "held_laser_check_p95_m": 0.12244539407397757,
+  "accepted_numeric_gates": true,
+  "needs_visual_overlay_check": true,
+  "voxel_m": 0.05,
+  "max_ransac_iterations": 100000,
+  "max_icp_iterations": 80,
+  "calibration": "ARKit geometry only; no custom mesh used to optimize registration",
+  "partial_two_station_reference": true,
+  "seconds": 7.478550434112549
+}

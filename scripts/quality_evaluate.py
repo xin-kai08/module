@@ -21,7 +21,9 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def freeze():
+def freeze(*, accept_overlay=False):
+    if not accept_overlay:
+        raise ValueError("Inspect the alignment overlay before --accept-overlay")
     folder = ROOT / "outputs/quality/D"
     target = folder / "evaluation-protocol.json"
     if target.exists():
@@ -174,9 +176,14 @@ def main():
     p.add_argument("--kind", choices=["sfm", "arkit"], default="sfm")
     p.add_argument("--label")
     p.add_argument("--alignment", type=Path)
+    p.add_argument(
+        "--accept-overlay",
+        action="store_true",
+        help="acknowledge visual alignment inspection before freeze",
+    )
     a = p.parse_args()
     if a.command == "freeze":
-        freeze()
+        freeze(accept_overlay=a.accept_overlay)
     else:
         evaluate(a.mesh, a.kind, a.label, a.alignment)
 

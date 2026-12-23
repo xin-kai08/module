@@ -1,0 +1,10 @@
+{
+  "exact": true,
+  "views": 12,
+  "width": 320,
+  "height": 240,
+  "retained": 710659,
+  "original_source_sha256": "359a6b2de460cdd4a704a7053892e026360249922028e4a49bcf7591405d7fc2",
+  "base_commit": "15afd2b",
+  "device": "CPU float32; only device literals adapted from original CUDA code"
+}

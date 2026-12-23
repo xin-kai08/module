@@ -1,0 +1,37 @@
+{
+  "case": "A600-fixed",
+  "primary_comparison": true,
+  "source": "/root/.codex/worktrees/quality-experiments/module/outputs/quality/A600",
+  "mvs_sha256": "d894412e5a3687d652ef4660a360ddf689127419674f279316ff3729ba31974e",
+  "frozen_volume": {
+    "voxel": 0.0585150634812117,
+    "origin": [
+      -7.26442811783567,
+      -4.699604729980544,
+      -7.585857460820572
+    ],
+    "shape": [
+      256,
+      176,
+      230
+    ]
+  },
+  "mesh": {
+    "voxel": 0.0585150634812117,
+    "vertices": 120663,
+    "faces": 208525,
+    "volume": {
+      "voxel": 0.0585150634812117,
+      "origin": [
+        -7.26442811783567,
+        -4.699604729980544,
+        -7.585857460820572
+      ],
+      "shape": [
+        256,
+        176,
+        230
+      ]
+    }
+  }
+}

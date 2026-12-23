@@ -44,6 +44,11 @@ if args.append_case:
     data = json.loads(ledger.read_text())
     if data["state"] != "finished":
         raise ValueError("Wait for the active GPU supervisor before appending")
+    if (
+        any(j["case"] == args.append_case for j in data["jobs"])
+        or (out / args.append_case).exists()
+    ):
+        raise FileExistsError("Do not overwrite a previous case or its log")
     data["state"] = "running"
 else:
     data = dict(limit_seconds=10800, used_seconds=0, jobs=[], state="running")
@@ -56,7 +61,8 @@ def save():
 
 
 def run(label, cmd):
-    if data["used_seconds"] >= 10800:
+    # Reserve 15 seconds for poll interval and process-group termination.
+    if data["used_seconds"] >= 10785:
         return False
     log = out / (label + ".log")
     start = time.time()
@@ -83,9 +89,9 @@ def run(label, cmd):
             elapsed = time.time() - start
             data["active_seconds"] = elapsed
             save()
-            if elapsed > 2700:
+            if elapsed >= 2685:
                 stop = "case 45-minute bound"
-            if data["used_seconds"] + elapsed > 10800:
+            if data["used_seconds"] + elapsed >= 10785:
                 stop = "aggregate 3-hour bound"
             if stop:
                 os.killpg(proc.pid, signal.SIGTERM)
@@ -110,12 +116,14 @@ def run(label, cmd):
 
 
 if args.append_case:
-    run(args.append_case, [python, "scripts/run_quality.py", args.append_case])
+    ok = run(args.append_case, [python, "scripts/run_quality.py", args.append_case])
     data["state"] = "finished"
     save()
-    raise SystemExit(0)
+    raise SystemExit(0 if ok else 1)
 for label, cmd in jobs:
     if label in ("A600", "C") and not (out / "A300/experiment.json").exists():
+        continue
+    if label == "A600-fixed" and not (out / "A600/experiment.json").exists():
         continue
     if label == "Bmatch":
         p = out / "B600/registration.json"

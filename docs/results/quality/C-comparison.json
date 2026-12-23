@@ -1,0 +1,46 @@
+{
+  "reference_name": "1026_47333462_57386.474.png",
+  "crop_fraction": [
+    0.25,
+    0.25,
+    0.75,
+    0.75
+  ],
+  "filter_changed_only": "geometry; upstream cost and TSDF support retained",
+  "on_off_values_equal_where_retained": true,
+  "full_frame": {
+    "before": {
+      "pixels": 47343,
+      "laser_supported_pixels": 5013,
+      "projected_sampled_laser_mean_abs_z_m": 0.2578609158124278
+    },
+    "retained": {
+      "pixels": 13256,
+      "laser_supported_pixels": 1257,
+      "projected_sampled_laser_mean_abs_z_m": 0.18697493147857763
+    },
+    "removed": {
+      "pixels": 34087,
+      "laser_supported_pixels": 3756,
+      "projected_sampled_laser_mean_abs_z_m": 0.28158394092096073
+    }
+  },
+  "roi": {
+    "before": {
+      "pixels": 17777,
+      "laser_supported_pixels": 2007,
+      "projected_sampled_laser_mean_abs_z_m": 0.2707851031073636
+    },
+    "retained": {
+      "pixels": 2786,
+      "laser_supported_pixels": 299,
+      "projected_sampled_laser_mean_abs_z_m": 0.14152427832130818
+    },
+    "removed": {
+      "pixels": 14991,
+      "laser_supported_pixels": 1708,
+      "projected_sampled_laser_mean_abs_z_m": 0.29341331540890375
+    }
+  },
+  "laser_projection_limitation": "sampled projected Z, sparse and affected by registration/visibility; not dense depth ground truth"
+}

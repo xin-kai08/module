@@ -62,7 +62,30 @@ def main():
         "Training/47333462/lowres_wide.traj",
     ]
     dep = sum(f.stat().st_size for f in (a.root / "data/dependency-wheels").glob("*"))
-    reserved = dep + sum(f.stat().st_size for f in ref.glob("*.csv"))
+    # Reserve optional browser downloads too when validation tools share this budget.
+    browser = sum(
+        f.stat().st_size
+        for f in (a.root / "data/browser-runtime").rglob("*")
+        if f.is_file()
+    )
+    support = sum(
+        f.stat().st_size
+        for f in (a.root / "data/browser-libs").glob("*")
+        if f.suffix in (".deb", ".xz")
+    )
+    selected_basenames = {Path(name).name for name in names}
+    extra_reference = sum(
+        f.stat().st_size
+        for f in ref.glob("*_pose.txt")
+        if f.name not in selected_basenames
+    )
+    reserved = (
+        dep
+        + browser
+        + support
+        + extra_reference
+        + sum(f.stat().st_size for f in ref.glob("*.csv"))
+    )
     heads = []
     for name in names:
         r = requests.head(BASE + name, timeout=30)

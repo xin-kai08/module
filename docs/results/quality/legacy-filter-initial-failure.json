@@ -1,0 +1,1 @@
+{"error":"verification harness retained one CUDA device literal while inputs were CPU", "correction":"adapt device literals only; original filter mathematics retained", "conservative_cuda_setup_seconds":4, "model_outputs_changed":false}

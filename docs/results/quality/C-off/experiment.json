@@ -1,0 +1,45 @@
+{
+  "case": "C",
+  "experimental_only": true,
+  "production_workspace": false,
+  "changed_only": "cross-view geometric consistency",
+  "source_candidate": "/root/.codex/worktrees/quality-experiments/module/outputs/quality/A300/depth_candidates.npz",
+  "candidate_sha256": "1bd19924743f6edd575a678ea2dad3f4bfabaed7b93dd56ca7545f031a5e0c84",
+  "on_replay_exact": true,
+  "on": "/root/.codex/worktrees/quality-experiments/module/outputs/quality/A300",
+  "off": "/root/.codex/worktrees/quality-experiments/module/outputs/quality/C-off",
+  "depth": {
+    "views": 262,
+    "width": 320,
+    "height": 240,
+    "coverage": 0.768288207697201,
+    "median_z": 3.4582441053781463,
+    "geometric_filter_enabled": false,
+    "photometric_filter_enabled": true,
+    "experimental_only": true
+  },
+  "mesh": {
+    "voxel": 0.0585150634812117,
+    "vertices": 151870,
+    "faces": 262850,
+    "volume": {
+      "voxel": 0.0585150634812117,
+      "origin": [
+        -7.26442811783567,
+        -4.699604729980544,
+        -7.585857460820572
+      ],
+      "shape": [
+        256,
+        176,
+        230
+      ]
+    }
+  },
+  "texture": {
+    "charts": 7077,
+    "texels_per_unit": 149.58421640661567,
+    "seen_texels": 0.9441291093826294,
+    "atlas_use": 0.27737122774124146
+  }
+}

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/root/.codex/worktrees/quality-experiments/module/scripts/run_quality_suite.py", line 51, in <module>
+    raise FileExistsError("Do not overwrite a previous case or its log")
+FileExistsError: Do not overwrite a previous case or its log

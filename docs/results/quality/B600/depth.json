@@ -1,0 +1,11 @@
+{
+  "views": 271,
+  "width": 320,
+  "height": 240,
+  "coverage": 0.36515551805496216,
+  "median_z": 5.047674647334864,
+  "near": 1.7822585149150858,
+  "far": 11.873716584038315,
+  "consistency_min_other_views": 2,
+  "consistency_excludes_reference": true
+}

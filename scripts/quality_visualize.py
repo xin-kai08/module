@@ -281,11 +281,57 @@ def heatmaps():
     plt.close(fig)
 
 
+def alignment_overlay():
+    import open3d as o3d
+
+    base = ROOT / "outputs/quality"
+    out = base / "D"
+    with np.load(out / "laser_sample.npz") as d:
+        laser = d["points"][::12]
+    rec = json.loads((out / "arkit_to_laser.json").read_text())
+    mesh = o3d.io.read_triangle_mesh(
+        str(ROOT / "data/reference/47333462_3dod_mesh.ply")
+    )
+    arkit = transform(
+        np.asarray(mesh.vertices)[::8], np.asarray(rec["matrix_arkit_to_laser"])
+    )
+    fig, axes = plt.subplots(1, 3, figsize=(14, 5))
+    for ax, (i, j), title in zip(axes, [(0, 1), (0, 2), (1, 2)], ["XY", "XZ", "YZ"]):
+        ax.scatter(
+            laser[:, i],
+            laser[:, j],
+            s=0.6,
+            c="#267cb7",
+            alpha=0.3,
+            label="FARO, fixed two stations",
+        )
+        ax.scatter(
+            arkit[:, i],
+            arkit[:, j],
+            s=0.5,
+            c="#e78136",
+            alpha=0.2,
+            label="ARKit, frozen transform",
+        )
+        ax.set_aspect("equal")
+        ax.set_title(title)
+        ax.set_xlabel("metres")
+    axes[0].legend(markerscale=5, fontsize=8)
+    fig.suptitle(
+        "Alignment inspection only: ARKit used for registration; custom meshes were not optimized"
+    )
+    fig.tight_layout()
+    fig.savefig(out / "alignment-overlay.png", dpi=150)
+    plt.close(fig)
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["summary", "heatmaps"])
+    p.add_argument("command", choices=["summary", "heatmaps", "alignment"])
     a = p.parse_args()
-    {"summary": summaries, "heatmaps": heatmaps}[a.command]()
+    {"summary": summaries, "heatmaps": heatmaps, "alignment": alignment_overlay}[
+        a.command
+    ]()
 
 
 if __name__ == "__main__":

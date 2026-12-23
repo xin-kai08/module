@@ -1,0 +1,12 @@
+{
+  "images": 586,
+  "model": "registered",
+  "components": [
+    5,
+    250,
+    310
+  ],
+  "registered": 310,
+  "points": 21600,
+  "reprojection_px": 0.6798519430234785
+}
