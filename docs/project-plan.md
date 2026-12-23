@@ -74,6 +74,9 @@ SfM 距離是相對尺度，不保證直立。若要公尺或跨模型對齊，�
 
 ## 5. 接下來的順序與階段交付
 
+最新已確定的品質研究為四組獨立實驗：EXP-A固定SfM的深度／網格、EXP-B取樣／SfM、EXP-C過濾消融、EXP-D自建／ARKit各自對雷射評估；之後整合、固定配置，再做必要P3 iPhone驗收。詳細控制變因與前置條件見 [四組實驗計畫](quality-experiment-plan.md)，活動狀態見工作登記。下表保留原P0～P4里程碑含義，並不將四組實驗改名或宣稱已完成。
+
+
 **本分支已實作 P0「分段執行與產物接手」，並依序驗證 P1、P2 及 P4 本地成果。** 使用方式見 [分段使用說明](staged-reconstruction.md)，實際結果與限制以 [本階段交付](staged-reconstruction-stage.md) 為準；合併狀態看 PR #8。其他 Agent 不應把開啟 PR 當成 main 已更新。
 
 ```text
