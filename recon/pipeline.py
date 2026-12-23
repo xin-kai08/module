@@ -69,7 +69,7 @@ def parse_args(argv=None):
     return a
 
 
-def import_sfm(ws, model, photos, hashfile, limit):
+def import_sfm(ws, model, photos, hashfile, limit, *, selected_names=None):
     import numpy as np, pycolmap as pc
 
     model = model.resolve()
@@ -89,6 +89,17 @@ def import_sfm(ws, model, photos, hashfile, limit):
             0, len(all_names) - 1, min(limit, len(all_names)), dtype=int
         )
     ]
+    if selected_names is not None:
+        names = sorted(selected_names)
+        if (
+            len(names) < 10
+            or len(names) > limit
+            or len(names) != len(set(names))
+            or not set(names).issubset(all_names)
+        ):
+            raise ValueError(
+                "Explicit selection must be unique registered model views within limit"
+            )
     (ws.root / "images").mkdir()
     for name in names:
         src = safe(photos, name)
@@ -110,7 +121,11 @@ def import_sfm(ws, model, photos, hashfile, limit):
         points=rec.num_points3D(),
         reprojection_px=rec.compute_mean_reprojection_error(),
         image_names=names,
-        selection="uniform sorted registered views; source model unchanged",
+        selection=(
+            "explicit registered views; source model unchanged"
+            if selected_names is not None
+            else "uniform sorted registered views; source model unchanged"
+        ),
     )
     validate_sfm(ws.root, stats)
     frames = [dict(name=n, source=str(photos / n)) for n in names]

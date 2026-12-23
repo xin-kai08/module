@@ -28,10 +28,19 @@ def depth_maps(out, stats, progress, held_out=lambda i: i % 8 == 0, stereo=None)
     cams = []
     points = {j: p.xyz for j, p in rec.points3D.items()}
     values = []
-    selected = set(stats.get('image_names', [im.name for im in rec.images.values() if im.has_pose]))
-    for i, im in enumerate(sorted((im for im in rec.images.values() if im.name in selected), key=lambda x: x.name)):
+    selected = set(
+        stats.get("image_names", [im.name for im in rec.images.values() if im.has_pose])
+    )
+    for i, im in enumerate(
+        sorted(
+            (im for im in rec.images.values() if im.name in selected),
+            key=lambda x: x.name,
+        )
+    ):
         t = im.cam_from_world.matrix()
-        pts = np.asarray([points[p.point3D_id] for p in im.points2D if p.has_point3D()]).reshape(-1, 3)
+        pts = np.asarray(
+            [points[p.point3D_id] for p in im.points2D if p.has_point3D()]
+        ).reshape(-1, 3)
         z = pts @ t[2, :3] + t[2, 3]
         values.extend(z[z > 0])
         img = cv2.remap(
@@ -154,7 +163,7 @@ def depth_maps(out, stats, progress, held_out=lambda i: i % 8 == 0, stereo=None)
     )
 
 
-def fuse(out, grid=244, min_component=60):
+def fuse(out, grid=244, min_component=60, *, volume=None):
 
     m = np.load(out / "mvs.npz")
     D = m["depth"]
@@ -174,10 +183,13 @@ def fuse(out, grid=244, min_component=60):
             )
     if not samples:
         raise ValueError("No valid surface samples")
-    lo0, hi0 = np.percentile(np.concatenate(samples), [0.3, 99.7], axis=0)
-    voxel = float(np.max(hi0 - lo0) / grid)
-    origin = lo0 - 6 * voxel
-    shape = tuple(np.ceil((hi0 - lo0) / voxel).astype(int) + 12)
+    if volume is None:
+        lo0, hi0 = np.percentile(np.concatenate(samples), [0.3, 99.7], axis=0)
+        voxel = float(np.max(hi0 - lo0) / grid)
+        origin = lo0 - 6 * voxel
+        shape = tuple(np.ceil((hi0 - lo0) / voxel).astype(int) + 12)
+    else:
+        voxel, origin, shape = validate_volume(volume)
     ts = torch.zeros(shape, device="cuda")
     w = torch.zeros_like(ts)
     cw = torch.zeros_like(ts)
@@ -255,8 +267,7 @@ def fuse(out, grid=244, min_component=60):
     print(len(verts), len(faces))
     np.savez(out / "mesh.npz", vertices=verts, colors=colors, faces=faces)
     with open(out / "mesh.ply", "wb") as file:
-        file.write(
-            f"""ply
+        file.write(f"""ply
     format binary_little_endian 1.0
     element vertex {len(verts)}
     property float x
@@ -268,9 +279,58 @@ def fuse(out, grid=244, min_component=60):
     element face {len(faces)}
     property list uchar uint vertex_indices
     end_header
-    """.replace("\n    ", "\n").encode()
-        )
+    """.replace("\n    ", "\n").encode())
         np.column_stack([verts.view("u1"), colors]).tofile(file)
         np.column_stack([np.full(len(faces), 3, "u1"), faces.view("u1")]).tofile(file)
 
-    return dict(voxel=voxel, vertices=len(verts), faces=len(faces))
+    return dict(
+        voxel=voxel,
+        vertices=len(verts),
+        faces=len(faces),
+        volume=dict(voxel=voxel, origin=origin.tolist(), shape=[int(v) for v in shape]),
+    )
+
+
+def validate_volume(volume):
+    voxel = float(volume["voxel"])
+    origin = np.asarray(volume["origin"], dtype=float)
+    raw_shape = np.asarray(volume["shape"])
+    if (
+        not np.isfinite(voxel)
+        or voxel <= 0
+        or origin.shape != (3,)
+        or not np.isfinite(origin).all()
+        or raw_shape.shape != (3,)
+        or not np.isfinite(raw_shape).all()
+        or (raw_shape != raw_shape.astype(int)).any()
+        or (raw_shape < 2).any()
+        or (raw_shape > 2048).any()
+        or float(np.prod(raw_shape.astype(float))) > 512**3
+    ):
+        raise ValueError("Invalid or oversized explicit TSDF volume")
+    return voxel, origin, tuple(raw_shape.astype(int))
+
+
+def volume_from_depth(path, grid=244):
+    """Recover the production adaptive grid once, then freeze it across variants."""
+    with np.load(path, allow_pickle=False) as m:
+        D, T, f = m["depth"], m["T"], float(m["f"])
+    H, W = D.shape[1:]
+    rays = np.stack(np.meshgrid(np.arange(W), np.arange(H)), axis=-1)
+    rays = np.concatenate([(rays + 0.5 - [W / 2, H / 2]) / f, np.ones((H, W, 1))], 2)
+    samples = []
+    for z, t in zip(D, T):
+        mask = z > 0
+        if mask.sum() > 50:
+            samples.append(
+                (rays[mask][::20] * z[mask][::20, None] - t[:, 3]) @ t[:, :3]
+            )
+    if not samples:
+        raise ValueError("No valid surface samples")
+    lo, hi = np.percentile(np.concatenate(samples), [0.3, 99.7], axis=0)
+    voxel = float(np.max(hi - lo) / grid)
+    origin = lo - 6 * voxel
+    shape = np.ceil((hi - lo) / voxel).astype(int) + 12
+    volume = dict(voxel=voxel, origin=origin.tolist(), shape=shape.tolist())
+    validate_volume(volume)
+    return volume
