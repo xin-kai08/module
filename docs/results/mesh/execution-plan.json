@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "case": "R0",
+      "source": "original geometry",
+      "patch_radius": 4,
+      "baseline_equivalence_required": true
+    },
+    {
+      "case": "R1",
+      "source": "covisibility",
+      "reference_track_weight": 2.0,
+      "patch_radius": 4
+    },
+    {
+      "case": "R2",
+      "source": "original geometry",
+      "patch_radius": 8
+    }
+  ],
+  "common": {
+    "source_count": 5,
+    "patch_sampling_step": 2,
+    "photometric_threshold": 0.45,
+    "consistency_min_other_views": 2,
+    "relative_depth_tolerance": 0.015,
+    "consistency_neighbors": 12,
+    "geometric_ranking": "unchanged"
+  },
+  "primary_improvements": 2
+}

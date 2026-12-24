@@ -10,9 +10,29 @@ def gpu(x):
 
 @torch.no_grad()
 def patchmatch(
-    out, cams, scale, near, far, progress, *, diagnostics=False, stable_view_seeds=False
+    out,
+    cams,
+    scale,
+    near,
+    far,
+    progress,
+    *,
+    diagnostics=False,
+    stable_view_seeds=False,
+    source_scores=None,
+    patch_radius=4,
+    diagnostics_full=False
 ):
     """cams: training cameras only. Writes mvs.npz at half the rectified resolution."""
+    if (
+        isinstance(patch_radius, bool)
+        or not isinstance(patch_radius, int)
+        or patch_radius not in range(2, 17, 2)
+    ):
+        raise ValueError("patch_radius must be even, between 2 and 16")
+    if diagnostics_full and not diagnostics:
+        raise ValueError("full diagnostics require diagnostics=True")
+    source_scores = validate_source_scores(source_scores, len(cams))
     torch.manual_seed(0)
     med = scale
     W, H = cams[0]["width"] // 2, cams[0]["height"] // 2
@@ -47,13 +67,14 @@ def patchmatch(
         + 0.5 * (Dm < 0.02 * med)
     )
     rank.fill_diagonal_(float("inf"))
+    source_rank = rank if source_scores is None else gpu(source_scores)
     yy, xx = torch.meshgrid(
         torch.arange(H, device="cuda"), torch.arange(W, device="cuda"), indexing="ij"
     )
     ray = torch.stack(
         [(xx + 0.5 - W / 2) / f, (yy + 0.5 - H / 2) / f, torch.ones_like(xx)], -1
     )
-    r = 4
+    r = patch_radius
     off = [(dx, dy) for dy in range(-r, r + 1, 2) for dx in range(-r, r + 1, 2)]
     pad = lambda v: F.pad(v, (r, r, r, r), mode="replicate")
 
@@ -111,7 +132,7 @@ def patchmatch(
 
     @torch.no_grad()
     def solve(i):
-        ids = rank[i].argsort()[:5].tolist()
+        ids = source_rank[i].argsort()[:5].tolist()
         ref = shifts(gray[i][..., None])[..., 0]
         diff = (shifts(rgb[i]) - rgb[i][:, :, None]).abs().mean(-1)
         w = torch.exp(-diff / 0.07)
@@ -169,6 +190,7 @@ def patchmatch(
 
     raw = []
     costs = []
+    unfiltered = []
     for i in range(len(cams)):
         if stable_view_seeds:
             import hashlib
@@ -178,6 +200,8 @@ def patchmatch(
         z, c = solve(i)
         if diagnostics:
             costs.append(c.cpu().numpy())
+        if diagnostics_full:
+            unfiltered.append(z.cpu().numpy())
         raw.append(torch.where(c < 0.45, z, torch.zeros_like(z)))
         if i % 5 == 0:
             progress("mvs", 45 + 14 * i / len(cams), view=i, total=len(cams))
@@ -185,7 +209,7 @@ def patchmatch(
     if diagnostics:
         np.savez_compressed(
             out / "depth_candidates.npz",
-            schema_version=1,
+            schema_version=2 if diagnostics_full else 1,
             names=[c["name"] for c in cams],
             T=T.cpu().numpy(),
             f=f,
@@ -197,6 +221,15 @@ def patchmatch(
             near=float(near),
             far=float(far),
             stable_view_seeds=stable_view_seeds,
+            **(
+                dict(
+                    unfiltered_depth=np.stack(unfiltered),
+                    source_scores=source_rank.cpu().numpy(),
+                    patch_radius=patch_radius,
+                )
+                if diagnostics_full
+                else {}
+            ),
         )
     depth = geometric_consistency(raw, T, f, rank)
     coverage = float((depth > 0).float().mean())
@@ -276,3 +309,17 @@ def geometric_consistency(raw, T, f, rank, min_other_views=2):
             )
         )
     return torch.stack(depth)
+
+
+def validate_source_scores(scores, n):
+    """Optional source-only ranking; geometric validation ranking stays unchanged."""
+    if scores is None:
+        return None
+    a = np.asarray(scores, dtype=np.float32).copy()
+    if a.shape != (n, n) or n < 6:
+        raise ValueError("source scores require NxN with at least six cameras")
+    mask = ~np.eye(n, dtype=bool)
+    if not np.isfinite(a[mask]).all():
+        raise ValueError("source scores off diagonal must be finite")
+    np.fill_diagonal(a, np.inf)
+    return a
