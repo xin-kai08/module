@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import shutil
 import time
 from pathlib import Path
@@ -26,6 +27,12 @@ def parse_args(argv=None):
     p.add_argument("--limit", type=int)
     p.add_argument("--steps", type=int)
     p.add_argument("--resume", action="store_true")
+    p.add_argument(
+        "--mvs-patch-radius",
+        type=int,
+        choices=range(2, 17, 2),
+        help="MVS patch radius; default4, or RGB_MVS_PATCH_RADIUS for fresh jobs",
+    )
     p.add_argument("--stages", nargs="+", choices=STAGES)
     p.add_argument("--from-stage", choices=STAGES)
     p.add_argument("--to-stage", choices=STAGES)
@@ -163,12 +170,34 @@ def import_sfm(ws, model, photos, hashfile, limit, *, selected_names=None):
     )
 
 
+def effective_patch_radius(ws):
+    """Inherit the actual imported MVS setting; legacy workspaces default to4."""
+    config = ws.data["config"]
+    params = ws.data.get("stages", {}).get("mvs", {}).get("parameters", {})
+    stored = config.get("mvs_patch_radius")
+    radius = params.get("patch_radius", stored if stored is not None else 4)
+    if stored is not None and stored != radius:
+        raise ValueError("Stored MVS patch setting differs from stage parameters")
+    if (
+        isinstance(radius, bool)
+        or not isinstance(radius, int)
+        or radius not in range(2, 17, 2)
+    ):
+        raise ValueError("Invalid MVS patch radius")
+    return radius
+
+
 def execute(a):
     out = a.output.resolve()
     # Reject incompatible resumes before touching a completed/legacy job's status.
     if a.resume:
         existing = Workspace(out)
         original = existing.data["config"]
+        if (
+            a.mvs_patch_radius is not None
+            and a.mvs_patch_radius != effective_patch_radius(existing)
+        ):
+            raise ValueError("Resume requires original MVS patch radius")
         if a.sfm_model:
             raise ValueError("Use --sfm-model only for initial import")
         if a.input and str(a.input.resolve()) != original["source"]:
@@ -227,7 +256,21 @@ def execute(a):
                 raise ValueError("limit 12..600, steps 100..100000")
             if not a.input and not upstream:
                 raise ValueError("--input required for a fresh RGB/SfM run")
+            radius = a.mvs_patch_radius
+            if radius is None:
+                radius = (
+                    effective_patch_radius(upstream)
+                    if upstream
+                    else int(os.environ.get("RGB_MVS_PATCH_RADIUS", "4"))
+                )
+            if (
+                isinstance(radius, bool)
+                or not isinstance(radius, int)
+                or radius not in range(2, 17, 2)
+            ):
+                raise ValueError("MVS patch radius must be even, between2 and16")
             config = dict(
+                mvs_patch_radius=radius,
                 source=str(a.input.resolve()) if a.input else None,
                 limit=limit,
                 steps=steps,
@@ -237,6 +280,12 @@ def execute(a):
             save(out / "config.json", config)
             if upstream:
                 ws.import_for(upstream.root, a.requested, a.export_kind)
+                if "mvs" in ws.data["stages"] and radius != effective_patch_radius(
+                    upstream
+                ):
+                    raise ValueError(
+                        "Cannot relabel imported MVS patch radius; compute MVS in a fresh run"
+                    )
                 # Upstream selection is immutable: a limit flag cannot change imported images.
                 if limit != upstream.data["config"]["limit"]:
                     raise ValueError("Cannot change imported image limit")
@@ -326,9 +375,16 @@ def execute(a):
                     from .geometry import depth_maps
                     from .stereo import patchmatch
 
+                    from functools import partial
+
+                    radius = effective_patch_radius(ws)
                     result = depth_maps(
-                        out, ws.check("sfm"), progress, stereo=patchmatch
+                        out,
+                        ws.check("sfm"),
+                        progress,
+                        stereo=partial(patchmatch, patch_radius=radius),
                     )
+                    params = dict(patch_radius=radius, source_strategy="geometry")
                     save(out / "depth.json", result)
                     validate_depth(out)
                     files = ["depth.json", "cameras.json", "mvs.npz"] + [

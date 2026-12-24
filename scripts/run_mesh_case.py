@@ -1,6 +1,6 @@
 """Explicit mesh study cases; each creates a fresh formally validated workspace."""
 
-import argparse, json, time
+import argparse, json, time, subprocess, sys
 from pathlib import Path
 import numpy as np
 from recon.workspace import Workspace, save, validate_depth, sha
@@ -18,11 +18,28 @@ def progress(stage, percent, **kw):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("case", choices=["R0", "R1", "R2", "R3"])
+    p.add_argument("case", choices=["R0", "R1", "R2", "FINAL"])
     a = p.parse_args()
     cfg = json.loads((ROOT / "outputs/mesh/registration.json").read_text())
     src = Path(cfg["baseline"])
     out = ROOT / "outputs/mesh" / a.case
+    if a.case == "FINAL":
+        chosen = json.loads((ROOT / "outputs/mesh/selection.json").read_text())
+        subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "reconstruct.py"),
+                "--output",
+                str(out),
+                "--import-workspace",
+                str(ROOT / "outputs/mesh" / chosen["case"]),
+                "--from-stage",
+                "train",
+            ],
+            cwd=ROOT,
+            check=True,
+        )
+        return
     out.mkdir()
     frozen = json.loads((src / "depth.json").read_text())
     config = dict(Workspace(src).data["config"])
@@ -30,8 +47,8 @@ def main():
     ws.import_for(src, ["mvs", "tsdf", "export"], "mesh")
     save(out / "config.json", config)
     options = dict(
-        source_strategy="covisibility" if a.case in ["R1", "R3"] else "geometry",
-        patch_radius=8 if a.case in ["R2", "R3"] else 4,
+        source_strategy="covisibility" if a.case == "R1" else "geometry",
+        patch_radius=8 if a.case == "R2" else 4,
         source_count=5,
         consistency_ranking="original geometry",
         candidate_schema=2,

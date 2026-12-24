@@ -162,7 +162,7 @@ M0先做；M1～M3依診斷只優先選一到兩項有依據的改善，不做�
 
 - 分支／基準：codex/mesh-improvement／main 0438d5c；使用者已合併PR #10並授權啟動。
 - 預算：最多3 GPU小時、新下載1GiB；磁碟新增輸出目標15GiB，單case45分鐘及終止餘裕，單GPU序列執行。
-- 狀態：工作樹清理／環境驗證完成，開工登記發布中；新GPU實驗尚未開始。
+- 狀態：工作樹清理／環境驗證完成，PR #11開工登記與程式檢查點已發布；M0、29項CPU回歸及R0逐項等值完成，R1／R2序列進行中。
 - 固定條件、ROI、改善門檻、範圍與七項交付見[本輪交付](mesh-improvement-stage.md)與[凍結登記](results/mesh/registration.json)。以A300診斷，依證據最多兩項改善，保留失敗與原baseline。
 - 工作樹：`/root/.codex/worktrees/mesh-improvement/module`；資料／環境固定保存於`/root/module/final/outputs/worktree-assets`，舊相容連結不是額外checkout。
 - 下一步：先M0，再有依據的候選與正式接口／GLB／Viewer驗收；真實iPhone尚無本輪素材，依既定順序後續驗收。Agent只更新PR，使用者合併。
