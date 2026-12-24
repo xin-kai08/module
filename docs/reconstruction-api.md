@@ -123,3 +123,5 @@ RGB_MVS_PATCH_RADIUS=8 python -m uvicorn server:app --host 127.0.0.1 --port 8000
 ```
 
 新工作把半徑記入config與MVS階段參數；resume沿用原值，顯式指定不同值會在變更既有狀態前拒絕。匯入已完成MVS時繼承來源實際參數，不能改標籤；若要比較另一半徑，需新run並重算MVS。舊版未記半徑的工作預設視為原設定4，workspace schema1保留。此入口提供可重現操作，哪個設定值得採用仍以本輪開發評估與圖為準，未自動改正式預設。
+
+本輪radius8未達事前開發改善門檻，固定牆面仍缺失；上述8只是操作範例，原預設維持4。完整結果見[網格改善交付](mesh-improvement-stage.md)。

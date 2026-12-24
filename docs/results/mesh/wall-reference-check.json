@@ -1,0 +1,138 @@
+{
+  "reference": "1026_47333462_57386.474.png",
+  "limitation": "sparse projected FARO samples affected by alignment/occlusion; not dense ground truth; small retained sample counts cannot establish accuracy",
+  "cases": {
+    "R0": {
+      "wall": {
+        "reference_pixels": 695,
+        "before_cost": {
+          "n": 695,
+          "mean_m": 0.6468452170994822,
+          "median_m": 0.6173097752637637,
+          "p95_m": 1.4056564733493004
+        },
+        "after_cost": {
+          "n": 121,
+          "mean_m": 0.8221628183684546,
+          "median_m": 0.901109505545605,
+          "p95_m": 1.193472895564545
+        },
+        "after_geometry": {
+          "n": 0,
+          "mean_m": null,
+          "median_m": null,
+          "p95_m": null
+        }
+      },
+      "textured_control": {
+        "reference_pixels": 388,
+        "before_cost": {
+          "n": 388,
+          "mean_m": 0.2188935224534907,
+          "median_m": 0.20889552609571366,
+          "p95_m": 0.560089643173828
+        },
+        "after_cost": {
+          "n": 356,
+          "mean_m": 0.2055591824984953,
+          "median_m": 0.2047184517074909,
+          "p95_m": 0.2872420494002562
+        },
+        "after_geometry": {
+          "n": 245,
+          "mean_m": 0.2058398716262116,
+          "median_m": 0.20066001236245334,
+          "p95_m": 0.28720250015699744
+        }
+      }
+    },
+    "R1": {
+      "wall": {
+        "reference_pixels": 695,
+        "before_cost": {
+          "n": 695,
+          "mean_m": 0.6468452170994822,
+          "median_m": 0.6173097752637637,
+          "p95_m": 1.4056564733493004
+        },
+        "after_cost": {
+          "n": 121,
+          "mean_m": 0.8221628183684546,
+          "median_m": 0.901109505545605,
+          "p95_m": 1.193472895564545
+        },
+        "after_geometry": {
+          "n": 0,
+          "mean_m": null,
+          "median_m": null,
+          "p95_m": null
+        }
+      },
+      "textured_control": {
+        "reference_pixels": 388,
+        "before_cost": {
+          "n": 388,
+          "mean_m": 0.2188935224534907,
+          "median_m": 0.20889552609571366,
+          "p95_m": 0.560089643173828
+        },
+        "after_cost": {
+          "n": 356,
+          "mean_m": 0.2055591824984953,
+          "median_m": 0.2047184517074909,
+          "p95_m": 0.2872420494002562
+        },
+        "after_geometry": {
+          "n": 260,
+          "mean_m": 0.20446012551214302,
+          "median_m": 0.20101521755124152,
+          "p95_m": 0.28300062130792536
+        }
+      }
+    },
+    "R2": {
+      "wall": {
+        "reference_pixels": 695,
+        "before_cost": {
+          "n": 695,
+          "mean_m": 0.565362417053939,
+          "median_m": 0.43405126097120356,
+          "p95_m": 1.1992141070939755
+        },
+        "after_cost": {
+          "n": 124,
+          "mean_m": 0.9311337760998236,
+          "median_m": 1.0322863756833973,
+          "p95_m": 1.2163111324593208
+        },
+        "after_geometry": {
+          "n": 0,
+          "mean_m": null,
+          "median_m": null,
+          "p95_m": null
+        }
+      },
+      "textured_control": {
+        "reference_pixels": 388,
+        "before_cost": {
+          "n": 388,
+          "mean_m": 0.20773278911973883,
+          "median_m": 0.2140009159772941,
+          "p95_m": 0.2839228845967554
+        },
+        "after_cost": {
+          "n": 382,
+          "mean_m": 0.20745976015955345,
+          "median_m": 0.21309493108166372,
+          "p95_m": 0.28595684755212225
+        },
+        "after_geometry": {
+          "n": 306,
+          "mean_m": 0.2117885316860696,
+          "median_m": 0.21266811264350866,
+          "p95_m": 0.2997460209994061
+        }
+      }
+    }
+  }
+}

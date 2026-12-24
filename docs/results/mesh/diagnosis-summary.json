@@ -1,0 +1,41 @@
+{
+  "reference": "1026_47333462_57386.474.png",
+  "global_candidate_coverage": 0.768288207697201,
+  "global_kept_coverage": 0.4147524550731552,
+  "rois": {
+    "wall": {
+      "box": [
+        0.2,
+        0.05,
+        0.55,
+        0.27
+      ],
+      "pixels": 5824,
+      "cost_pass_fraction": 0.17462225274725274,
+      "geometry_kept_fraction": 0.0010302197802197802,
+      "geometry_removed_of_cost_pass": 0.9941002949852508,
+      "mesh_visible_fraction": 0.029361263736263736,
+      "valid_depth_without_visible_mesh_fraction": 0.0010302197802197802
+    },
+    "textured_control": {
+      "box": [
+        0.02,
+        0.63,
+        0.42,
+        0.82
+      ],
+      "pixels": 5760,
+      "cost_pass_fraction": 0.9348958333333334,
+      "geometry_kept_fraction": 0.6355902777777778,
+      "geometry_removed_of_cost_pass": 0.3201485608170845,
+      "mesh_visible_fraction": 0.7366319444444445,
+      "valid_depth_without_visible_mesh_fraction": 0.10104166666666667
+    }
+  },
+  "pre_cost_depth_available": false,
+  "limitations": [
+    "mesh projection visibility is not a unique causal attribution of fusion loss",
+    "raw_depth was already photometrically filtered",
+    "no ground truth inference from valid fraction"
+  ]
+}

@@ -1,0 +1,380 @@
+[
+  {
+    "case": "R0",
+    "gate": {
+      "case": "R0",
+      "eligible_development_candidate": false,
+      "checks": {
+        "fscore_gain": false,
+        "recall_gain": false,
+        "surface_distance": true
+      },
+      "approx_fscore_5cm": 0.32295232064764223,
+      "triangle_recall_5cm": 0.21456970013252674,
+      "surface_nn_mean_m": 0.04725044910715771,
+      "not_full_room_acceptance": true
+    },
+    "diagnostics": {
+      "case": "R0",
+      "global_candidate_coverage": 0.768288207697201,
+      "global_kept_coverage": 0.4147524550731552,
+      "common_coverage": 0.44137369791666653,
+      "common_each": {
+        "0005_47333462_57352.455.png": 0.5894140625,
+        "0173_47333462_57358.052.png": 0.2259375,
+        "0341_47333462_57363.650.png": 0.5044921875,
+        "0503_47333462_57369.048.png": 0.786171875,
+        "0659_47333462_57374.246.png": 0.6077083333333333,
+        "0876_47333462_57381.476.png": 0.19842447916666667,
+        "1026_47333462_57386.474.png": 0.17260416666666667,
+        "1188_47333462_57391.872.png": 0.271328125,
+        "1338_47333462_57396.870.png": 0.6900260416666667,
+        "1489_47333462_57401.901.png": 0.22885416666666666,
+        "1639_47333462_57406.899.png": 0.5112890625,
+        "1804_47333462_57412.397.png": 0.510234375
+      },
+      "rois": {
+        "wall": {
+          "cost_pass_fraction": 0.17462225274725274,
+          "geometry_kept_fraction": 0.0010302197802197802,
+          "mesh_visible_fraction": 0.029361263736263736,
+          "geometry_removed_of_cost_pass": 0.9941002949852508
+        },
+        "textured_control": {
+          "cost_pass_fraction": 0.9348958333333334,
+          "geometry_kept_fraction": 0.6355902777777778,
+          "mesh_visible_fraction": 0.7366319444444445,
+          "geometry_removed_of_cost_pass": 0.3201485608170845
+        }
+      },
+      "full_candidate_gate_reproduced": true,
+      "common_names_cameras_intrinsics_RGB_exact": true
+    },
+    "metrics": {
+      "label": "R0",
+      "source_alignment_sha256": null,
+      "applied_matrix": [
+        [
+          -0.06463499243039546,
+          -0.12863100344583472,
+          0.3031192230862987,
+          -0.5391445920463175
+        ],
+        [
+          -0.32463202462408897,
+          0.07662681722684163,
+          -0.036705042821798345,
+          0.6284376561132385
+        ],
+        [
+          -0.05514750257616862,
+          -0.3003119653503717,
+          -0.1391989839237686,
+          -24.985688542501844
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "/root/.codex/worktrees/mesh-improvement/module/outputs/mesh/R0/mesh.ply",
+      "mesh_sha256": "ff31c56477f773071766c097ff8dade6ba1217ed7ef5582a1631db556ac0cec5",
+      "protocol_sha256": "09e26f7c6e4e15c7479eed22d8c5948323921c80079d07e4a5c0495d2c58eca2",
+      "units": "metres after one shared frozen similarity/rigid chain",
+      "faces": 143555,
+      "vertices": 83787,
+      "reference_points": 291262,
+      "mesh_samples_in_roi": 178966,
+      "mesh_samples_outside_roi_ratio": 0.10517,
+      "mesh_to_laser_sampled_nn": {
+        "mean_m": 0.04725044910715771,
+        "median_m": 0.036435955928781086,
+        "p95_m": 0.10928129281311333
+      },
+      "laser_to_mesh_triangles": {
+        "mean_m": 0.4304888957048672,
+        "median_m": 0.2651608884334564,
+        "p95_m": 1.1604526340961459
+      },
+      "scores": {
+        "0.02": {
+          "sampled_nn_precision": 0.2647094978934546,
+          "triangle_recall": 0.09632221161703208,
+          "approximate_fscore": 0.1412474505782492
+        },
+        "0.05": {
+          "sampled_nn_precision": 0.6525820546919526,
+          "triangle_recall": 0.21456970013252674,
+          "approximate_fscore": 0.32295232064764223
+        },
+        "0.1": {
+          "sampled_nn_precision": 0.9326967133421991,
+          "triangle_recall": 0.34413002726067937,
+          "approximate_fscore": 0.5027603748913425
+        }
+      },
+      "partial_reference": true,
+      "alignment_limitations": [
+        "only two of three scanning stations",
+        "bounding ROI does not certify mutual visibility; occlusion affects completeness",
+        "custom SfM-to-metric camera check median about6cm/p95 about13cm; thresholds are not a calibration guarantee",
+        "mesh-to-laser uses finite reference point density; reverse uses exact triangle distances",
+        "ARKit geometry was used to register to laser; custom variants were not used to optimize registration"
+      ]
+    }
+  },
+  {
+    "case": "R1",
+    "gate": {
+      "case": "R1",
+      "eligible_development_candidate": false,
+      "checks": {
+        "fscore_gain": false,
+        "recall_gain": false,
+        "surface_distance": true
+      },
+      "approx_fscore_5cm": 0.32894233010158447,
+      "triangle_recall_5cm": 0.21987076927302565,
+      "surface_nn_mean_m": 0.04655860423930658,
+      "not_full_room_acceptance": true
+    },
+    "diagnostics": {
+      "case": "R1",
+      "global_candidate_coverage": 0.769134661259542,
+      "global_kept_coverage": 0.4122413724554707,
+      "common_coverage": 0.4542328559027778,
+      "common_each": {
+        "0005_47333462_57352.455.png": 0.6276302083333334,
+        "0173_47333462_57358.052.png": 0.28989583333333335,
+        "0341_47333462_57363.650.png": 0.5159375,
+        "0503_47333462_57369.048.png": 0.7849348958333333,
+        "0659_47333462_57374.246.png": 0.5969921875,
+        "0876_47333462_57381.476.png": 0.172578125,
+        "1026_47333462_57386.474.png": 0.21479166666666666,
+        "1188_47333462_57391.872.png": 0.34356770833333333,
+        "1338_47333462_57396.870.png": 0.6563151041666667,
+        "1489_47333462_57401.901.png": 0.23934895833333333,
+        "1639_47333462_57406.899.png": 0.5624739583333334,
+        "1804_47333462_57412.397.png": 0.446328125
+      },
+      "rois": {
+        "wall": {
+          "cost_pass_fraction": 0.17462225274725274,
+          "geometry_kept_fraction": 0.0010302197802197802,
+          "mesh_visible_fraction": 0.025927197802197804,
+          "geometry_removed_of_cost_pass": 0.9941002949852508
+        },
+        "textured_control": {
+          "cost_pass_fraction": 0.9348958333333334,
+          "geometry_kept_fraction": 0.6638888888888889,
+          "mesh_visible_fraction": 0.7583333333333333,
+          "geometry_removed_of_cost_pass": 0.28987929433611886
+        }
+      },
+      "full_candidate_gate_reproduced": true,
+      "common_names_cameras_intrinsics_RGB_exact": true
+    },
+    "metrics": {
+      "label": "R1",
+      "source_alignment_sha256": null,
+      "applied_matrix": [
+        [
+          -0.06463499243039546,
+          -0.12863100344583472,
+          0.3031192230862987,
+          -0.5391445920463175
+        ],
+        [
+          -0.32463202462408897,
+          0.07662681722684163,
+          -0.036705042821798345,
+          0.6284376561132385
+        ],
+        [
+          -0.05514750257616862,
+          -0.3003119653503717,
+          -0.1391989839237686,
+          -24.985688542501844
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "/root/.codex/worktrees/mesh-improvement/module/outputs/mesh/R1/mesh.ply",
+      "mesh_sha256": "ceddc64ae39d28209f1a4f67ed7d6bba052b1fcf0afbec0d99b0b0473001b3c0",
+      "protocol_sha256": "09e26f7c6e4e15c7479eed22d8c5948323921c80079d07e4a5c0495d2c58eca2",
+      "units": "metres after one shared frozen similarity/rigid chain",
+      "faces": 144757,
+      "vertices": 84476,
+      "reference_points": 291262,
+      "mesh_samples_in_roi": 179689,
+      "mesh_samples_outside_roi_ratio": 0.101555,
+      "mesh_to_laser_sampled_nn": {
+        "mean_m": 0.04655860423930658,
+        "median_m": 0.03630813104720855,
+        "p95_m": 0.1086899708361665
+      },
+      "laser_to_mesh_triangles": {
+        "mean_m": 0.4229470686235746,
+        "median_m": 0.2572551518678665,
+        "p95_m": 1.1497328817844394
+      },
+      "scores": {
+        "0.02": {
+          "sampled_nn_precision": 0.2664715146725732,
+          "triangle_recall": 0.09895557951260377,
+          "approximate_fscore": 0.14431794236178666
+        },
+        "0.05": {
+          "sampled_nn_precision": 0.6527555943880816,
+          "triangle_recall": 0.21987076927302565,
+          "approximate_fscore": 0.32894233010158447
+        },
+        "0.1": {
+          "sampled_nn_precision": 0.9332123836183628,
+          "triangle_recall": 0.345843261393522,
+          "approximate_fscore": 0.5046617253628528
+        }
+      },
+      "partial_reference": true,
+      "alignment_limitations": [
+        "only two of three scanning stations",
+        "bounding ROI does not certify mutual visibility; occlusion affects completeness",
+        "custom SfM-to-metric camera check median about6cm/p95 about13cm; thresholds are not a calibration guarantee",
+        "mesh-to-laser uses finite reference point density; reverse uses exact triangle distances",
+        "ARKit geometry was used to register to laser; custom variants were not used to optimize registration"
+      ]
+    }
+  },
+  {
+    "case": "R2",
+    "gate": {
+      "case": "R2",
+      "eligible_development_candidate": false,
+      "checks": {
+        "fscore_gain": false,
+        "recall_gain": false,
+        "surface_distance": true
+      },
+      "approx_fscore_5cm": 0.33639752562843095,
+      "triangle_recall_5cm": 0.22834080655904307,
+      "surface_nn_mean_m": 0.04799442913846109,
+      "not_full_room_acceptance": true
+    },
+    "diagnostics": {
+      "case": "R2",
+      "global_candidate_coverage": 0.7680666050413486,
+      "global_kept_coverage": 0.4332002425254453,
+      "common_coverage": 0.4581260850694444,
+      "common_each": {
+        "0005_47333462_57352.455.png": 0.5737760416666666,
+        "0173_47333462_57358.052.png": 0.23973958333333334,
+        "0341_47333462_57363.650.png": 0.5322526041666666,
+        "0503_47333462_57369.048.png": 0.7701171875,
+        "0659_47333462_57374.246.png": 0.6283984375,
+        "0876_47333462_57381.476.png": 0.22087239583333335,
+        "1026_47333462_57386.474.png": 0.20131510416666668,
+        "1188_47333462_57391.872.png": 0.3144921875,
+        "1338_47333462_57396.870.png": 0.7172786458333333,
+        "1489_47333462_57401.901.png": 0.2599869791666667,
+        "1639_47333462_57406.899.png": 0.5370182291666666,
+        "1804_47333462_57412.397.png": 0.502265625
+      },
+      "rois": {
+        "wall": {
+          "cost_pass_fraction": 0.1778846153846154,
+          "geometry_kept_fraction": 0.00017170329670329672,
+          "mesh_visible_fraction": 0.024210164835164836,
+          "geometry_removed_of_cost_pass": 0.999034749034749
+        },
+        "textured_control": {
+          "cost_pass_fraction": 0.9824652777777778,
+          "geometry_kept_fraction": 0.7793402777777778,
+          "mesh_visible_fraction": 0.9001736111111112,
+          "geometry_removed_of_cost_pass": 0.20675030924191554
+        }
+      },
+      "full_candidate_gate_reproduced": true,
+      "common_names_cameras_intrinsics_RGB_exact": true
+    },
+    "metrics": {
+      "label": "R2",
+      "source_alignment_sha256": null,
+      "applied_matrix": [
+        [
+          -0.06463499243039546,
+          -0.12863100344583472,
+          0.3031192230862987,
+          -0.5391445920463175
+        ],
+        [
+          -0.32463202462408897,
+          0.07662681722684163,
+          -0.036705042821798345,
+          0.6284376561132385
+        ],
+        [
+          -0.05514750257616862,
+          -0.3003119653503717,
+          -0.1391989839237686,
+          -24.985688542501844
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source": "/root/.codex/worktrees/mesh-improvement/module/outputs/mesh/R2/mesh.ply",
+      "mesh_sha256": "16e033ae7ac9a2aa7629b279b312c71d60480280b7c4f20c9e614cf61cb8a01a",
+      "protocol_sha256": "09e26f7c6e4e15c7479eed22d8c5948323921c80079d07e4a5c0495d2c58eca2",
+      "units": "metres after one shared frozen similarity/rigid chain",
+      "faces": 161655,
+      "vertices": 92484,
+      "reference_points": 291262,
+      "mesh_samples_in_roi": 179969,
+      "mesh_samples_outside_roi_ratio": 0.100155,
+      "mesh_to_laser_sampled_nn": {
+        "mean_m": 0.04799442913846109,
+        "median_m": 0.0374206640473926,
+        "p95_m": 0.11393882226854626
+      },
+      "laser_to_mesh_triangles": {
+        "mean_m": 0.4224009904159212,
+        "median_m": 0.24452760070562363,
+        "p95_m": 1.1658945262432099
+      },
+      "scores": {
+        "0.02": {
+          "sampled_nn_precision": 0.2603837327539743,
+          "triangle_recall": 0.10686941653906105,
+          "approximate_fscore": 0.15154156008871428
+        },
+        "0.05": {
+          "sampled_nn_precision": 0.6385988698053554,
+          "triangle_recall": 0.22834080655904307,
+          "approximate_fscore": 0.33639752562843095
+        },
+        "0.1": {
+          "sampled_nn_precision": 0.9249426290083292,
+          "triangle_recall": 0.35983066792097834,
+          "approximate_fscore": 0.5181034269316166
+        }
+      },
+      "partial_reference": true,
+      "alignment_limitations": [
+        "only two of three scanning stations",
+        "bounding ROI does not certify mutual visibility; occlusion affects completeness",
+        "custom SfM-to-metric camera check median about6cm/p95 about13cm; thresholds are not a calibration guarantee",
+        "mesh-to-laser uses finite reference point density; reverse uses exact triangle distances",
+        "ARKit geometry was used to register to laser; custom variants were not used to optimize registration"
+      ]
+    }
+  }
+]

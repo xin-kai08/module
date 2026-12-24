@@ -1,0 +1,8 @@
+{
+  "case": "R0",
+  "improvement_adopted": false,
+  "eligible_cases": [],
+  "rule": "all preregistered development gates, then max recall, Fscore, lower surface distance; otherwise baseline R0",
+  "full_room_pass": false,
+  "source": "/root/.codex/worktrees/mesh-improvement/module/outputs/mesh/R0"
+}

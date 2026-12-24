@@ -1,0 +1,63 @@
+{
+  "limit_seconds": 10800,
+  "used_seconds": 1954.2773342132568,
+  "state": "finished",
+  "jobs": [
+    {
+      "case": "R0",
+      "command": [
+        "/root/.codex/worktrees/mesh-improvement/module/.venv-recon/bin/python",
+        "scripts/run_mesh_case.py",
+        "R0"
+      ],
+      "start_unix": 1798117527.2028959,
+      "state": "completed",
+      "pid": 47537,
+      "seconds": 393.2578103542328,
+      "exit": 0,
+      "stop": null
+    },
+    {
+      "case": "R1",
+      "command": [
+        "/root/.codex/worktrees/mesh-improvement/module/.venv-recon/bin/python",
+        "scripts/run_mesh_case.py",
+        "R1"
+      ],
+      "start_unix": 1798117920.4631984,
+      "state": "completed",
+      "pid": 47752,
+      "seconds": 390.27149176597595,
+      "exit": 0,
+      "stop": null
+    },
+    {
+      "case": "R2",
+      "command": [
+        "/root/.codex/worktrees/mesh-improvement/module/.venv-recon/bin/python",
+        "scripts/run_mesh_case.py",
+        "R2"
+      ],
+      "start_unix": 1798118310.7401917,
+      "state": "completed",
+      "pid": 48230,
+      "seconds": 933.5911991596222,
+      "exit": 0,
+      "stop": null
+    },
+    {
+      "case": "FINAL",
+      "command": [
+        "/root/.codex/worktrees/mesh-improvement/module/.venv-recon/bin/python",
+        "scripts/run_mesh_case.py",
+        "FINAL"
+      ],
+      "start_unix": 1798119390.272086,
+      "state": "completed",
+      "pid": 48993,
+      "seconds": 237.1568329334259,
+      "exit": 0,
+      "stop": null
+    }
+  ]
+}

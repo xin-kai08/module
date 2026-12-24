@@ -1,0 +1,12 @@
+{
+  "exact": true,
+  "source": "/root/module/final/outputs/worktree-assets/quality-experiments/outputs/quality/A300",
+  "mvs_sha256": "313ccea60286454fd23420a02556135f3451432afbd1f7d868789378d1ba9a39",
+  "compared": [
+    "names",
+    "T",
+    "f",
+    "rgb",
+    "depth"
+  ]
+}

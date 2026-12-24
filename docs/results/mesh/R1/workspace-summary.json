@@ -1,0 +1,62 @@
+{
+  "conventions": {
+    "world_units": "SfM",
+    "pose": "world_to_camera_OpenCV",
+    "depth": "camera_Z",
+    "invalid_depth": 0,
+    "split": "sorted_every_8th_held_out"
+  },
+  "config": {
+    "source": null,
+    "source_hashes": null,
+    "limit": 300,
+    "steps": 10000
+  },
+  "stage_parameters": {
+    "prepare": {},
+    "sfm": {},
+    "mvs": {
+      "source_strategy": "covisibility",
+      "patch_radius": 4,
+      "source_count": 5,
+      "consistency_ranking": "original geometry",
+      "candidate_schema": 2,
+      "frozen_range": {
+        "views": 262,
+        "width": 320,
+        "height": 240,
+        "coverage": 0.41475245356559753,
+        "median_z": 3.4582441053781463,
+        "near": 0.7477864100024304,
+        "far": 8.518755882726655,
+        "consistency_min_other_views": 2,
+        "consistency_excludes_reference": true
+      }
+    },
+    "tsdf": {
+      "volume": {
+        "voxel": 0.0585150634812117,
+        "origin": [
+          -7.26442811783567,
+          -4.699604729980544,
+          -7.585857460820572
+        ],
+        "shape": [
+          256,
+          176,
+          230
+        ]
+      }
+    },
+    "export": {
+      "kind": "mesh"
+    }
+  },
+  "signatures": {
+    "prepare": "7bacb1b6a45becb77ed12c5b02bb078b62769e1496df54094a45a6b5ee870659",
+    "sfm": "d79b10907ceb83ebe635965f899de3dcef34c01d24fc00067fe6810d031c27dd",
+    "mvs": "e769e7624f92727fa9d68f2c7642102608dc772a13bbebc5b72d74e9f4d2ad8c",
+    "tsdf": "6eed70ffb3e1428a4e359968d3ecf9c585f9bfd78ca47cb052fa97337bcaa9ad",
+    "export": "2dff7ddb17313c8240c67dbf57b031390bf67c5e64fe49ea0eaf495a049917b4"
+  }
+}
