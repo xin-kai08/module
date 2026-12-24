@@ -1,0 +1,95 @@
+{
+  "main_commit": "0438d5cc06224ac522eceb25527a71914ae2c95f",
+  "worktrees": [
+    {
+      "old_path": "/root/.codex/worktrees/integrate-tsdf-rgb/module",
+      "branch": "codex/integrate-tsdf-rgb",
+      "commit": "7eb6e3712d413ef29082e7fdcf4474392bd70b79",
+      "preserved": [
+        {
+          "relative_path": ".venv-recon",
+          "target": "/root/module/final/outputs/worktree-assets/integrate-tsdf-rgb/.venv-recon",
+          "inode_preserved": true
+        },
+        {
+          "relative_path": "outputs",
+          "target": "/root/module/final/outputs/worktree-assets/integrate-tsdf-rgb/outputs",
+          "inode_preserved": true
+        }
+      ],
+      "state": "removed",
+      "compatibility_link": "/root/module/final/outputs/worktree-assets/integrate-tsdf-rgb"
+    },
+    {
+      "old_path": "/root/.codex/worktrees/plan-quality-evaluation/module",
+      "branch": "codex/plan-quality-evaluation",
+      "commit": "fc3709075b0229d0155a30f5fd36c7e98d2500b6",
+      "preserved": [],
+      "state": "removed"
+    },
+    {
+      "old_path": "/root/.codex/worktrees/plan-staged-pipeline/module",
+      "branch": "codex/plan-staged-pipeline",
+      "commit": "c256f9a830a3847e8e38c55033f4cb93d02fe9f5",
+      "preserved": [],
+      "state": "removed"
+    },
+    {
+      "old_path": "/root/.codex/worktrees/quality-experiments/module",
+      "branch": "codex/quality-experiments",
+      "commit": "375c4de4f906b3b3c542dfd78498744050ec2ffb",
+      "preserved": [
+        {
+          "relative_path": ".venv-eval",
+          "target": "/root/module/final/outputs/worktree-assets/quality-experiments/.venv-eval",
+          "inode_preserved": true
+        },
+        {
+          "relative_path": ".venv-recon",
+          "target": "/root/module/final/outputs/worktree-assets/quality-experiments/.venv-recon",
+          "inode_preserved": true
+        },
+        {
+          "relative_path": "data",
+          "target": "/root/module/final/outputs/worktree-assets/quality-experiments/data",
+          "inode_preserved": true
+        },
+        {
+          "relative_path": "outputs",
+          "target": "/root/module/final/outputs/worktree-assets/quality-experiments/outputs",
+          "inode_preserved": true
+        }
+      ],
+      "state": "removed",
+      "compatibility_link": "/root/module/final/outputs/worktree-assets/quality-experiments"
+    },
+    {
+      "old_path": "/root/.codex/worktrees/staged-reconstruction/module",
+      "branch": "codex/staged-reconstruction",
+      "commit": "33dcdee926fb0b552b6dc2b2e7a4dd7e0da24aa1",
+      "preserved": [
+        {
+          "relative_path": ".venv-recon",
+          "target": "/root/module/final/outputs/worktree-assets/staged-reconstruction/.venv-recon",
+          "inode_preserved": true
+        },
+        {
+          "relative_path": "data",
+          "target": "/root/module/final/outputs/worktree-assets/staged-reconstruction/data",
+          "inode_preserved": true
+        },
+        {
+          "relative_path": "outputs",
+          "target": "/root/module/final/outputs/worktree-assets/staged-reconstruction/outputs",
+          "inode_preserved": true
+        }
+      ],
+      "state": "removed",
+      "compatibility_link": "/root/module/final/outputs/worktree-assets/staged-reconstruction"
+    }
+  ],
+  "compatibility": "Old module paths link to preserved ignored assets only; these are not Git worktrees",
+  "new_worktree": "/root/.codex/worktrees/mesh-improvement/module",
+  "preview_stopped_pid": 42899,
+  "state": "complete"
+}
