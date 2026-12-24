@@ -1,0 +1,9 @@
+# CPU reference/evaluation only. Do not install into .venv-recon (NumPy1.26/Torch).
+numpy==2.2.6
+scipy==1.15.3
+open3d==0.19.0
+trimesh==5.2.5
+matplotlib==3.10.1
+pillow==12.3.0
+requests==2.34.2
+PyYAML==6.0.5

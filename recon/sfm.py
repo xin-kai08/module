@@ -18,15 +18,27 @@ def verify(db_path, pairs, attempts=4):
     code = "import sys, pycolmap; pycolmap.verify_matches(sys.argv[1], sys.argv[2])"
     for n in range(attempts):
         last = n == attempts - 1
-        pin = (lambda: os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})) if last else None
-        done = subprocess.run([sys.executable, "-c", code, str(db_path), str(pairs)], preexec_fn=pin)
+        pin = (
+            (lambda: os.sched_setaffinity(0, {min(os.sched_getaffinity(0))}))
+            if last
+            else None
+        )
+        done = subprocess.run(
+            [sys.executable, "-c", code, str(db_path), str(pairs)], preexec_fn=pin
+        )
         if done.returncode == 0:
             return
-        print("match verification exited with", done.returncode, "attempt", n + 1, flush=True)
+        print(
+            "match verification exited with",
+            done.returncode,
+            "attempt",
+            n + 1,
+            flush=True,
+        )
     raise ValueError("Photo matching failed unexpectedly. Please try again.")
 
 
-def pair_images(out, db_path):
+def pair_images(out, db_path, *, window=6, retrieval=8, bridges=5):
     db = sqlite3.connect(db_path)
     names = dict(db.execute("select image_id,name from images order by name"))
     desc = {
@@ -71,13 +83,13 @@ def pair_images(out, db_path):
     pairs = set()
     for i, row in enumerate(s + s.T):
         js = (
-            list(range(i + 1, min(i + 7, len(ids))))
-            + [j for j in np.argsort(-row) if abs(i - j) > 10][:8]
+            list(range(i + 1, min(i + window + 1, len(ids))))
+            + [j for j in np.argsort(-row) if abs(i - j) > 10][:retrieval]
         )
         if existing:
             js.extend(
                 [j for j in np.argsort(-row) if component[ids[i]] != component[ids[j]]][
-                    :5
+                    :bridges
                 ]
             )
         for j in js:
@@ -109,7 +121,7 @@ def pair_images(out, db_path):
     verify(db_path, out / "pairs.txt")
 
 
-def reconstruct(out, progress):
+def reconstruct(out, progress, *, matching=None):
     db = out / "sfm.db"
     imgs = str(out / "images")
     if not (out / "features.done").exists():
@@ -125,8 +137,8 @@ def reconstruct(out, progress):
         )
     (out / "features.done").touch()
     progress("matching", 19)
-    pair_images(out, db)
-    pair_images(out, db)
+    pair_images(out, db, **(matching or {}))
+    pair_images(out, db, **(matching or {}))
     torch.cuda.empty_cache()
     progress("mapping", 30)
     (out / "sparse").mkdir(exist_ok=True)

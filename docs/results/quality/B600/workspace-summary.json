@@ -1,0 +1,23 @@
+{
+  "workspace_sha256": "fcb65c8ed3734a42b802be8baf6e56c96fe0e59bb156084d902a1f72b1dd9e21",
+  "conventions": {
+    "world_units": "SfM",
+    "pose": "world_to_camera_OpenCV",
+    "depth": "camera_Z",
+    "invalid_depth": 0,
+    "split": "sorted_every_8th_held_out"
+  },
+  "config": {
+    "source": "/root/.codex/worktrees/staged-reconstruction/module/data/prepared/47333462_vga_wide_all/images",
+    "limit": 600,
+    "steps": 10000
+  },
+  "stage_signatures": {
+    "prepare": "05b83460f3b9ac09f02dc495dd808f38d5fdd201b44d9eb6929a240fb7211019",
+    "sfm": "ef62e67f4293d1abd5a9c7ebbefe28f29c10e66cd8f698a3007c0db52f3f83a5",
+    "mvs": "e358f682f7df1e35bbb097e7d545def4cd9e22f897127d2de3bae369ac2a4cb3",
+    "tsdf": "e6cbb33551da81493c311db5823d159dc85c9bdb35e56a24466bdeadcab60bc2",
+    "train": "903b2c3a3f0c05853a91e32833c5a9607e9583f566b853b2bb7c56ba2dcba129",
+    "export": "b7f4362983422d9cf7e3509c86649a292e1122c2638e91a51d07216f6e9e8118"
+  }
+}

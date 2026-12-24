@@ -1,0 +1,121 @@
+{
+  "limit_seconds": 10800,
+  "used_seconds": 2172.7222101688385,
+  "jobs": [
+    {
+      "case": "A300",
+      "command": [
+        "/root/.codex/worktrees/quality-experiments/module/.venv-recon/bin/python",
+        "scripts/run_quality.py",
+        "A300"
+      ],
+      "start_unix": 1798031323.908204,
+      "state": "completed",
+      "pid": 18354,
+      "exit": 0,
+      "seconds": 390.25158739089966,
+      "stop": null
+    },
+    {
+      "case": "A600",
+      "command": [
+        "/root/.codex/worktrees/quality-experiments/module/.venv-recon/bin/python",
+        "scripts/run_quality.py",
+        "A600"
+      ],
+      "start_unix": 1798031714.1614761,
+      "state": "completed",
+      "pid": 19426,
+      "exit": 0,
+      "seconds": 768.529825925827,
+      "stop": null
+    },
+    {
+      "case": "C",
+      "command": [
+        "/root/.codex/worktrees/quality-experiments/module/.venv-recon/bin/python",
+        "scripts/run_quality.py",
+        "C"
+      ],
+      "start_unix": 1798032482.6947408,
+      "state": "completed",
+      "pid": 20738,
+      "exit": 0,
+      "seconds": 24.017359256744385,
+      "stop": null
+    },
+    {
+      "case": "B600",
+      "command": [
+        "/root/.codex/worktrees/quality-experiments/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--input",
+        "/root/.codex/worktrees/staged-reconstruction/module/data/prepared/47333462_vga_wide_all/images",
+        "--output",
+        "/root/.codex/worktrees/quality-experiments/module/outputs/quality/B600",
+        "--limit",
+        "600",
+        "--steps",
+        "10000",
+        "--to-stage",
+        "sfm"
+      ],
+      "start_unix": 1798032506.71385,
+      "state": "completed",
+      "pid": 20928,
+      "exit": 0,
+      "seconds": 213.85180282592773,
+      "stop": null
+    },
+    {
+      "case": "Bmatch",
+      "command": [
+        "/root/.codex/worktrees/quality-experiments/module/.venv-recon/bin/python",
+        "scripts/run_quality.py",
+        "Bmatch"
+      ],
+      "start_unix": 1798032720.5697696,
+      "state": "completed",
+      "pid": 21869,
+      "exit": 0,
+      "seconds": 159.5046603679657,
+      "stop": null
+    },
+    {
+      "case": "B-downstream",
+      "command": [
+        "/root/.codex/worktrees/quality-experiments/module/.venv-recon/bin/python",
+        "reconstruct.py",
+        "--output",
+        "/root/.codex/worktrees/quality-experiments/module/outputs/quality/B600",
+        "--resume",
+        "--from-stage",
+        "mvs"
+      ],
+      "start_unix": 1798032880.0803926,
+      "state": "completed",
+      "pid": 22300,
+      "exit": 0,
+      "seconds": 561.4086155891418,
+      "stop": null
+    },
+    {
+      "case": "A600-fixed",
+      "command": [
+        "/root/.codex/worktrees/quality-experiments/module/.venv-recon/bin/python",
+        "scripts/run_quality.py",
+        "A600-fixed"
+      ],
+      "start_unix": 1798033506.8517199,
+      "state": "completed",
+      "pid": 22916,
+      "exit": 0,
+      "seconds": 51.15835881233215,
+      "stop": null
+    }
+  ],
+  "state": "finished",
+  "B_selected": "B600",
+  "verification_setup_seconds": 4,
+  "accounting": "Conservative serialized CUDA-subprocess wall time, including CPU/IO, plus 4 seconds failed verification CUDA setup"
+}

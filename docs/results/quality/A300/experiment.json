@@ -1,0 +1,28 @@
+{
+  "case": "A300",
+  "conventions": {
+    "world_units": "SfM",
+    "pose": "world_to_camera_OpenCV",
+    "depth": "camera_Z",
+    "invalid_depth": 0,
+    "split": "sorted_every_8th_held_out"
+  },
+  "depth": {
+    "views": 262,
+    "width": 320,
+    "height": 240,
+    "coverage": 0.41475245356559753,
+    "median_z": 3.4582441053781463,
+    "near": 0.7477864100024304,
+    "far": 8.518755882726655,
+    "consistency_min_other_views": 2,
+    "consistency_excludes_reference": true
+  },
+  "mesh": {
+    "voxel": 0.0585150634812117,
+    "vertices": 83787,
+    "faces": 143555
+  },
+  "selection_sha256": "b048da2fbc7e6011ef62ed71461b0707a3bcc8239d2181310556dd1b615e2e06",
+  "model_preserved": true
+}

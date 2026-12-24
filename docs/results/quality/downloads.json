@@ -1,0 +1,63 @@
+{
+  "assets": [
+    {
+      "path": "laser_scanner_point_clouds/467138/190170.ply",
+      "status": 200,
+      "bytes": "1887300472",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/laser_scanner_point_clouds/467138/190170.ply",
+      "sha256": "e84cd42a6318049dcc8fa3faff19270ea4bbd3754bed1a68ae44dae6e33dd51a",
+      "seconds": 33.439292669296265
+    },
+    {
+      "path": "laser_scanner_point_clouds/467138/190170_pose.txt",
+      "status": 200,
+      "bytes": "139",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/laser_scanner_point_clouds/467138/190170_pose.txt",
+      "sha256": "79a1670dabcbfba18e2581ddc8d7a3626ecd691e617758851b81e37746149d2d",
+      "seconds": 0.2647123336791992
+    },
+    {
+      "path": "laser_scanner_point_clouds/467138/190171.ply",
+      "status": 200,
+      "bytes": "1838664676",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/laser_scanner_point_clouds/467138/190171.ply",
+      "sha256": "6a58143a37c8ea7fba396018003c8910a42a146b2f8c8ff57b005ed0568c4894",
+      "seconds": 24.008599996566772
+    },
+    {
+      "path": "laser_scanner_point_clouds/467138/190171_pose.txt",
+      "status": 200,
+      "bytes": "153",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/laser_scanner_point_clouds/467138/190171_pose.txt",
+      "sha256": "17fc5f2103a9208bba2d0d1c77fa0929c6db7b5a5444ee3499733f78001f0216",
+      "seconds": 0.7205753326416016
+    },
+    {
+      "path": "laser_scanner_point_clouds/467138/190172_pose.txt",
+      "status": 200,
+      "bytes": "157",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/laser_scanner_point_clouds/467138/190172_pose.txt",
+      "sha256": "9e86344f8a0c4758beaa6bb3ec8eb12c5263fca4941fced1c6443f6fe6924d09",
+      "seconds": 0.15059995651245117
+    },
+    {
+      "path": "Training/47333462/47333462_3dod_mesh.ply",
+      "status": 200,
+      "bytes": "17607687",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Training/47333462/47333462_3dod_mesh.ply",
+      "sha256": "0b8dbd396211decd558b10f76d7d56f49662ae30ed614561c6dca7f9b5dfaa14",
+      "seconds": 0.5568556785583496
+    },
+    {
+      "path": "Training/47333462/lowres_wide.traj",
+      "status": 200,
+      "bytes": "59655",
+      "url": "https://docs-assets.developer.apple.com/ml-research/datasets/arkitscenes/v1/raw/Training/47333462/lowres_wide.traj",
+      "sha256": "353a743efa50c613117b43941aa63d100fe8c2b6d2f18ac59dd8ba4afe5a0ecd",
+      "seconds": 0.19621658325195312
+    }
+  ],
+  "dependency_wheel_bytes": 587194472,
+  "reserved_total": 4331114643,
+  "limit": 5368709120
+}

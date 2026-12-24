@@ -1,0 +1,3 @@
+# Optional CPU browser validation, isolated from .venv-recon.
+-r requirements-quality-evaluation.txt
+playwright==1.66.0

@@ -1,0 +1,27 @@
+{
+  "glb_bytes": 8116916,
+  "third_party": "trimesh 5.2.5",
+  "vertices": 141337,
+  "faces": 208525,
+  "components": 39,
+  "boundary_edges": 37043,
+  "watertight": false,
+  "bounds": [
+    [
+      -7.26442813873291,
+      -4.699604511260986,
+      -7.585857391357422
+    ],
+    [
+      7.656913757324219,
+      5.540531635284424,
+      5.814092636108398
+    ]
+  ],
+  "glb_to_mesh_max_distance": 0.0,
+  "units": "SfM relative; not calibrated metres",
+  "texture_loaded": true,
+  "coordinate_transform": "identity",
+  "quality_pass": null,
+  "limitation": "Topology stats and file loading do not establish room completeness or metric accuracy"
+}

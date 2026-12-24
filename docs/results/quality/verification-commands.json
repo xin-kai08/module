@@ -1,0 +1,34 @@
+[
+  {
+    "command": ".venv-recon/bin/python -m unittest discover -s tests -q",
+    "result": "26 passed; before final auxiliary-only changes"
+  },
+  {
+    "command": ".venv-recon/bin/python scripts/quality_verify_legacy.py outputs/quality/A300/depth_candidates.npz --output outputs/quality/legacy-filter-check.json",
+    "result": "exact CPU equivalence on real12 views"
+  },
+  {
+    "command": ".venv-eval/bin/python scripts/check_artifact_geometry.py outputs/quality/<A300,A600,A600-fixed,C-off,B600> --report outputs/quality/<case>/artifact-check.json",
+    "result": "five separate commands passed"
+  },
+  {
+    "command": "PLAYWRIGHT_BROWSERS_PATH=data/browser-runtime LD_LIBRARY_PATH=data/browser-libs/runtime/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=data/browser-libs/fonts.conf .venv-eval/bin/python scripts/check_viewer.py outputs/quality/B600",
+    "result": "WebGL and controls OK"
+  },
+  {
+    "command": "same browser env; .venv-eval/bin/python scripts/check_quality_showcase.py",
+    "result": "all6 images, three download/viewer links, page rendering passed"
+  },
+  {
+    "command": ".venv-eval/bin/python scripts/quality_evaluate.py evaluate --mesh outputs/quality/B600/mesh.ply --label B600 --alignment outputs/quality/D/B600_to_arkit.json",
+    "result": "expected exit1: custom model calibration failed"
+  },
+  {
+    "command": "PYTHONPATH=.:scripts .venv-eval/bin/python -c \"from quality_evaluate import freeze; freeze()\"",
+    "result": "expected ValueError requiring explicit visual overlay acknowledgement"
+  },
+  {
+    "command": ".venv-recon/bin/python scripts/run_quality_suite.py --append-case A600-fixed (after case completion)",
+    "result": "expected exit1: Do not overwrite a previous case or its log; no CUDA child launched"
+  }
+]

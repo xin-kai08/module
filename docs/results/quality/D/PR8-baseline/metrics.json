@@ -1,0 +1,47 @@
+{
+  "label": "PR8-baseline",
+  "source": "/root/.codex/worktrees/staged-reconstruction/module/outputs/p1-pr2-300-v1/mesh.ply",
+  "mesh_sha256": "2fffaf274de8a9ccbb2bf3abd2b66fd0c6763a149ec427e5d825714acabc8c9a",
+  "protocol_sha256": "09e26f7c6e4e15c7479eed22d8c5948323921c80079d07e4a5c0495d2c58eca2",
+  "units": "metres after one shared frozen similarity/rigid chain",
+  "faces": 143125,
+  "vertices": 83508,
+  "reference_points": 291262,
+  "mesh_samples_in_roi": 178396,
+  "mesh_samples_outside_roi_ratio": 0.10802,
+  "mesh_to_laser_sampled_nn": {
+    "mean_m": 0.0471307337388116,
+    "median_m": 0.036470861901876886,
+    "p95_m": 0.1088919264786664
+  },
+  "laser_to_mesh_triangles": {
+    "mean_m": 0.43193175514561016,
+    "median_m": 0.26415061950683594,
+    "p95_m": 1.1661416530609134
+  },
+  "scores": {
+    "0.02": {
+      "sampled_nn_precision": 0.26674925446758896,
+      "triangle_recall": 0.0958964780850231,
+      "approximate_fscore": 0.14107605157899517
+    },
+    "0.05": {
+      "sampled_nn_precision": 0.6530751810578712,
+      "triangle_recall": 0.2129457327080086,
+      "approximate_fscore": 0.3211690866425885
+    },
+    "0.1": {
+      "sampled_nn_precision": 0.9329917711159443,
+      "triangle_recall": 0.34474459421414394,
+      "approximate_fscore": 0.5034588953808303
+    }
+  },
+  "partial_reference": true,
+  "alignment_limitations": [
+    "only two of three scanning stations",
+    "bounding ROI does not certify mutual visibility; occlusion affects completeness",
+    "custom SfM-to-metric camera check median about6cm/p95 about13cm; thresholds are not a calibration guarantee",
+    "mesh-to-laser uses finite reference point density; reverse uses exact triangle distances",
+    "ARKit geometry was used to register to laser; custom variants were not used to optimize registration"
+  ]
+}

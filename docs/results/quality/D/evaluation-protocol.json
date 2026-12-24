@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "roi_min": [
+    -2.2271039877335954,
+    -2.2323082814494355,
+    -26.234723447522036
+  ],
+  "roi_max": [
+    2.1782495813599385,
+    4.8066976473660725,
+    -23.489868615502672
+  ],
+  "roi_rule": "1st/99th percentile of combined two-scan reference plus 5cm; frozen before mesh error evaluation",
+  "reference_queries": 291262,
+  "reference_query_sha256": "11406b410271a6fa9085c3caa92844d28bda4ec8d93abebe0801ab61aa932864",
+  "reference_subset": "odd indices held out from laser registration",
+  "mesh_sample_count": 200000,
+  "seed": 0,
+  "thresholds_m": [
+    0.02,
+    0.05,
+    0.1
+  ],
+  "matrix_arkit_to_laser": [
+    [
+      0.5093839071270161,
+      -0.8605393016407982,
+      -0.00038143358882570947,
+      -1.1094249089084656
+    ],
+    [
+      0.8605374151864421,
+      0.509383639068848,
+      -0.0019145007745884628,
+      -1.4238908400664554
+    ],
+    [
+      0.0018417991890943548,
+      0.000646978010163867,
+      0.9999980945957858,
+      -25.604685638581596
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrix_sfm_to_laser": [
+    [
+      -0.06463499243039546,
+      -0.12863100344583472,
+      0.3031192230862987,
+      -0.5391445920463175
+    ],
+    [
+      -0.32463202462408897,
+      0.07662681722684163,
+      -0.036705042821798345,
+      0.6284376561132385
+    ],
+    [
+      -0.05514750257616862,
+      -0.3003119653503717,
+      -0.1391989839237686,
+      -24.985688542501844
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "registration_visual_overlay_accepted": true,
+  "partial_reference": true,
+  "limitations": [
+    "only two of three scanning stations",
+    "bounding ROI does not certify mutual visibility; occlusion affects completeness",
+    "custom SfM-to-metric camera check median about6cm/p95 about13cm; thresholds are not a calibration guarantee",
+    "mesh-to-laser uses finite reference point density; reverse uses exact triangle distances",
+    "ARKit geometry was used to register to laser; custom variants were not used to optimize registration"
+  ]
+}

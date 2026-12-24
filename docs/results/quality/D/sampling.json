@@ -1,0 +1,27 @@
+{
+  "scans": [
+    {
+      "scan": "190170",
+      "original_vertices": 42893185,
+      "sampled": 300000,
+      "retained": 300000,
+      "sampling": "fixed-seed stratified vertex indices, max300000 per scan",
+      "dtype": "[('x', '<f8'), ('y', '<f8'), ('z', '<f8'), ('red', 'u1'), ('green', 'u1'), ('blue', 'u1'), ('alpha', 'u1'), ('quality', '<f8'), ('radius', '<f8')]",
+      "header_bytes": 332
+    },
+    {
+      "scan": "190171",
+      "original_vertices": 41787826,
+      "sampled": 300000,
+      "retained": 300000,
+      "sampling": "fixed-seed stratified vertex indices, max300000 per scan",
+      "dtype": "[('x', '<f8'), ('y', '<f8'), ('z', '<f8'), ('red', 'u1'), ('green', 'u1'), ('blue', 'u1'), ('alpha', 'u1'), ('quality', '<f8'), ('radius', '<f8')]",
+      "header_bytes": 332
+    }
+  ],
+  "raw_scan_overlap_median_m": 0.013167389370096146,
+  "raw_scan_overlap_within_5cm": 0.8412,
+  "pose_policy": "retain raw registered coordinates; no second pose application",
+  "partial_reference": true,
+  "missing_scan": "190172: total three-scan bytes exceed download budget"
+}

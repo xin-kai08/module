@@ -1,0 +1,22 @@
+{
+  "workspace_sha256": "da8dbcf4baf19a07b6ee0a41ba4698c7ec533a7839cfcf4f6734a1bc960fed1c",
+  "conventions": {
+    "world_units": "SfM",
+    "pose": "world_to_camera_OpenCV",
+    "depth": "camera_Z",
+    "invalid_depth": 0,
+    "split": "sorted_every_8th_held_out"
+  },
+  "config": {
+    "source": null,
+    "limit": 300,
+    "steps": 10000
+  },
+  "stage_signatures": {
+    "prepare": "7bacb1b6a45becb77ed12c5b02bb078b62769e1496df54094a45a6b5ee870659",
+    "sfm": "d79b10907ceb83ebe635965f899de3dcef34c01d24fc00067fe6810d031c27dd",
+    "mvs": "baacee6543fd48d2e2598372e12e12b9b168f2587062a18b788912bd3f4c0a96",
+    "tsdf": "4c0ea987e456e1db45a9cb6eb47fd279a322fd7e86d7c2f9ff1313a312642258",
+    "export": "34c72a2bcb7ca624eca093b167568401e3f342b5fa36bcb0ef5fc246b44db173"
+  }
+}

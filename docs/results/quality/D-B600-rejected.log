@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/.codex/worktrees/quality-experiments/module/scripts/quality_evaluate.py", line 192, in <module>
+    main()
+  File "/root/.codex/worktrees/quality-experiments/module/scripts/quality_evaluate.py", line 188, in main
+    evaluate(a.mesh, a.kind, a.label, a.alignment)
+  File "/root/.codex/worktrees/quality-experiments/module/scripts/quality_evaluate.py", line 109, in evaluate
+    raise ValueError("custom model calibration failed")
+ValueError: custom model calibration failed

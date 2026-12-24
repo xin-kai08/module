@@ -1,0 +1,23 @@
+{
+  "A300": {
+    "export_dependencies_verified": true,
+    "same_original_PR2_model": true
+  },
+  "A600": {
+    "export_dependencies_verified": true,
+    "same_original_PR2_model": true
+  },
+  "A600-fixed": {
+    "export_dependencies_verified": true,
+    "same_original_PR2_model": true
+  },
+  "B600": {
+    "export_dependencies_verified": true,
+    "same_original_PR2_model": false
+  },
+  "checks": {
+    "A600_MVS_reused_exactly": true,
+    "C_same_names_camera_intrinsics_RGB": true,
+    "C_off_not_production_workspace": true
+  }
+}
