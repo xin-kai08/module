@@ -1,0 +1,27 @@
+{
+  "reference": "1026_47333462_57386.474.png",
+  "threshold": 2e-06,
+  "results": {
+    "4": {
+      "wall": {
+        "reference_variance_below_gate_fraction": 0.0005151098901098901,
+        "variance_median": 2.0420699001988396e-05
+      },
+      "textured_control": {
+        "reference_variance_below_gate_fraction": 0.0,
+        "variance_median": 0.00043113064020872116
+      }
+    },
+    "8": {
+      "wall": {
+        "reference_variance_below_gate_fraction": 0.0,
+        "variance_median": 5.943662108620629e-05
+      },
+      "textured_control": {
+        "reference_variance_below_gate_fraction": 0.0,
+        "variance_median": 0.0006468699430115521
+      }
+    }
+  },
+  "limitation": "CPU reference-side diagnostic; target variance and depth correspondence also affect cost; not proof of depth correctness"
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "work_id": "MESH-001",
+  "base_commit": "0438d5cc06224ac522eceb25527a71914ae2c95f",
+  "budget": {
+    "gpu_seconds": 10800,
+    "new_download_bytes": 1073741824,
+    "case_seconds": 2700
+  },
+  "baseline": "/root/module/final/outputs/worktree-assets/quality-experiments/outputs/quality/A300",
+  "baseline_selection_sha256": "b048da2fbc7e6011ef62ed71461b0707a3bcc8239d2181310556dd1b615e2e06",
+  "frozen_volume": {
+    "volume": {
+      "voxel": 0.0585150634812117,
+      "origin": [
+        -7.26442811783567,
+        -4.699604729980544,
+        -7.585857460820572
+      ],
+      "shape": [
+        256,
+        176,
+        230
+      ]
+    },
+    "source_sha256": "313ccea60286454fd23420a02556135f3451432afbd1f7d868789378d1ba9a39"
+  },
+  "frozen_reference_protocol_sha256": "09e26f7c6e4e15c7479eed22d8c5948323921c80079d07e4a5c0495d2c58eca2",
+  "roi_reference": "1026_47333462_57386.474.png",
+  "rois": {
+    "wall": [
+      0.2,
+      0.05,
+      0.55,
+      0.27
+    ],
+    "textured_control": [
+      0.02,
+      0.63,
+      0.42,
+      0.82
+    ]
+  },
+  "common_reference_views": [
+    "0005_47333462_57352.455.png",
+    "0173_47333462_57358.052.png",
+    "0341_47333462_57363.650.png",
+    "0503_47333462_57369.048.png",
+    "0659_47333462_57374.246.png",
+    "0876_47333462_57381.476.png",
+    "1026_47333462_57386.474.png",
+    "1188_47333462_57391.872.png",
+    "1338_47333462_57396.870.png",
+    "1489_47333462_57401.901.png",
+    "1639_47333462_57406.899.png",
+    "1804_47333462_57412.397.png"
+  ],
+  "candidate_order": [
+    "source-view covisibility with same source count",
+    "one diagnosis-supported patch/depth or consistency/fusion candidate"
+  ],
+  "max_primary_improvements": 2,
+  "development_gates": {
+    "min_fscore_5cm_absolute_gain": 0.02,
+    "max_surface_nn_mean_ratio": 1.1,
+    "min_laser_triangle_recall_5cm_absolute_gain": 0.03
+  },
+  "limitations": [
+    "single development scene",
+    "fixed imperfect metric alignment",
+    "partial two-station reference",
+    "gates describe candidate improvement, not full-room acceptance"
+  ]
+}

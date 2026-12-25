@@ -1,0 +1,41 @@
+{
+  "case": "R0",
+  "options": {
+    "source_strategy": "geometry",
+    "patch_radius": 4,
+    "source_count": 5,
+    "consistency_ranking": "original geometry",
+    "candidate_schema": 2
+  },
+  "depth": {
+    "views": 262,
+    "width": 320,
+    "height": 240,
+    "coverage": 0.41475245356559753,
+    "median_z": 3.4582441053781463,
+    "near": 0.7477864100024304,
+    "far": 8.518755882726655,
+    "consistency_min_other_views": 2,
+    "consistency_excludes_reference": true
+  },
+  "mesh": {
+    "voxel": 0.0585150634812117,
+    "vertices": 83787,
+    "faces": 143555,
+    "volume": {
+      "voxel": 0.0585150634812117,
+      "origin": [
+        -7.26442811783567,
+        -4.699604729980544,
+        -7.585857460820572
+      ],
+      "shape": [
+        256,
+        176,
+        230
+      ]
+    }
+  },
+  "baseline": "/root/module/final/outputs/worktree-assets/quality-experiments/outputs/quality/A300",
+  "baseline_registration_sha256": "d22f8aa3eef845af99398c6fac81aef6e09d4037b65281ce28efbd0a9ad65d9f"
+}

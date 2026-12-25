@@ -1,0 +1,74 @@
+{
+  "label": "R1",
+  "source_alignment_sha256": null,
+  "applied_matrix": [
+    [
+      -0.06463499243039546,
+      -0.12863100344583472,
+      0.3031192230862987,
+      -0.5391445920463175
+    ],
+    [
+      -0.32463202462408897,
+      0.07662681722684163,
+      -0.036705042821798345,
+      0.6284376561132385
+    ],
+    [
+      -0.05514750257616862,
+      -0.3003119653503717,
+      -0.1391989839237686,
+      -24.985688542501844
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source": "/root/.codex/worktrees/mesh-improvement/module/outputs/mesh/R1/mesh.ply",
+  "mesh_sha256": "ceddc64ae39d28209f1a4f67ed7d6bba052b1fcf0afbec0d99b0b0473001b3c0",
+  "protocol_sha256": "09e26f7c6e4e15c7479eed22d8c5948323921c80079d07e4a5c0495d2c58eca2",
+  "units": "metres after one shared frozen similarity/rigid chain",
+  "faces": 144757,
+  "vertices": 84476,
+  "reference_points": 291262,
+  "mesh_samples_in_roi": 179689,
+  "mesh_samples_outside_roi_ratio": 0.101555,
+  "mesh_to_laser_sampled_nn": {
+    "mean_m": 0.04655860423930658,
+    "median_m": 0.03630813104720855,
+    "p95_m": 0.1086899708361665
+  },
+  "laser_to_mesh_triangles": {
+    "mean_m": 0.4229470686235746,
+    "median_m": 0.2572551518678665,
+    "p95_m": 1.1497328817844394
+  },
+  "scores": {
+    "0.02": {
+      "sampled_nn_precision": 0.2664715146725732,
+      "triangle_recall": 0.09895557951260377,
+      "approximate_fscore": 0.14431794236178666
+    },
+    "0.05": {
+      "sampled_nn_precision": 0.6527555943880816,
+      "triangle_recall": 0.21987076927302565,
+      "approximate_fscore": 0.32894233010158447
+    },
+    "0.1": {
+      "sampled_nn_precision": 0.9332123836183628,
+      "triangle_recall": 0.345843261393522,
+      "approximate_fscore": 0.5046617253628528
+    }
+  },
+  "partial_reference": true,
+  "alignment_limitations": [
+    "only two of three scanning stations",
+    "bounding ROI does not certify mutual visibility; occlusion affects completeness",
+    "custom SfM-to-metric camera check median about6cm/p95 about13cm; thresholds are not a calibration guarantee",
+    "mesh-to-laser uses finite reference point density; reverse uses exact triangle distances",
+    "ARKit geometry was used to register to laser; custom variants were not used to optimize registration"
+  ]
+}

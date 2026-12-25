@@ -1,0 +1,46 @@
+{
+  "rois": {
+    "wall": {
+      "unfiltered_depth_percentiles": [
+        0.8431869059801101,
+        5.0212790966033936,
+        8.518755912780762
+      ],
+      "cost_percentiles": [
+        0.06314400285482406,
+        0.6950581967830658,
+        0.8040524899959562
+      ],
+      "projected_reference_pixels": 695,
+      "projected_reference_depth_percentiles": [
+        4.7455336613973955,
+        4.937688840659748,
+        5.146775609261707
+      ],
+      "depth_at_upper_search_fraction": 0.10559752747252747,
+      "projected_reference_beyond_far_fraction": 0.0
+    },
+    "textured_control": {
+      "unfiltered_depth_percentiles": [
+        3.2175123929977416,
+        3.729024648666382,
+        4.703530120849609
+      ],
+      "cost_percentiles": [
+        0.01647313144057989,
+        0.09937761351466179,
+        0.49386403411626817
+      ],
+      "projected_reference_pixels": 388,
+      "projected_reference_depth_percentiles": [
+        3.6503535525543214,
+        4.548009410125366,
+        5.39272945936728
+      ],
+      "depth_at_upper_search_fraction": 0.0026041666666666665,
+      "projected_reference_beyond_far_fraction": 0.0
+    }
+  },
+  "units": "SfM camera-Z",
+  "limitation": "sampled projected laser affected by alignment and visibility; not dense ground truth"
+}

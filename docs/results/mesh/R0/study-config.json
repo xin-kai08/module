@@ -1,0 +1,7 @@
+{
+  "source_strategy": "geometry",
+  "patch_radius": 4,
+  "source_count": 5,
+  "consistency_ranking": "original geometry",
+  "candidate_schema": 2
+}

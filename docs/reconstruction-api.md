@@ -110,3 +110,18 @@ Viewer 在 1484 像素寬時與訓練渲染器相差 42 dB，幾乎一致。移�
 - prepare 先寫 images.preparing／frames.preparing.json，完成後才發布 images／frames.json。若尚未完成可用原設定 --resume 重建該任務的半成品；已完成的資料與其他任務不會被清理。
 - 這次是環境、恢復與正確性修正，未以保留影像調參，也不宣稱房間覆蓋或 PSNR 改善。驗證與限制見 [整合交付](integration-stage.md)。
 - PR #2 的 handoff/rgb1805 是另一份可用 SfM 交付；目前正式入口仍由自己的照片重算 SfM。若要共用既有模型，需要額外入口及照片／內參適配，不能只把 PINHOLE 去畸變模型覆蓋 registered。
+
+
+## 可重現的MVS比對區塊設定（MESH-001）
+
+`--mvs-patch-radius`可明確指定比對區塊半徑，支援2～16的偶數，預設4；較大區塊需要更多運算，也不保證品質較好。它只改MVS影像比對，不等於改TSDF體素或直接補洞。
+
+```bash
+python reconstruct.py --input /path/to/video.mp4 --output outputs/window-study --mvs-patch-radius 8
+# 網站後端的全新工作也可讀取此預設；未設定時仍為4。
+RGB_MVS_PATCH_RADIUS=8 python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+新工作把半徑記入config與MVS階段參數；resume沿用原值，顯式指定不同值會在變更既有狀態前拒絕。匯入已完成MVS時繼承來源實際參數，不能改標籤；若要比較另一半徑，需新run並重算MVS。舊版未記半徑的工作預設視為原設定4，workspace schema1保留。此入口提供可重現操作，哪個設定值得採用仍以本輪開發評估與圖為準，未自動改正式預設。
+
+本輪radius8未達事前開發改善門檻，固定牆面仍缺失；上述8只是操作範例，原預設維持4。完整結果見[網格改善交付](mesh-improvement-stage.md)。

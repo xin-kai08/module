@@ -1,0 +1,23 @@
+{
+  "total_views": 262,
+  "ordered_rows_changed": 245,
+  "source_sets_changed": 159,
+  "reference_name": "1026_47333462_57386.474.png",
+  "reference_sources_before": [
+    "1038_47333462_57386.874.png",
+    "1020_47333462_57386.274.png",
+    "1015_47333462_57386.108.png",
+    "1044_47333462_57387.074.png",
+    "1049_47333462_57387.241.png"
+  ],
+  "reference_sources_after": [
+    "1020_47333462_57386.274.png",
+    "1038_47333462_57386.874.png",
+    "1044_47333462_57387.074.png",
+    "1015_47333462_57386.108.png",
+    "1049_47333462_57387.241.png"
+  ],
+  "reference_source_set_changed": false,
+  "reference_raw_depth_exact": true,
+  "reference_cost_exact": true
+}

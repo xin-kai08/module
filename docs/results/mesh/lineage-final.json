@@ -1,0 +1,29 @@
+{
+  "R0": {
+    "export_dependencies_valid": true,
+    "original_model_bytes_preserved": true,
+    "effective_patch_radius": 4
+  },
+  "R1": {
+    "export_dependencies_valid": true,
+    "original_model_bytes_preserved": true,
+    "effective_patch_radius": 4
+  },
+  "R2": {
+    "export_dependencies_valid": true,
+    "original_model_bytes_preserved": true,
+    "effective_patch_radius": 8
+  },
+  "FINAL": {
+    "export_dependencies_valid": true,
+    "original_model_bytes_preserved": true,
+    "effective_patch_radius": 4
+  },
+  "final_source": "R0",
+  "final_mvs_exact": true,
+  "final_mesh_exact": true,
+  "remaining_worktrees": [
+    "/root/module/final                              0438d5c [main]",
+    "/root/.codex/worktrees/mesh-improvement/module  67d004e [codex/mesh-improvement]"
+  ]
+}

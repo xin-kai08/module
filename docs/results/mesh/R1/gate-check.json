@@ -1,0 +1,13 @@
+{
+  "case": "R1",
+  "eligible_development_candidate": false,
+  "checks": {
+    "fscore_gain": false,
+    "recall_gain": false,
+    "surface_distance": true
+  },
+  "approx_fscore_5cm": 0.32894233010158447,
+  "triangle_recall_5cm": 0.21987076927302565,
+  "surface_nn_mean_m": 0.04655860423930658,
+  "not_full_room_acceptance": true
+}
