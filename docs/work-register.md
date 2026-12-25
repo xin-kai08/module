@@ -182,3 +182,14 @@ M0先做；M1～M3依診斷只優先選一到兩項有依據的改善，不做�
 - 新授權預算：最多3 GPU小時、新下載1 GiB（套件／資料／模型合計）；單case45分鐘、總帳10800秒含試跑／GS／重試、至少15秒終止餘裕、單GPU序列；新增輸出目標15GiB。舊額度不沿用。
 - 停止／限制：不相容、超時／下載超額或格式不等價就保留阻擋／失敗；不得換大型模型、縮小資料後冒稱完整公平比較。P1為開發資料，P2不調參；手機／整房品質未驗收。
 - 交付／下一步：新PR公開登記後按E0～E4執行，保存命令／版本／hash／預算／圖與AGENTS七項；現時新結果=0。Agent只更新PR，由使用者合併。
+
+
+## 活動登記：MVS-002（新實作PR，準備中）
+
+- 發起組員／Agent：xin-kai08／Codex；使用者已合併PR #11，merge commit `67c58706989c1af1c77a1466a0a79e721228b100`，本機main已快轉一致。
+- 分支／工作樹：`codex/mvs-comparison`／`/root/.codex/worktrees/mvs-comparison/module`；目前無其他開啟PR重疊工作。
+- 清理：已建立新worktree，舊mesh-improvement資料／輸出／環境移至`/root/module/final/outputs/worktree-assets/mesh-improvement`並核對inode／device／size一致；舊checkout已移除，舊路徑只保留資產相容連結，不是Git worktree。詳見[遷移紀錄](results/mvs-comparison/worktree-migration.json)。
+- 範圍：按[MVS-002計畫](mvs-comparison-plan.md)執行E0相容檢查、E1適配、E2同SfM成熟MVS／原TSDF、E3比較；達門檻且有預算才E4。工具優先COLMAP CUDA，版本待E0實測；不重算SfM、不替換正式預設。
+- 輸入／接口／驗收：同P1／PR2／A300、300照片262訓練38保留、320×240，原相機／near／far／融合空間／雷射變換／ROI；浮點Z深度、SfM相對單位、0無效；F增加≥.02、召回增加≥.03、表面NN≤R0×1.10並報局部缺洞與錯面。
+- 預算：新3 GPU小時／新下載1GiB，單case45分鐘、總10800秒含試跑與GS／重試、15秒終止餘裕、單GPU序列；新輸出目標15GiB。實驗尚未啟動；GPU目前空閒。
+- 停止／交付：不相容／超預算／不等價即保留阻擋或失敗，不自動改大型模型；保留baseline與失敗run、命令／hash／版本／帳本及AGENTS七項交付。新PR建立後再執行GPU。
