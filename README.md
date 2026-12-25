@@ -46,11 +46,11 @@ PR #10 完成首輪四組開發實驗，**流程可用，完整房間品質仍�
 
 詳細接手與驗收見[工作登記MESH-001](docs/work-register.md#mesh-001)，原四組規劃保留於[四組實驗計畫](docs/quality-experiment-plan.md)。**真實iPhone尚未驗收；Agent只提出／更新PR，合併由使用者操作。**
 
-## 已確認下一輪：成熟MVS同SfM對照（MVS-002）
+## 成熟MVS同SfM對照結果（MVS-002／PR #12）
 
-PR #11 的R1／R2未達改善門檻，下一輪固定相同照片、SfM、320×240深度與TSDF，優先比較COLMAP CUDA MVS和目前自製PatchMatch。先驗證V100環境與深度適配；沿用相同雷射評估及原門檻，不能用洞少取代正確性。新預算已確認為最多3 GPU小時、新下載1 GiB，工具相容與改善均尚未驗證。
+PR #11 的R1／R2未達改善門檻，本輪固定相同照片、SfM、320×240深度與TSDF，比較COLMAP CUDA MVS和目前自製PatchMatch；V100環境與深度適配已驗證。沿用相同雷射評估及原門檻，不能用洞少取代正確性。本輪已在最多3 GPU小時／新下載1 GiB內完成；工具相容與局部／整體取捨已實測。
 
-完整順序、接口與停止條件見[下一輪計畫](docs/mvs-comparison-plan.md)，登記見[工作入口](docs/work-register.md#mvs-002)。先等使用者合併PR #11，再建立新分支／worktree及草稿PR；保存資產後移除本輪舊worktree。PR #11已由使用者合併至main `67c5870`；本輪已於新分支 `codex/mvs-comparison`／PR #12開始環境、適配與正式對照，實際結果完成後另交付。正式預設保留，真實iPhone驗收仍必要。
+完整順序、接口與停止條件見[下一輪計畫](docs/mvs-comparison-plan.md)，登記見[工作入口](docs/work-register.md#mvs-002)。PR #11合併後已建立新工作樹、保存資產並移除舊checkout。PR #11已由使用者合併至main `67c5870`；PR #12已完成同SfM成熟MVS、原TSDF、正式深度接手與新10000步GS／GLB／Viewer。近似F@5cm .323→.365、雷射5cm召回21.46%→25.66%，三項開發門檻通過；表面NN均值4.73→4.90cm略退步，固定白牆深度仍為0，不能宣稱完整房間已修好。正式網站預設保留，真實iPhone驗收仍必要。詳見[七項交付](docs/mvs-comparison-stage.md)與[固定視角比較](docs/assets/mvs-comparison/comparison.png)。
 
 ## 執行完整重建
 

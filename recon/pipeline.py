@@ -171,7 +171,7 @@ def import_sfm(ws, model, photos, hashfile, limit, *, selected_names=None):
 
 
 def effective_patch_radius(ws):
-    """Inherit the actual imported MVS setting; legacy workspaces default to4."""
+    """Custom MVS radius; legacy default4, external COLMAP has no such radius."""
     config = ws.data["config"]
     params = ws.data.get("stages", {}).get("mvs", {}).get("parameters", {})
     stored = config.get("mvs_patch_radius")

@@ -1,0 +1,15 @@
+{
+  "main_commit": "67c58706989c1af1c77a1466a0a79e721228b100",
+  "registered_worktrees": [
+    "/root/module/final                            67c5870 [main]",
+    "/root/.codex/worktrees/mvs-comparison/module  b5b5820 [codex/mvs-comparison]"
+  ],
+  "source_R0_mvs_sha256": "313ccea60286454fd23420a02556135f3451432afbd1f7d868789378d1ba9a39",
+  "source_R0_model_sha256": {
+    "cameras.bin": "b0f4f3f3f0970c97a0d313fd16656157823e41c65d78da965a03b43dc333fcbc",
+    "images.bin": "aa2b705d00efc5e131c054064b3a9597644ebe0d0a1626bb1e8a6a20622d49b5",
+    "points3D.bin": "e7207b9d9b1556f061e4c439234c807c32fd24d42245721bf56d1e7c3071163c"
+  },
+  "new_source_checkpoint": "b5b58207d5ff1837cf3bb53c807f1f39847c2975",
+  "runtime_dataset_downloads": 0
+}

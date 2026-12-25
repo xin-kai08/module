@@ -10,7 +10,7 @@ python3.10 -m venv .venv-mvs
 .venv-mvs/bin/python -m pip install -r requirements-mvs-comparison.txt
 ```
 
-本機實際採記帳下載輪檔、`--no-index --no-deps`離線安裝，透過`.pth`重用已存在的NumPy1.26.4／SciPy等CPU套件；最後補上小型cuda-toolkit12.2.2中繼套件後，`pip check`通過。沒有下載或安裝完整編譯工具鏈。首次import缺libSM.so.6，補上後缺libICE.so.6；兩個Ubuntu noble套件只解壓到`.venv-mvs/runtime`，不安裝系統套件。URL與內容hash列下載帳本。
+本機實際採記帳下載輪檔、`--no-index --no-deps`離線安裝，最初透過`.pth`重用既有CPU套件，CUDA執行完成後再縮小為只連結NumPy1.26.4及其庫／metadata，避免帶入正式環境的其他套件；最後補上小型cuda-toolkit12.2.2中繼套件後，`pip check`通過。沒有下載或安裝完整編譯工具鏈。首次import缺libSM.so.6，補上後缺libICE.so.6；兩個Ubuntu noble套件只解壓到`.venv-mvs/runtime`，不安裝系統套件。URL與內容hash列下載帳本。
 
 執行CUDA工具時，由`scripts/mvs_budget.py`設定以下本地共享庫路徑與PYTHONPATH，不依賴修改shell啟動檔：
 

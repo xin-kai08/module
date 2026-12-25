@@ -1,0 +1,10 @@
+{
+  "views": 262,
+  "width": 320,
+  "height": 240,
+  "pose_unchanged": true,
+  "units": "SfM",
+  "common_names_T_f_RGB_exact": true,
+  "source_mvs_sha256": "313ccea60286454fd23420a02556135f3451432afbd1f7d868789378d1ba9a39",
+  "output_mvs_sha256": "5abba16f2bf2a0e35ab8e0be1c3a5027966cae421a921084a096680638109acd"
+}

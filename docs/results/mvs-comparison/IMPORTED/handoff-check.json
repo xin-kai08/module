@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "mvs.npz": true,
+    "mesh.npz": true,
+    "cameras.json": true,
+    "registered/cameras.bin": true,
+    "registered/images.bin": true,
+    "registered/points3D.bin": true
+  },
+  "validation": {
+    "views": 262,
+    "width": 320,
+    "height": 240,
+    "pose_unchanged": true,
+    "units": "SfM"
+  },
+  "backend": "colmap_patchmatch",
+  "custom_patch_radius": null
+}

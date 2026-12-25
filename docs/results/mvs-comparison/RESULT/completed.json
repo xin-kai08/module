@@ -1,0 +1,32 @@
+{
+  "geometry": {
+    "voxel": 0.0585150634812117,
+    "vertices": 101647,
+    "faces": 175882,
+    "volume": {
+      "voxel": 0.0585150634812117,
+      "origin": [
+        -7.26442811783567,
+        -4.699604729980544,
+        -7.585857460820572
+      ],
+      "shape": [
+        256,
+        176,
+        230
+      ]
+    }
+  },
+  "depth": {
+    "views": 262,
+    "width": 320,
+    "height": 240,
+    "coverage": 0.48260675095419847,
+    "median_z": 3.4582441053781463,
+    "near": 0.7477864100024304,
+    "far": 8.518755882726655,
+    "consistency_min_other_views": 2,
+    "consistency_excludes_reference": true,
+    "backend": "colmap_patchmatch"
+  }
+}
