@@ -1,0 +1,6 @@
+# Isolated CUDA MVS environment; do not install into .venv-recon.
+# Wheels and all downloads count toward the task budget.
+pycolmap-cuda12==4.2.1
+cuda-toolkit[cudart,curand]==12.2.2
+numpy==1.26.4
+# Project-local libSM/libICE are also needed on the current minimal Ubuntu host.

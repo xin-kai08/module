@@ -1,0 +1,49 @@
+{
+  "limit_bytes": 1073741824,
+  "used_bytes": 130432557,
+  "files": [
+    {
+      "package": "pycolmap-cuda12",
+      "version": "4.2.1",
+      "url": "https://files.pythonhosted.org/packages/38/d0/1074bdacd637926ce607c15cf7dfd9c88558e19cbc63ebdf34e685f56ea2/pycolmap_cuda12-4.2.1-cp310-cp310-manylinux_2_28_x86_64.whl",
+      "bytes": 72949941,
+      "expected_bytes": 72949941,
+      "seconds": 0.9989096065983176,
+      "sha256": "ff62ac04e0863eb0d4efc1ded15b6420f3659f202f68d86415e344de45bede28"
+    },
+    {
+      "package": "nvidia-cuda-runtime-cu12",
+      "version": "12.2.140",
+      "url": "https://files.pythonhosted.org/packages/95/46/6361d45c7a6fe3b3bb8d5fa35eb43c1dcd12d14799a0dc6faef3d76eaf41/nvidia_cuda_runtime_cu12-12.2.140-py3-none-manylinux1_x86_64.whl",
+      "bytes": 845802,
+      "expected_bytes": 845802,
+      "seconds": 0.20853328611701727,
+      "sha256": "acb9cb7e44594a3512533497ea790d9f0b0e399abcc888584c157d1ffa080e41"
+    },
+    {
+      "package": "nvidia-curand-cu12",
+      "version": "10.3.3.141",
+      "url": "https://files.pythonhosted.org/packages/c1/2c/9677fd666335801f565505bf831891b6ac6f645fe9e7689acc7d09f9a7fb/nvidia_curand_cu12-10.3.3.141-py3-none-manylinux1_x86_64.whl",
+      "bytes": 56463566,
+      "expected_bytes": 56463566,
+      "seconds": 0.7999852113425732,
+      "sha256": "7b6bad6817b5df2a6f5ec221206fb895d9195fdd7d2443f3e86554108c141a0a"
+    },
+    {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/libs/libsm/libsm6_1.2.3-1build3_amd64.deb",
+      "bytes": 15684,
+      "sha256": "1d27ebc381b499075a28c504be4d7d424c63b6866354736ac7f8d25813860cdf"
+    },
+    {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/libi/libice/libice6_1.0.10-1build3_amd64.deb",
+      "bytes": 41398,
+      "sha256": "ad1edb5303574fee154e487947177e5bd15363aa71b92f78f5a2a7145fdb81c5"
+    },
+    {
+      "url": "https://files.pythonhosted.org/packages/01/74/5829b57ded27dc4b70b1e814dd11f7b2341e3cf20aa54635ce1ebf4a3df8/cuda_toolkit-12.2.2-py2.py3-none-any.whl",
+      "bytes": 2208,
+      "sha256": "9f83758e6262f12b2c57c4cb5426a58119c6039d9117ff63ffddcf91ff830122"
+    }
+  ],
+  "metadata_note": "Initial PyPI 4.2.1 JSON counted"
+}

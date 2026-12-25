@@ -1,0 +1,36 @@
+{
+  "expected_depth": 2,
+  "acceptance": "interior valid>50%, median absolute camera-Z error<.02 SfM units",
+  "cases": [
+    {
+      "name": "plane0.png.geometric.bin",
+      "valid_fraction": 0.9765625,
+      "median_absolute_Z_error": 0.00043588876724243164
+    },
+    {
+      "name": "plane1.png.geometric.bin",
+      "valid_fraction": 0.9736328125,
+      "median_absolute_Z_error": 0.00044727325439453125
+    },
+    {
+      "name": "plane2.png.geometric.bin",
+      "valid_fraction": 0.99609375,
+      "median_absolute_Z_error": 0.0003101825714111328
+    },
+    {
+      "name": "plane3.png.geometric.bin",
+      "valid_fraction": 0.9970703125,
+      "median_absolute_Z_error": 0.00047385692596435547
+    },
+    {
+      "name": "plane4.png.geometric.bin",
+      "valid_fraction": 0.9733072916666666,
+      "median_absolute_Z_error": 0.0004220008850097656
+    },
+    {
+      "name": "plane5.png.geometric.bin",
+      "valid_fraction": 0.9772135416666666,
+      "median_absolute_Z_error": 0.0004502534866333008
+    }
+  ]
+}

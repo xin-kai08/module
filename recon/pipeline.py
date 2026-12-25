@@ -175,6 +175,13 @@ def effective_patch_radius(ws):
     config = ws.data["config"]
     params = ws.data.get("stages", {}).get("mvs", {}).get("parameters", {})
     stored = config.get("mvs_patch_radius")
+    backend = params.get("backend", "pytorch_patchmatch")
+    if backend != "pytorch_patchmatch":
+        if backend != "colmap_patchmatch":
+            raise ValueError("Unsupported imported MVS backend")
+        if stored is not None:
+            raise ValueError("External MVS cannot carry a PyTorch patch radius")
+        return None
     radius = params.get("patch_radius", stored if stored is not None else 4)
     if stored is not None and stored != radius:
         raise ValueError("Stored MVS patch setting differs from stage parameters")
@@ -256,19 +263,30 @@ def execute(a):
                 raise ValueError("limit 12..600, steps 100..100000")
             if not a.input and not upstream:
                 raise ValueError("--input required for a fresh RGB/SfM run")
+            external_mvs = (
+                upstream is not None
+                and "mvs" in upstream.data["stages"]
+                and "mvs" not in a.requested
+                and effective_patch_radius(upstream) is None
+            )
             radius = a.mvs_patch_radius
-            if radius is None:
-                radius = (
-                    effective_patch_radius(upstream)
-                    if upstream
-                    else int(os.environ.get("RGB_MVS_PATCH_RADIUS", "4"))
-                )
-            if (
-                isinstance(radius, bool)
-                or not isinstance(radius, int)
-                or radius not in range(2, 17, 2)
-            ):
-                raise ValueError("MVS patch radius must be even, between2 and16")
+            if external_mvs:
+                if radius is not None:
+                    raise ValueError("Cannot relabel external MVS with a PyTorch patch radius")
+            else:
+                if radius is None:
+                    inherited = effective_patch_radius(upstream) if upstream else None
+                    radius = (
+                        inherited
+                        if inherited is not None
+                        else int(os.environ.get("RGB_MVS_PATCH_RADIUS", "4"))
+                    )
+                if (
+                    isinstance(radius, bool)
+                    or not isinstance(radius, int)
+                    or radius not in range(2, 17, 2)
+                ):
+                    raise ValueError("MVS patch radius must be even, between2 and16")
             config = dict(
                 mvs_patch_radius=radius,
                 source=str(a.input.resolve()) if a.input else None,

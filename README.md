@@ -50,7 +50,7 @@ PR #10 完成首輪四組開發實驗，**流程可用，完整房間品質仍�
 
 PR #11 的R1／R2未達改善門檻，下一輪固定相同照片、SfM、320×240深度與TSDF，優先比較COLMAP CUDA MVS和目前自製PatchMatch。先驗證V100環境與深度適配；沿用相同雷射評估及原門檻，不能用洞少取代正確性。新預算已確認為最多3 GPU小時、新下載1 GiB，工具相容與改善均尚未驗證。
 
-完整順序、接口與停止條件見[下一輪計畫](docs/mvs-comparison-plan.md)，登記見[工作入口](docs/work-register.md#mvs-002)。先等使用者合併PR #11，再建立新分支／worktree及草稿PR；保存資產後移除本輪舊worktree。當前只更新文件，尚未開始新實驗。正式預設保留，真實iPhone驗收仍必要。
+完整順序、接口與停止條件見[下一輪計畫](docs/mvs-comparison-plan.md)，登記見[工作入口](docs/work-register.md#mvs-002)。先等使用者合併PR #11，再建立新分支／worktree及草稿PR；保存資產後移除本輪舊worktree。PR #11已由使用者合併至main `67c5870`；本輪已於新分支 `codex/mvs-comparison`／PR #12開始環境、適配與正式對照，實際結果完成後另交付。正式預設保留，真實iPhone驗收仍必要。
 
 ## 執行完整重建
 
