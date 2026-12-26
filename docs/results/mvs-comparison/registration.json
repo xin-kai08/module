@@ -1,0 +1,53 @@
+{
+  "work_id": "MVS-002",
+  "base_commit": "1063df2298c71b6dddb80346c577fa45f6241e1c",
+  "source_main": "67c58706989c1af1c77a1466a0a79e721228b100",
+  "baseline": "/root/module/final/outputs/worktree-assets/mesh-improvement/outputs/mesh/R0",
+  "frozen_prior_registration_sha256": "d22f8aa3eef845af99398c6fac81aef6e09d4037b65281ce28efbd0a9ad65d9f",
+  "options": {
+    "max_image_size": 320,
+    "gpu_index": "0",
+    "depth_min": 0.7477864100024304,
+    "depth_max": 8.518755882726655,
+    "window_radius": 5,
+    "window_step": 1,
+    "num_samples": 10,
+    "num_iterations": 3,
+    "geom_consistency": true,
+    "filter": true,
+    "filter_min_ncc": 0.1,
+    "filter_min_triangulation_angle": 3.0,
+    "filter_min_num_consistent": 2,
+    "filter_geom_consistency_max_cost": 1.0,
+    "num_threads": 4,
+    "cache_size": 8.0
+  },
+  "adapter": {
+    "views": 262,
+    "width": 320,
+    "height": 240,
+    "source_count": 5,
+    "source_strategy": "same R0 geometry top5",
+    "held_out_excluded": true,
+    "RGB_exact": true,
+    "max_quaternion_roundtrip_error": 3.2885110190505884e-08,
+    "pixel_origin": "tool integer vs formal +0.5; temporary cx/cy subtract 0.5",
+    "ray_max_error": 0.0,
+    "model_points": 0,
+    "no_sfm_or_triangulation": true
+  },
+  "budget": {
+    "gpu_seconds": 10800,
+    "case_seconds": 2700,
+    "new_download_bytes": 1073741824
+  },
+  "configuration_reason": "one preset frozen before room results; 3 iterations/10 samples chosen for bounded runtime from synthetic probe; no room-quality parameter search",
+  "script_sha256": {
+    "scripts/mvs_colmap_adapter.py": "37a6bf065a6ba7213b7644f19295a83fbe2dedc652e6290e0ba93c7332113b4a",
+    "scripts/mvs_colmap_finish.py": "ae818e010a577be090533906a43e35451d164274a7fe766065918d2278ea29bc",
+    "scripts/mvs_budget.py": "0d8b13b420ee71749ee9db6382927f81c3c602a9fc76628d562a9f269c8205a4",
+    "scripts/mvs_colmap_run.py": "480255fd4cb850979a5e0f61e368075671b8b871b283b3a1a04bfcf602beca7f",
+    "scripts/mvs_compare.py": "330bd8bb96564df8cccb33ca10dbd7852491b001db22d96554ced64e59f4e186"
+  },
+  "created_unix": 1798179667.9674995
+}

@@ -1,0 +1,18 @@
+{
+  "max_image_size": 320,
+  "gpu_index": "0",
+  "depth_min": 0.7477864100024304,
+  "depth_max": 8.518755882726655,
+  "window_radius": 5,
+  "window_step": 1,
+  "num_samples": 10,
+  "num_iterations": 3,
+  "geom_consistency": true,
+  "filter": true,
+  "filter_min_ncc": 0.1,
+  "filter_min_triangulation_angle": 3.0,
+  "filter_min_num_consistent": 2,
+  "filter_geom_consistency_max_cost": 1.0,
+  "num_threads": 4,
+  "cache_size": 8.0
+}

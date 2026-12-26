@@ -1,0 +1,96 @@
+{
+  "limit_seconds": 10800,
+  "used_seconds": 837.7775612762198,
+  "jobs": [
+    {
+      "label": "E1-smoke",
+      "command": [
+        ".venv-mvs/bin/python",
+        "scripts/mvs_colmap_run.py",
+        "outputs/mvs-comparison/SMOKE",
+        "--options",
+        "outputs/mvs-comparison/smoke-options.json"
+      ],
+      "start_unix": 1798179396.0699549,
+      "state": "completed",
+      "maximum_seconds": 2685,
+      "pid": 59308,
+      "seconds": 5.017875226214528,
+      "exit": 0,
+      "stop": null
+    },
+    {
+      "label": "E2-full",
+      "command": [
+        ".venv-mvs/bin/python",
+        "scripts/mvs_colmap_run.py",
+        "outputs/mvs-comparison/COLMAP",
+        "--options",
+        "outputs/mvs-comparison/options.json"
+      ],
+      "start_unix": 1798179497.3168268,
+      "state": "completed",
+      "maximum_seconds": 2685,
+      "pid": 59925,
+      "seconds": 545.7185369990766,
+      "exit": 0,
+      "stop": null
+    },
+    {
+      "label": "E2-fuse-export",
+      "command": [
+        ".venv-recon/bin/python",
+        "scripts/mvs_colmap_finish.py"
+      ],
+      "start_unix": 1798180049.727177,
+      "state": "completed",
+      "maximum_seconds": 2685,
+      "pid": 60807,
+      "seconds": 31.111737180501223,
+      "exit": 0,
+      "stop": null
+    },
+    {
+      "label": "E3-formal-mesh-import",
+      "command": [
+        ".venv-recon/bin/python",
+        "reconstruct.py",
+        "--output",
+        "outputs/mvs-comparison/IMPORTED",
+        "--import-workspace",
+        "outputs/mvs-comparison/RESULT",
+        "--stages",
+        "export",
+        "--export-kind",
+        "mesh"
+      ],
+      "start_unix": 1798180111.0937772,
+      "state": "completed",
+      "maximum_seconds": 2685,
+      "pid": 61008,
+      "seconds": 27.150938739068806,
+      "exit": 0,
+      "stop": null
+    },
+    {
+      "label": "E4-train-export",
+      "command": [
+        ".venv-recon/bin/python",
+        "reconstruct.py",
+        "--output",
+        "outputs/mvs-comparison/FINAL",
+        "--import-workspace",
+        "outputs/mvs-comparison/RESULT",
+        "--from-stage",
+        "train"
+      ],
+      "start_unix": 1798180162.303201,
+      "state": "completed",
+      "maximum_seconds": 2685,
+      "pid": 61185,
+      "seconds": 228.77847313135862,
+      "exit": 0,
+      "stop": null
+    }
+  ]
+}

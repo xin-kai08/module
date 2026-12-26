@@ -1,0 +1,14 @@
+{
+  "views": 262,
+  "width": 320,
+  "height": 240,
+  "source_count": 5,
+  "source_strategy": "same R0 geometry top5",
+  "held_out_excluded": true,
+  "RGB_exact": true,
+  "max_quaternion_roundtrip_error": 3.2885110190505884e-08,
+  "pixel_origin": "tool integer vs formal +0.5; temporary cx/cy subtract 0.5",
+  "ray_max_error": 0.0,
+  "model_points": 0,
+  "no_sfm_or_triangulation": true
+}

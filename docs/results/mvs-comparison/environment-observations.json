@@ -1,0 +1,23 @@
+{
+  "observed_failures": [
+    {
+      "stage": "initial CUDA wheel import",
+      "error": "libSM.so.6 missing",
+      "resolution": "project-local Ubuntu libsm6"
+    },
+    {
+      "stage": "second CUDA wheel import",
+      "error": "libICE.so.6 missing",
+      "resolution": "project-local Ubuntu libice6"
+    },
+    {
+      "stage": "first pip check",
+      "error": "cuda-toolkit metadata absent",
+      "resolution": "cuda-toolkit12.2.2 metadata installed; existing pinned runtime versions match"
+    }
+  ],
+  "source_of_observations": "actual shell output from environment preparation; not reconstructed verbatim logs",
+  "cuda_probe": "SMOKE completed on V100 with all six maps",
+  "pip_check_fixed": "No broken requirements found.",
+  "requires_actual_GPU_execution": true
+}

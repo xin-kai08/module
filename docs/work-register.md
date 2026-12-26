@@ -2,6 +2,10 @@
 
 規則見 [Agent 接手規範](agent-handoff.md)，流程與接口見 [共同計畫](project-plan.md)。
 
+## 本組員本階段結案
+
+使用者已決定本階段做到PR #12現有成果，停止新增改善實驗。最新交付範圍與未解問題見[階段總結](stage-summary.md)；括號內解法只是備忘、未啟動，不自動沿用任何剩餘預算。當前僅文件整理、人工審查／合併與知識交付；其他組員各自PR以其登記為準。
+
 ## 活動工作怎麼找
 
 請先查看 [所有開啟 PR](https://github.com/xin-kai08/module/pulls)，讀各 PR 描述的「工作登記」。這是活動工作的狀態來源；本頁只是文件索引與階段快照，不是即時鎖或自動排程器。
@@ -50,7 +54,7 @@
 
 ## 本組員接下來準備做什麼
 
-PR #10已由使用者合併至main 0438d5c；四組首輪實驗已完成，MESH-001本輪診斷與兩項比較已完成，PR #11待人工審查。以下表格更新為實際狀態，其他候選方向沒有自動認領。結果及七項交付見[QUALITY-001](quality-experiments-stage.md)，開工前規劃見[四組實驗計畫](quality-experiment-plan.md)。
+PR #10已由使用者合併至main 0438d5c；四組首輪實驗已完成，MESH-001本輪診斷與兩項比較已完成，PR #11已合併；MVS-002已於PR #12完成，待人工審查。以下表格保留首輪狀態，其他候選方向沒有自動認領。結果及七項交付見[QUALITY-001](quality-experiments-stage.md)，開工前規劃見[四組實驗計畫](quality-experiment-plan.md)。
 
 | 工作ID | 目標 | 登記狀態／依賴 | 驗收與預期產物 |
 |---|---|---|---|
@@ -158,7 +162,7 @@ M0先做；M1～M3依診斷只優先選一到兩項有依據的改善，不做�
 7. **後續建議**：使用者審查合併本PR後，另開實作PR完成開工登記；優先M0，再依證據挑改善，配置固定後必要執行P3，不自行merge。
 
 
-## 活動登記：MESH-001（PR #11，待人工審查）
+## 歷史登記：MESH-001（PR #11已由使用者合併）
 
 - 分支／基準：codex/mesh-improvement／main 0438d5c；使用者已合併PR #10並授權啟動。
 - 預算：最多3 GPU小時、新下載1GiB；磁碟新增輸出目標15GiB，單case45分鐘及終止餘裕，單GPU序列執行。
@@ -171,7 +175,7 @@ M0先做；M1～M3依診斷只優先選一到兩項有依據的改善，不做�
 
 
 <a id="mvs-002"></a>
-## 下一輪登記：MVS-002（計畫確認，待PR #11合併）
+## 歷史計畫登記：MVS-002（PR #11已合併，實際結果見下方PR #12）
 
 - 發起組員／Agent：xin-kai08／Codex。目標：固定相同RGB／SfM／TSDF，比較成熟MVS是否改善可靠深度及缺洞；[完整計畫](mvs-comparison-plan.md)。
 - 狀態／依賴：本次只更新計畫，尚未安裝／下載／跑GPU；確認使用者合併PR #11後才開工。下一輪從最新main新建分支／worktree及草稿PR，基準commit／實作PR號於開工填入。
@@ -182,3 +186,33 @@ M0先做；M1～M3依診斷只優先選一到兩項有依據的改善，不做�
 - 新授權預算：最多3 GPU小時、新下載1 GiB（套件／資料／模型合計）；單case45分鐘、總帳10800秒含試跑／GS／重試、至少15秒終止餘裕、單GPU序列；新增輸出目標15GiB。舊額度不沿用。
 - 停止／限制：不相容、超時／下載超額或格式不等價就保留阻擋／失敗；不得換大型模型、縮小資料後冒稱完整公平比較。P1為開發資料，P2不調參；手機／整房品質未驗收。
 - 交付／下一步：新PR公開登記後按E0～E4執行，保存命令／版本／hash／預算／圖與AGENTS七項；現時新結果=0。Agent只更新PR，由使用者合併。
+
+
+## 活動登記：MVS-002（PR #12，完成／待人工審查）
+
+- 發起組員／Agent：xin-kai08／Codex；使用者已合併PR #11，merge commit `67c58706989c1af1c77a1466a0a79e721228b100`，本機main已快轉一致。
+- 分支／工作樹：`codex/mvs-comparison`／`/root/.codex/worktrees/mvs-comparison/module`；開工時無其他開啟PR重疊工作。
+- 清理：已建立新worktree，舊mesh-improvement資料／輸出／環境移至`/root/module/final/outputs/worktree-assets/mesh-improvement`並核對inode／device／size一致；舊checkout已移除，舊路徑只保留資產相容連結，不是Git worktree。詳見[遷移紀錄](results/mvs-comparison/worktree-migration.json)。
+- 範圍：按[MVS-002計畫](mvs-comparison-plan.md)執行E0相容檢查、E1適配、E2同SfM成熟MVS／原TSDF、E3比較；達門檻且有預算才E4。工具優先COLMAP CUDA，已實測PyCOLMAP CUDA4.2.1；不重算SfM、不替換正式預設。
+- 輸入／接口／驗收：同P1／PR2／A300、300照片262訓練38保留、320×240，原相機／near／far／融合空間／雷射變換／ROI；浮點Z深度、SfM相對單位、0無效；F增加≥.02、召回增加≥.03、表面NN≤R0×1.10並報局部缺洞與錯面。
+- 預算：新3 GPU小時／新下載1GiB，單case45分鐘、總10800秒含試跑與GS／重試、15秒終止餘裕、單GPU序列；新輸出目標15GiB。實驗與展示驗收已完成，實耗與結果見下方；GPU目前空閒。
+- 停止／交付：不相容／超預算／不等價即保留阻擋或失敗，不自動改大型模型；保留baseline與失敗run、命令／hash／版本／帳本及AGENTS七項交付。PR #12已於GPU前建立登記，現已完成／待人工審查。
+
+### MVS-002完成狀態與交付
+
+- 已完成E0／E1環境與合成投影深度、E2完整262視角成熟MVS／原TSDF、E3凍結局部／雷射比較與正式CLI匯入，達事前門檻後才E4新10000步GS／全匯出／Viewer。40項CPU回歸、3份GLB與全部來源hash通過，CPU準備重放一致；GPU已停止、瀏覽器已關閉，沒有網站服務。
+- 結果：F@5cm .323→.365、召回21.46%→25.66%，表面NN4.73→4.90cm仍在原1.10倍界內，三門檻通過；白牆有效深度0.103%→0%，未修復。正式預設保留，不能用GS清楚或completed取代整房驗收。
+- 實耗：837.78秒（0.233 GPU子程序牆鐘小時）／3h，下載130432557bytes（124.39MiB）／1GiB，輸出約2.2GiB／目標15GiB；沒有追加搜尋或下載資料集。
+- 成品：本工作樹`outputs/mvs-comparison/FINAL`；[七項交付與5題理解檢查](mvs-comparison-stage.md)、[環境／適配](mvs-comparison-environment.md)、[證據](results/mvs-comparison/comparison.json)。新外部backend工作區需PR #12 reader，舊自製工作仍相容。
+- 下一步：使用者審查本PR及改善／白牆失敗取捨；真實iPhone網站小區域驗收仍必要。平面推估補全或其他MVS另登記／新預算，不把候選直接升正式預設。Agent不merge、不推main。
+
+
+## 文件交付：DOC-006／階段結案（隨PR #12）
+
+- 發起組員／Agent：xin-kai08／Codex；狀態：文件完成／待人工審查。本階段新增實驗停止，未認領任何下一輪候選。
+- 分支／基準：codex/mvs-comparison，文件修改前head `ba00e6e`；PR #11已合併，不能重新作待合併PR，因此本次更新目前開啟的PR #12。
+- 範圍：[階段總結](stage-summary.md)、根README、共同計畫／本登記；列明已完成、可交付檔案、缺洞／分塊／尺度／手機／網站等問題，括號標註未驗證候選解法。
+- 七項交付：工作摘要、文件修改、既有實驗總結、停工決策、驗證／限制、5題理解檢查及未啟動後續方向均見總結；精確實作證據沿用各階段報告。
+- 本次執行：新GPU=0、新下載=0、新重建run=0；只做文件一致性、檔案存在、連結／錨點及git diff --check，不為文件重跑模型或測試。
+- 驗證結果：完成後列於本PR描述與`results/stage-close-document-check.json`。正式預設／歷史數字／baseline／模型／環境未改；資產繼續保存。
+- 下一步：使用者審查／合併PR #12，再一起讀本次交付。未啟動括號候選；Agent不merge、不推main。

@@ -1,0 +1,15 @@
+{
+  "old_worktree": "/root/.codex/worktrees/mesh-improvement/module",
+  "new_worktree": "/root/.codex/worktrees/mvs-comparison/module",
+  "assets": "/root/module/final/outputs/worktree-assets/mesh-improvement",
+  "old_is_compatibility_symlink": true,
+  "verified_inode_device_size": true,
+  "entries": {
+    "data": 3,
+    "outputs": 2575,
+    ".venv-recon": 1,
+    ".venv-eval": 1
+  },
+  "base_commit": "67c58706989c1af1c77a1466a0a79e721228b100",
+  "timestamp": 1798178997.8616953
+}

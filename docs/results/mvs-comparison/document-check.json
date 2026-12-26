@@ -1,0 +1,13 @@
+{
+  "files": [
+    "README.md",
+    "docs/project-plan.md",
+    "docs/work-register.md",
+    "docs/mvs-comparison-stage.md",
+    "docs/mvs-comparison-environment.md",
+    "docs/mvs-comparison-plan.md"
+  ],
+  "relative_links_and_anchors_checked": 74,
+  "git_diff_check": true,
+  "new_GPU_work_for_docs": false
+}

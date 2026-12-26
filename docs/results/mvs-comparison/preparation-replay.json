@@ -1,0 +1,6 @@
+{
+  "smoke_images_model_sources_exact": true,
+  "options_exact": true,
+  "files": 10,
+  "new_GPU_work": false
+}

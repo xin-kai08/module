@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "config": {
+    "mvs_patch_radius": null,
+    "source": null,
+    "limit": 300,
+    "steps": 10000,
+    "source_hashes": null
+  },
+  "conventions": {
+    "world_units": "SfM",
+    "pose": "world_to_camera_OpenCV",
+    "depth": "camera_Z",
+    "invalid_depth": 0,
+    "split": "sorted_every_8th_held_out"
+  },
+  "imported_from": {
+    "path": "/root/.codex/worktrees/mvs-comparison/module/outputs/mvs-comparison/RESULT",
+    "workspace_sha256": "71e0a491a54eb1e6f786e711aa11a002bf7c28ffb864fd68a315d32130a92d48",
+    "stages": [
+      "mvs",
+      "prepare",
+      "sfm",
+      "tsdf"
+    ]
+  },
+  "stages": {
+    "prepare": {
+      "signature": "7bacb1b6a45becb77ed12c5b02bb078b62769e1496df54094a45a6b5ee870659",
+      "parameters": {},
+      "dependencies": {},
+      "origin": "validated_sfm_import",
+      "files": 303
+    },
+    "sfm": {
+      "signature": "d79b10907ceb83ebe635965f899de3dcef34c01d24fc00067fe6810d031c27dd",
+      "parameters": {},
+      "dependencies": {
+        "prepare": "7bacb1b6a45becb77ed12c5b02bb078b62769e1496df54094a45a6b5ee870659"
+      },
+      "origin": "validated_sfm_import",
+      "files": 4
+    },
+    "mvs": {
+      "signature": "8b0d6e0d7b05794c057044d8341d686b843bd78fb07e5eec2d3c1b647722a3ac",
+      "parameters": {
+        "backend": "colmap_patchmatch",
+        "tool_options": {
+          "max_image_size": 320,
+          "gpu_index": "0",
+          "depth_min": 0.7477864100024304,
+          "depth_max": 8.518755882726655,
+          "window_radius": 5,
+          "window_step": 1,
+          "sigma_spatial": -1.0,
+          "sigma_color": 0.20000000298023224,
+          "num_samples": 10,
+          "ncc_sigma": 0.6000000238418579,
+          "min_triangulation_angle": 1.0,
+          "incident_angle_sigma": 0.8999999761581421,
+          "num_iterations": 3,
+          "geom_consistency": true,
+          "geom_consistency_regularizer": 0.30000001192092896,
+          "geom_consistency_max_cost": 3.0,
+          "filter": true,
+          "filter_min_ncc": 0.1,
+          "filter_min_triangulation_angle": 3.0,
+          "filter_min_num_consistent": 2,
+          "filter_geom_consistency_max_cost": 1.0,
+          "cache_size": 8.0,
+          "allow_missing_files": false,
+          "write_consistency_graph": false,
+          "num_threads": 4
+        }
+      },
+      "dependencies": {
+        "sfm": "d79b10907ceb83ebe635965f899de3dcef34c01d24fc00067fe6810d031c27dd"
+      },
+      "origin": "validated_external_mvs",
+      "files": 305
+    },
+    "tsdf": {
+      "signature": "75991a1fef127afb26491cbce442f6969d6d80ca65a908ad4922c2f79491a494",
+      "parameters": {
+        "volume": {
+          "voxel": 0.0585150634812117,
+          "origin": [
+            -7.26442811783567,
+            -4.699604729980544,
+            -7.585857460820572
+          ],
+          "shape": [
+            256,
+            176,
+            230
+          ]
+        }
+      },
+      "dependencies": {
+        "mvs": "8b0d6e0d7b05794c057044d8341d686b843bd78fb07e5eec2d3c1b647722a3ac"
+      },
+      "origin": "computed",
+      "files": 3
+    },
+    "export": {
+      "signature": "07d7df874ac3c8d47fae3f19e1387f6ff8b220f9c87fb5daf2c4760447ccb280",
+      "parameters": {
+        "kind": "mesh"
+      },
+      "dependencies": {
+        "tsdf": "75991a1fef127afb26491cbce442f6969d6d80ca65a908ad4922c2f79491a494"
+      },
+      "origin": "computed",
+      "files": 1
+    }
+  }
+}
