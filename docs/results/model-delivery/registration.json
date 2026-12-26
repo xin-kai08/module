@@ -1,0 +1,24 @@
+{
+  "work_id": "MODEL-001",
+  "source_workspace": "MVS-002 FINAL",
+  "baseline_main": "7b28cc809dc5f7d821b06b89795b110edac8e6b6",
+  "source_package_files": 12,
+  "source_package_bytes": 286184098,
+  "git_payload_bytes": 12366615,
+  "new_GPU_seconds": 0,
+  "new_reconstruction_runs": 0,
+  "source_models_unchanged": true,
+  "remote_download_verification": "passed: fresh GitHub HTTPS clone, lossless restore, all 12 payloads exact",
+  "large_payload_encoding": "lossless gzip parts in ordinary Git",
+  "archive_parts": 8,
+  "archive_bytes": 220875025,
+  "local_restore_exact": true,
+  "LFS_attempt": {
+    "exit": 2,
+    "objects_uploaded": 0,
+    "bytes_uploaded": 0,
+    "error": "This repository exceeded its LFS budget",
+    "paid_quota_changed": false
+  },
+  "verified_remote_commit": "c396d07e5149534258595433310e0e989798c57d"
+}

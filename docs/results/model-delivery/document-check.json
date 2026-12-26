@@ -1,0 +1,11 @@
+{
+  "files": [
+    "README.md",
+    "docs/stage-summary.md",
+    "docs/work-register.md",
+    "docs/model-delivery-stage.md",
+    "artifacts/mvs-002-final/README.md"
+  ],
+  "relative_links_and_anchors": 97,
+  "git_diff_check": true
+}

@@ -1,0 +1,72 @@
+{
+  "remote": "https://github.com/xin-kai08/module.git",
+  "branch": "codex/model-delivery",
+  "downloaded_commit": "c396d07e5149534258595433310e0e989798c57d",
+  "method": "fresh shallow HTTPS clone from GitHub, standard-library restore, all hashes compared to original-source manifest",
+  "files": [
+    {
+      "path": "scene.glb",
+      "bytes": 7060668,
+      "sha256": "8eb79e4d77a9146855fb60552b9622e6b79903c645a44f1bafb748384a70508f"
+    },
+    {
+      "path": "mesh.ply",
+      "bytes": 3811411,
+      "sha256": "6ba34fcc317ed87807e54776f9697a37194fe4d348ac7aa4589b13971607b905"
+    },
+    {
+      "path": "scene.ply",
+      "bytes": 172439403,
+      "sha256": "1f37537b495f009fde056981582f47a19eedec5c18795a14b899c901c7a3e65c"
+    },
+    {
+      "path": "viewer.html",
+      "bytes": 101378080,
+      "sha256": "710b13f90528f7e0cb4a9a6957afbb18d9e25ef89ffc9d87c8c1a4a556fea6d2"
+    },
+    {
+      "path": "preview.jpg",
+      "bytes": 62373,
+      "sha256": "87b6726e3088ad18cd0008e20823a62a04dc91f2492b922c10c0f0283ad2bbbd"
+    },
+    {
+      "path": "tour.mp4",
+      "bytes": 1309704,
+      "sha256": "15bd07e95d94d8991c43e4b2f82162b63b84f880017a915066c7c70b64dee7e4"
+    },
+    {
+      "path": "cameras.json",
+      "bytes": 117408,
+      "sha256": "c794a18bcec4b0864adfbe19cb835dc3eaadcb1498e1b807fa6baa3059bdb2a2"
+    },
+    {
+      "path": "metrics.json",
+      "bytes": 3391,
+      "sha256": "8baad34dd521b11c30862b065c3a3b8f06c3c3c4521a16522ed56960622f434d"
+    },
+    {
+      "path": "geometry.json",
+      "bytes": 278,
+      "sha256": "3b71a92787fbfac09bf73905cbcb5ca3e764dcc19ac161628e2c874abbff2472"
+    },
+    {
+      "path": "depth.json",
+      "bytes": 290,
+      "sha256": "7d78e3e1263e6cbb2af160cafcb36457bd3c2b1139e3fe56d67bc2f0a4b54af8"
+    },
+    {
+      "path": "artifact-check.json",
+      "bytes": 643,
+      "sha256": "731023728d4d339d5f2f94f175fdcb8c7d021b716774ee04254666c7809d78be"
+    },
+    {
+      "path": "handoff-check.json",
+      "bytes": 449,
+      "sha256": "b08f11541df62e8ecf0c5ef341efcfc09c01d559a94b16d86d532b3ff0e8c11c"
+    }
+  ],
+  "all_exact": true,
+  "Git_LFS_required": false,
+  "new_GPU_seconds": 0,
+  "seconds": 16.269325986504555
+}

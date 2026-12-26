@@ -1,0 +1,16 @@
+Cloning into '/tmp/module-model-download-3yxxl6ci/module'...
+Restored exact original: scene.ply (172439403 bytes)
+Restored exact original: viewer.html (101378080 bytes)
+OK scene.glb (7060668 bytes)
+OK mesh.ply (3811411 bytes)
+OK scene.ply (172439403 bytes)
+OK viewer.html (101378080 bytes)
+OK preview.jpg (62373 bytes)
+OK tour.mp4 (1309704 bytes)
+OK cameras.json (117408 bytes)
+OK metrics.json (3391 bytes)
+OK geometry.json (278 bytes)
+OK depth.json (290 bytes)
+OK artifact-check.json (643 bytes)
+OK handoff-check.json (449 bytes)
+Verified 12 actual payload files; SfM relative scale, mesh holes retained.

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "scene.ply",
+    "source_bytes": 172439403,
+    "gzip_bytes": 150157979,
+    "seconds": 6.249309213832021
+  },
+  {
+    "file": "viewer.html",
+    "source_bytes": 101378080,
+    "gzip_bytes": 70717046,
+    "seconds": 4.685902155935764
+  }
+]

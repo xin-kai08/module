@@ -216,3 +216,21 @@ M0先做；M1～M3依診斷只優先選一到兩項有依據的改善，不做�
 - 本次執行：新GPU=0、新下載=0、新重建run=0；只做文件一致性、檔案存在、連結／錨點及git diff --check，不為文件重跑模型或測試。
 - 驗證結果：完成後列於本PR描述與`results/stage-close-document-check.json`。正式預設／歷史數字／baseline／模型／環境未改；資產繼續保存。
 - 下一步：使用者審查／合併PR #12，再一起讀本次交付。未啟動括號候選；Agent不merge、不推main。
+
+
+## 活動登記：MODEL-001／成果模型發布（PR #13完成／待審查）
+
+- 發起組員／Agent：xin-kai08／Codex；使用者要求模型也上傳GitHub，供組員做簡報與使用。
+- 分支／基準：codex/model-delivery／main `7b28cc8`（使用者已合併PR #12）；沿用現有乾淨worktree，不新增多餘checkout。
+- 範圍：發布MVS-002 FINAL既有GLB、網格／Gaussian PLY、自含Viewer、預覽圖／影片、相機／指標與來源manifest；更新根README與下載／LFS說明。所有內容普通Git：GLB／素材直接保存，大型模型無損gzip分卷；不變更演算法、研究結論或模型內容。
+- 接口／限制：相同檔案內容與來源SHA256；仍為SfM相對尺度、有白牆缺洞，Gaussian PLY不是網格PLY。完整重跑／接續工作區與原始資料另保存，不將展示包冒充所有中間產物。
+- 執行：CPU檔案複製／hash／Git與LFS上傳／下載驗證，不跑GPU或新重建；本輪無新模型訓練。工具下載與傳輸量記錄在交付。
+- 驗收：來源與發布檔案hash一致、遠端普通Git可取得並可還原、README入口可用、新PR交由使用者合併。任何配額／權限阻擋保留實際狀態，不宣稱只有pointer就已交付模型。
+- 狀態：完成／待使用者審查；PR #13已於模型發布前建立登記，實際遠端取得與還原驗證通過。Agent不merge、不推main。
+
+### MODEL-001完成結果
+
+- GitHub LFS回報儲存庫預算超限，0/2物件、0B上傳；未增加付費額度。改成普通Git中的無損分卷，每卷≤32MiB，8卷共210.64MiB；模型payload合計約222.44MiB。未推送失敗LFS方案的pointer提交，已撤回本輪LFS filter／hook。
+- GLB、網格、Gaussian、Viewer、預覽影片／圖與相機／指標共12個原始成果，從GitHub全新clone後還原並核對全部hash成功；不需Git LFS，不需GPU或重建模型。
+- 包入口：[artifacts/mvs-002-final](../artifacts/mvs-002-final/README.md)；[七項交付](model-delivery-stage.md)、[遠端驗證](results/model-delivery/remote-verification.json)。新GPU=0／新重建=0；工具下載與打包／傳輸說明已記錄。
+- 狀態：完成／待使用者合併PR #13；不是追加研究實驗。原始資料與完整resume工作區仍另保存，品質限制沿用。Agent不merge、不推main。
