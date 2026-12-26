@@ -6,7 +6,7 @@
 
 **已完成模組化重建原型、可展示／匯出的成果與受控品質實驗；整間房間可靠重建及真實iPhone驗收尚未完成。** 使用者決定本階段到此結束，暫停新增實驗；下方解法只作備忘，不自動開工。
 
-先看[完整階段總結與交付清單](docs/stage-summary.md)，再看[PR #12本次七項交付](docs/mvs-comparison-stage.md)。PR #11已合併；本頁的COLMAP接手成果與總結位於PR #12，待使用者審查合併，不能當作main已更新。
+先看[完整階段總結與交付清單](docs/stage-summary.md)，再看[PR #12本次七項交付](docs/mvs-comparison-stage.md)。PR #11／#12已由使用者合併；新增模型下載包位於PR #13，待使用者審查合併。
 
 ```text
 照片／影片 → 上傳排隊 → 抽幀／整理 → SfM相機與稀疏點 → MVS深度
@@ -60,6 +60,7 @@
 
 ## 文件與歷史實驗入口
 
+- [實際模型／簡報素材下載](artifacts/mvs-002-final/README.md)、[模型發布七項交付](docs/model-delivery-stage.md)
 - [階段總結／成果清單／問題與候選方向](docs/stage-summary.md)
 - [共同流程與接口](docs/project-plan.md)、[Agent接手規範](docs/agent-handoff.md)、[工作登記](docs/work-register.md)
 - [分段執行與接手](docs/staged-reconstruction.md)、[RGB API／上傳說明](docs/reconstruction-api.md)
