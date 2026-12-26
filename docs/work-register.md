@@ -2,6 +2,10 @@
 
 規則見 [Agent 接手規範](agent-handoff.md)，流程與接口見 [共同計畫](project-plan.md)。
 
+## 本組員本階段結案
+
+使用者已決定本階段做到PR #12現有成果，停止新增改善實驗。最新交付範圍與未解問題見[階段總結](stage-summary.md)；括號內解法只是備忘、未啟動，不自動沿用任何剩餘預算。當前僅文件整理、人工審查／合併與知識交付；其他組員各自PR以其登記為準。
+
 ## 活動工作怎麼找
 
 請先查看 [所有開啟 PR](https://github.com/xin-kai08/module/pulls)，讀各 PR 描述的「工作登記」。這是活動工作的狀態來源；本頁只是文件索引與階段快照，不是即時鎖或自動排程器。
@@ -201,3 +205,14 @@ M0先做；M1～M3依診斷只優先選一到兩項有依據的改善，不做�
 - 實耗：837.78秒（0.233 GPU子程序牆鐘小時）／3h，下載130432557bytes（124.39MiB）／1GiB，輸出約2.2GiB／目標15GiB；沒有追加搜尋或下載資料集。
 - 成品：本工作樹`outputs/mvs-comparison/FINAL`；[七項交付與5題理解檢查](mvs-comparison-stage.md)、[環境／適配](mvs-comparison-environment.md)、[證據](results/mvs-comparison/comparison.json)。新外部backend工作區需PR #12 reader，舊自製工作仍相容。
 - 下一步：使用者審查本PR及改善／白牆失敗取捨；真實iPhone網站小區域驗收仍必要。平面推估補全或其他MVS另登記／新預算，不把候選直接升正式預設。Agent不merge、不推main。
+
+
+## 文件交付：DOC-006／階段結案（隨PR #12）
+
+- 發起組員／Agent：xin-kai08／Codex；狀態：文件完成／待人工審查。本階段新增實驗停止，未認領任何下一輪候選。
+- 分支／基準：codex/mvs-comparison，文件修改前head `ba00e6e`；PR #11已合併，不能重新作待合併PR，因此本次更新目前開啟的PR #12。
+- 範圍：[階段總結](stage-summary.md)、根README、共同計畫／本登記；列明已完成、可交付檔案、缺洞／分塊／尺度／手機／網站等問題，括號標註未驗證候選解法。
+- 七項交付：工作摘要、文件修改、既有實驗總結、停工決策、驗證／限制、5題理解檢查及未啟動後續方向均見總結；精確實作證據沿用各階段報告。
+- 本次執行：新GPU=0、新下載=0、新重建run=0；只做文件一致性、檔案存在、連結／錨點及git diff --check，不為文件重跑模型或測試。
+- 驗證結果：完成後列於本PR描述與`results/stage-close-document-check.json`。正式預設／歷史數字／baseline／模型／環境未改；資產繼續保存。
+- 下一步：使用者審查／合併PR #12，再一起讀本次交付。未啟動括號候選；Agent不merge、不推main。

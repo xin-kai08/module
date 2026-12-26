@@ -1,0 +1,29 @@
+{
+  "files": [
+    "README.md",
+    "docs/stage-summary.md",
+    "docs/project-plan.md",
+    "docs/work-register.md"
+  ],
+  "relative_links_and_anchors_checked": 84,
+  "deliverable_file_inventory_checked": [
+    "viewer.html",
+    "scene.glb",
+    "mesh.ply",
+    "mesh.npz",
+    "scene.ply",
+    "preview.jpg",
+    "tour.mp4",
+    "mvs.npz",
+    "cameras.json",
+    "depth.json",
+    "workspace.json",
+    "manifest.json"
+  ],
+  "latest_viewer_bytes": 101378080,
+  "new_GPU_seconds": 0,
+  "new_download_bytes": 0,
+  "new_reconstruction_runs": 0,
+  "git_diff_check": true,
+  "scope": "Documentation closure only; prior experiment validations not rerun"
+}

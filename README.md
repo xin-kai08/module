@@ -1,56 +1,71 @@
 # 手機 RGB 室內 3D 重建
 
-目標：上傳多視角 RGB 照片，估計相機位置，分別產生可整合的網格與供展示的 3DGS。
-開發資料先使用 ARKitScenes 的 RGB；自拍資料作完整應用驗收。
+目標：一般iPhone拍照片／影片，上傳網頁後產生可匯入的三角網格與可觀看的3DGS。開發先使用ARKitScenes RGB，手機主流程不需要LiDAR或官方位姿。
 
-## 共同流程與 Agent 接手
+## 本階段結案狀態
 
-- [固定流程、目前進度、接口與下一階段](docs/project-plan.md)
-- [Agent 接手、PR 登記與人工合併規範](docs/agent-handoff.md)
-- [工作登記入口與本組員下一步](docs/work-register.md)
-- [分段執行、SfM／深度接手使用方式](docs/staged-reconstruction.md)
-- [本次實作與場景驗證交付](docs/staged-reconstruction-stage.md)
-- [原共同流程文件交付](docs/collaboration-stage.md)
+**已完成模組化重建原型、可展示／匯出的成果與受控品質實驗；整間房間可靠重建及真實iPhone驗收尚未完成。** 使用者決定本階段到此結束，暫停新增實驗；下方解法只作備忘，不自動開工。
 
-三位組員不固定分工，接手者需遵守階段接口並公開工作登記。**Agent 只能提交／更新 PR，合併 main 由組員本人操作。** 本分支新增分段執行與成果接手；場景驗證的實際結果及限制見本次實作交付。
+先看[完整階段總結與交付清單](docs/stage-summary.md)，再看[PR #12本次七項交付](docs/mvs-comparison-stage.md)。PR #11已合併；本頁的COLMAP接手成果與總結位於PR #12，待使用者審查合併，不能當作main已更新。
 
-## 四組品質實驗與目前結果
+```text
+照片／影片 → 上傳排隊 → 抽幀／整理 → SfM相機與稀疏點 → MVS深度
+                                               ├→ TSDF → Mesh／GLB
+                                               └→ 3DGS
+                                                   ↓
+                                    Viewer／下載／預覽圖片與影片
+```
 
-PR #10 完成首輪四組開發實驗，**流程可用，完整房間品質仍未通過**。詳細配置、成功／失敗、資源與理解檢查見[本輪交付](docs/quality-experiments-stage.md)，圖與小型數據隨Git保存。
+兩條下游在單GPU依序運算；3DGS另使用RGB、相機與SfM點。正式網站預設仍是自製PyTorch PatchMatch；本輪COLMAP CUDA是已驗證的研究／外部深度接手線，沒有自動取代網站預設。
 
-| 組別 | 實際結果 |
+## 已完成什麼
+
+| 項目 | 目前狀態 |
 |---|---|
-| A：固定SfM／TSDF空間，300→600視角 | 雷射→網格平均距離43.05→37.61cm，完整度改善；表面→雷射4.73→5.03cm略退步；共同12視角有效深度44.14%→43.63%，不宣稱全面變好 |
-| B：RGB密集取樣／配對 | 最大定位塊131→310張，仍分兩塊；加廣配對沒有再改善。新SfM已接完整MVS／TSDF／3DGS／GLB／Viewer |
-| C：同候選有無幾何一致性 | 保留表面較接近參考、缺洞增加；只關幾何檢查，成本過濾保留，不冒稱完全無過濾 |
-| D：自建／ARKit各對FARO | 完成兩站雷射、凍結座標與ROI的雙向評估；ARKit參與配準，存在比較優勢。新B尺度校準未過，沒有強算公尺誤差 |
+| 網頁原型 | 照片／可解碼影片上傳、單工作排隊、進度、成果下載；歷史小型上傳案例跑通，真實iPhone未驗收 |
+| 模組化流程 | 從頭跑、分段執行、resume、既有SfM／MVS工作區匯入；檢查來源hash、相機、深度格式與依賴 |
+| 重建與展示 | RGB→SfM→MVS→TSDF／3DGS→GLB／Viewer；GLB獨立讀取與Viewer操作驗證通過 |
+| 品質實驗 | 四組取樣／SfM／過濾／雷射對照、白牆診斷、來源選擇／比對區塊與成熟MVS比較；失敗紀錄保留 |
+| 最新驗證 | 40項CPU回歸、262份成熟深度正式接手、新10000步GS、3份GLB與完整Viewer通過；不等於整房品質通過 |
 
-完整中間流程圖見[流程圖](docs/assets/quality/pipeline.png)；本機展示入口是實作worktree的`outputs/quality/showcase/index.html`，大型GLB／3DGS／雷射不提交Git。雷射與官方位姿只供評估，手機主流程仍為RGB。GPU保守累計約0.604小時／3小時，新下載約4.433GiB／5GiB。
+## 現在可以交付什麼
 
-## 已確定的下一階段：先改善網格，再驗收真實iPhone
+最新成品在`/root/.codex/worktrees/mvs-comparison/module/outputs/mvs-comparison/FINAL`。
 
-現有成品有大面積表面缺失。使用者已確認下一輪優先處理**固定SfM下的MVS深度與TSDF網格**，正式iPhone整房驗收排在配置固定後。PR #10已由使用者合併；MESH-001已完成本輪診斷／兩項比較與正式接手，預算3 GPU小時／新下載1GiB。進度與限制見[本輪交付](docs/mesh-improvement-stage.md)，本輪比較已完成：兩項改善均未達事前門檻，因此保留R0原設定作正式分段驗收，沒有為了洞少而降低標準或宣布改善成功。
+| 檔案／內容 | 用途與交付方式 |
+|---|---|
+| `viewer.html` | 單檔自含網格／3DGS，可下載到本機瀏覽展示 |
+| `scene.glb` | 內嵌貼圖的三角網格，可匯入一般3D引擎；有缺洞、相對尺度 |
+| `mesh.ply`／Gaussian `scene.ply` | 前者是網格幾何，後者需支援3DGS的渲染器，不能混用 |
+| `preview.jpg`／`tour.mp4` | 簡報與成果預覽，不代表任意自由視角的品質 |
+| 完整工作區與`workspace.json`／`mvs.npz`／相機紀錄 | 組內接續，依[分段接口](docs/staged-reconstruction.md)交付並驗證；不是任意第三方模型都可直接匯入 |
+| 程式、圖表、設定、實驗報告 | GitHub交付；大型模型、資料與venv另外取得，不隨clone下載 |
 
-| 順序 | 工作 | 要留下的證據 |
-|---|---|---|
-| 1 | 固定照片／SfM，找出缺洞出現在估深度、幾何過濾還是TSDF融合 | 同視角RGB、成本過濾前後／幾何過濾遮罩、深度及網格；預先固定牆面與有紋理區域，記錄各階段流失 |
-| 2 | 優先研究MVS來源視角選擇 | 依共同特徵、畫面重疊及適當視差，檢查現有距離／朝向排序；先保留來源數量，隔離選圖策略的效果 |
-| 3 | 依診斷決定是否比較深度解析度、比對區塊或由粗到細估計 | 每次一個明確變因，重跑必要MVS；與相同照片／相機／融合設定的基準比較 |
-| 4 | 深度候選固定後，檢查可靠度過濾與TSDF支持／融合條件 | 同候選重放、固定融合空間，並報錯面與缺洞；不以全部關過濾或單純增加面數當成功 |
-| 5 | 凍結有證據支持的設定，回接完整產品流程與展示 | 核對MVS／TSDF／3DGS依賴、座標與hash，驗收GLB與Viewer；若上述仍大面積缺失，再另評估成熟MVS同SfM對照 |
-| 6 | 真實iPhone影片從網站做小區域驗收，再擴到整房 | 解碼／抽幀、上傳排隊、定位、深度、網格、3DGS及下載；手機解碼／抽幀可在取得素材後提早做小型檢查 |
+最新同條件MVS比較：近似F@5cm **.323→.365**、雷射5cm召回 **21.46%→25.66%**，三項開發門檻通過；表面NN均值 **4.73→4.90cm**略退步。固定白牆有效深度仍為 **0%**，鍵盤區域改善，不能宣稱整房重建完成。新GS保留視角PSNR27.70dB也不代表幾何完整。見[比較圖](docs/assets/mvs-comparison/comparison.png)與[完整數據](docs/mvs-comparison-stage.md)。
 
-第1項必做；第2～4項依診斷**優先選一到兩項有理由的改善**，不當作全部參數都要搜尋。主要診斷基準使用PR2相機的A300固定照片清單，A600-fixed與B600既有成果只作分清版本的輔助觀察。若後續擴到600張或重算SfM，另立run與比較條件。
+## 尚有問題（括號內為未驗證方向）
 
-驗收同時看固定局部／共同視角的深度、網格缺口與錯面，以及同一雷射變換／ROI下的雙向距離；有效深度率、面數或Viewer可開啟都不能單獨證明改善。保留校準與部分參考限制，不為數字好看而改評估門檻。具體run、數字品質門檻與新GPU／下載上限在開工前另登記，舊剩餘預算不自動沿用。
+- 白牆／低紋理表面仍缺深度與網格。（固定SfM比較其他深度方法；平面先驗若用於補全，明示哪些是推估表面）
+- SfM在部分自建流程仍分塊，尚未完成所有區域連接。（補拍過渡／回訪視角，核對共同觀測與幾何，再驗證對齊）
+- 模型不是通用公尺尺度，跨組座標也未保證。（用已知尺寸／控制點標定，對相機、點、網格與GS一致變換）
+- 真實iPhone影片、HEIC與手機展示效能未完整驗收。（先用支援格式小區域從網站實測，再擴整房；有需要再做解碼適配與壓縮）
+- 成熟MVS尚未成為網站可選／預設引擎。（若要採用，另做backend設定、環境與完整上傳回歸；現有研究成果可正式分段接手）
+- 網格仍非水密，雷射參考也有部分覆蓋／配準限制。（同時檢查錯面與缺洞、補更獨立參考；不單用面數／有效率或PSNR判定成功）
+- 公開多人部署與缺洞下的完整碰撞體驗未驗收。（需求確定後另做工作隔離、負載／手機與缺洞操作測試）
 
-詳細接手與驗收見[工作登記MESH-001](docs/work-register.md#mesh-001)，原四組規劃保留於[四組實驗計畫](docs/quality-experiment-plan.md)。**真實iPhone尚未驗收；Agent只提出／更新PR，合併由使用者操作。**
+各問題的證據、限制與候選成本見[階段總結](docs/stage-summary.md)。本次只做結案文件；未啟動括號裡的工作，未更換正式預設。
 
-## 成熟MVS同SfM對照結果（MVS-002／PR #12）
+## 文件與歷史實驗入口
 
-PR #11 的R1／R2未達改善門檻，本輪固定相同照片、SfM、320×240深度與TSDF，比較COLMAP CUDA MVS和目前自製PatchMatch；V100環境與深度適配已驗證。沿用相同雷射評估及原門檻，不能用洞少取代正確性。本輪已在最多3 GPU小時／新下載1 GiB內完成；工具相容與局部／整體取捨已實測。
+- [階段總結／成果清單／問題與候選方向](docs/stage-summary.md)
+- [共同流程與接口](docs/project-plan.md)、[Agent接手規範](docs/agent-handoff.md)、[工作登記](docs/work-register.md)
+- [分段執行與接手](docs/staged-reconstruction.md)、[RGB API／上傳說明](docs/reconstruction-api.md)
+- [PR #8分段化與場景驗證](docs/staged-reconstruction-stage.md)
+- [PR #10四組品質實驗](docs/quality-experiments-stage.md)
+- [PR #11缺洞診斷與兩項負結果](docs/mesh-improvement-stage.md)
+- [PR #12成熟MVS比較與七項交付](docs/mvs-comparison-stage.md)、[獨立環境／適配](docs/mvs-comparison-environment.md)
 
-完整順序、接口與停止條件見[下一輪計畫](docs/mvs-comparison-plan.md)，登記見[工作入口](docs/work-register.md#mvs-002)。PR #11合併後已建立新工作樹、保存資產並移除舊checkout。PR #11已由使用者合併至main `67c5870`；PR #12已完成同SfM成熟MVS、原TSDF、正式深度接手與新10000步GS／GLB／Viewer。近似F@5cm .323→.365、雷射5cm召回21.46%→25.66%，三項開發門檻通過；表面NN均值4.73→4.90cm略退步，固定白牆深度仍為0，不能宣稱完整房間已修好。正式網站預設保留，真實iPhone驗收仍必要。詳見[七項交付](docs/mvs-comparison-stage.md)與[固定視角比較](docs/assets/mvs-comparison/comparison.png)。
+下方保留執行與早期研究說明；歷史數字不可與不同相機、尺度或照片清單的最新成果直接排名。**Agent只能建立／更新PR，使用者自行合併；本階段已停止新增實驗。**
 
 ## 執行完整重建
 
@@ -74,7 +89,7 @@ python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
 | 第一階段 SfM | `.venv`，PyCOLMAP 3.11.1 | 保存原 baseline、抽樣及補配對實驗 |
 | 正式 RGB 後端 | `.venv-recon`，PyCOLMAP 3.11.1／gsplat | RGB→SfM→自製 PatchMatch→TSDF／3DGS→上傳成果 |
 | 官方深度 TSDF／評估 | `.venv-tsdf`，Open3D 0.19.0 | LiDAR 保底或毫米深度 manifest 的融合與比較 |
-| 官方位姿 COLMAP MVS | Colab，或獨立 `.venv-mvs`，PyCOLMAP 4.2.1 CUDA | 官方位姿驗證線；不裝入正式 RGB 後端環境 |
+| COLMAP CUDA MVS獨立工具 | `.venv-mvs`，PyCOLMAP 4.2.1 CUDA | 本輪同SfM研究接手已於V100驗證；官方位姿線是另一種輸入／尺度，不能混用 |
 
 三條研究／產品流程可共存在儲存庫中；其深度檔案與座標不會因合併程式而自動互通。接口與驗證見 [整合交付](docs/integration-stage.md)。
 
@@ -281,7 +296,7 @@ python scripts/compare_to_arkit.py --run outputs/tsdf_mvs_001
 python scripts/run_tsdf.py --run-name tsdf_lidar_same_frames_001 --same-frames-as outputs/mvs_known_pose_001/export/frames.json
 ```
 
-有 GPU 的 Linux 機器若自行執行，請另建 `.venv-mvs` 安裝 `pycolmap-cuda12==4.2.1 pyyaml requests pillow`，不要升級 `.venv` 或 `.venv-recon` 的 PyCOLMAP。本機 CUDA PatchMatch 的驅動組合仍需個別驗證；目前完整 GPU 紀錄來自 Colab。
+有 GPU 的 Linux 機器若自行執行，請另建 `.venv-mvs` 安裝 `pycolmap-cuda12==4.2.1 pyyaml requests pillow`，不要升級 `.venv` 或 `.venv-recon` 的 PyCOLMAP。本輪RGB／SfM接手的CUDA組合已於V100實測，見[環境與適配](docs/mvs-comparison-environment.md)；本節官方位姿線的完整GPU紀錄仍來自Colab，兩條線的深度單位與相機來源不能混用。
 續跑必須使用與 prepare 完全相同的 YAML；要改場景、抽樣或 PatchMatch 參數，請另開 run。Notebook 的 RUN／DEVICE 在共用設定格修改，執行與打包會同步沿用。
 筆記本內嵌 `run_mvs.py` 等檔案的副本，改過這些檔案要重跑 `python scripts/build_mvs_notebook.py`。
 
