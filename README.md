@@ -30,6 +30,9 @@
 
 ## 現在可以交付什麼
 
+**實際模型與簡報素材已納入本發布分支：[artifacts/mvs-002-final](artifacts/mvs-002-final/README.md)。** GLB、網格、預覽圖／影片與指標直接使用一般Git；大型Gaussian與Viewer以無損gzip分卷保存在一般Git，執行`python artifacts/mvs-002-final/restore.py`即可還原並核對SHA256，不需Git LFS或重建；模型來源／內容不變，不只提供圖片。
+
+
 最新成品在`/root/.codex/worktrees/mvs-comparison/module/outputs/mvs-comparison/FINAL`。
 
 | 檔案／內容 | 用途與交付方式 |
@@ -39,7 +42,7 @@
 | `mesh.ply`／Gaussian `scene.ply` | 前者是網格幾何，後者需支援3DGS的渲染器，不能混用 |
 | `preview.jpg`／`tour.mp4` | 簡報與成果預覽，不代表任意自由視角的品質 |
 | 完整工作區與`workspace.json`／`mvs.npz`／相機紀錄 | 組內接續，依[分段接口](docs/staged-reconstruction.md)交付並驗證；不是任意第三方模型都可直接匯入 |
-| 程式、圖表、設定、實驗報告 | GitHub交付；大型模型、資料與venv另外取得，不隨clone下載 |
+| 程式、圖表、設定、實驗報告 | 程式與展示模型已交付GitHub（大檔用普通Git無損分卷，附還原程式）；原始資料、完整續跑中間檔與venv仍另外取得 |
 
 最新同條件MVS比較：近似F@5cm **.323→.365**、雷射5cm召回 **21.46%→25.66%**，三項開發門檻通過；表面NN均值 **4.73→4.90cm**略退步。固定白牆有效深度仍為 **0%**，鍵盤區域改善，不能宣稱整房重建完成。新GS保留視角PSNR27.70dB也不代表幾何完整。見[比較圖](docs/assets/mvs-comparison/comparison.png)與[完整數據](docs/mvs-comparison-stage.md)。
 

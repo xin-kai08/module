@@ -35,6 +35,8 @@ PR #11已由使用者合併，PR #12及本份總結待使用者審查；本頁�
 
 ## 2. 可以交付什麼、檔案在哪裡
 
+**模型發布補充（MODEL-001）：** [展示模型包](../artifacts/mvs-002-final/README.md)已納入發布分支，包含真正GLB、網格／Gaussian PLY、Viewer、影片與預覽；大檔為普通Git中的無損gzip分卷，依包內`restore.py`還原，不需LFS。原始資料與完整續跑工作區仍另保存。以下本機路徑是研究來源，不再是唯一取得展示模型的位置。
+
 最新研究成品根目錄：`/root/.codex/worktrees/mvs-comparison/module/outputs/mvs-comparison/FINAL`。這是COLMAP深度接手後的新成果；原R0、歷史成果與負結果另行保存，未被覆蓋。
 
 | 交付物 | 給誰／用途 | 交付方式與限制 |
@@ -46,7 +48,7 @@ PR #11已由使用者合併，PR #12及本份總結待使用者審查；本頁�
 | `preview.jpg`、`tour.mp4` | 簡報、錄影、成果預覽 | 影片是拍攝視角附近的小位移，不代表任意漫遊皆清楚 |
 | `mvs.npz`、`cameras.json`、`depth.json` | 內部接續深度／網格／GS工作 | 深度為camera-Z、SfM相對單位、0無效；不能只看檔名就與官方毫米深度互換 |
 | 完整工作區與`workspace.json` | 下一位Agent／組員正式接手 | 交付整份所需工作區與上游依賴，不只丟單一NPZ；依[分段說明](staged-reconstruction.md)檢查hash、相機與設定。COLMAP外部工作區需PR #12 reader |
-| 程式／設定／實驗文件 | 組內協作與課堂報告 | GitHub保留程式、小型JSON、圖、命令與七項交付；大型模型／資料／venv不隨clone下載 |
+| 程式／設定／實驗文件 | 組內協作與課堂報告 | GitHub保留程式、紀錄與展示模型包；Viewer／Gaussian以無損分卷保存，clone後執行標準Python還原。原始資料、完整續跑中間檔與venv未納入Git |
 
 歷史資料／環境／結果保存於`/root/module/final/outputs/worktree-assets`；舊worktree已移除，部分舊路徑僅為資產相容連結。不要將它們當成仍在工作的分支目錄。
 

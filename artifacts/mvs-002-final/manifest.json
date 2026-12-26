@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "package": "MVS-002 FINAL display models",
+  "source_code_commit": "ba00e6ee0e10438745a000d0d3f45e2225c96a3e",
+  "source_workspace_sha256": "6c7ae17e65edf86973734a17bd2a1732dcd97e42719c0c5d7dc9e59493607327",
+  "units": "SfM relative; not metres",
+  "pose": "world_to_camera_OpenCV",
+  "mesh_holes": true,
+  "watertight": false,
+  "gs_is_not_triangle_mesh": true,
+  "files": [
+    {
+      "path": "scene.glb",
+      "bytes": 7060668,
+      "sha256": "8eb79e4d77a9146855fb60552b9622e6b79903c645a44f1bafb748384a70508f",
+      "storage": "git"
+    },
+    {
+      "path": "mesh.ply",
+      "bytes": 3811411,
+      "sha256": "6ba34fcc317ed87807e54776f9697a37194fe4d348ac7aa4589b13971607b905",
+      "storage": "git"
+    },
+    {
+      "path": "scene.ply",
+      "bytes": 172439403,
+      "sha256": "1f37537b495f009fde056981582f47a19eedec5c18795a14b899c901c7a3e65c",
+      "storage": "git-gzip-parts"
+    },
+    {
+      "path": "viewer.html",
+      "bytes": 101378080,
+      "sha256": "710b13f90528f7e0cb4a9a6957afbb18d9e25ef89ffc9d87c8c1a4a556fea6d2",
+      "storage": "git-gzip-parts"
+    },
+    {
+      "path": "preview.jpg",
+      "bytes": 62373,
+      "sha256": "87b6726e3088ad18cd0008e20823a62a04dc91f2492b922c10c0f0283ad2bbbd",
+      "storage": "git"
+    },
+    {
+      "path": "tour.mp4",
+      "bytes": 1309704,
+      "sha256": "15bd07e95d94d8991c43e4b2f82162b63b84f880017a915066c7c70b64dee7e4",
+      "storage": "git"
+    },
+    {
+      "path": "cameras.json",
+      "bytes": 117408,
+      "sha256": "c794a18bcec4b0864adfbe19cb835dc3eaadcb1498e1b807fa6baa3059bdb2a2",
+      "storage": "git"
+    },
+    {
+      "path": "metrics.json",
+      "bytes": 3391,
+      "sha256": "8baad34dd521b11c30862b065c3a3b8f06c3c3c4521a16522ed56960622f434d",
+      "storage": "git"
+    },
+    {
+      "path": "geometry.json",
+      "bytes": 278,
+      "sha256": "3b71a92787fbfac09bf73905cbcb5ca3e764dcc19ac161628e2c874abbff2472",
+      "storage": "git"
+    },
+    {
+      "path": "depth.json",
+      "bytes": 290,
+      "sha256": "7d78e3e1263e6cbb2af160cafcb36457bd3c2b1139e3fe56d67bc2f0a4b54af8",
+      "storage": "git"
+    },
+    {
+      "path": "artifact-check.json",
+      "bytes": 643,
+      "sha256": "731023728d4d339d5f2f94f175fdcb8c7d021b716774ee04254666c7809d78be",
+      "storage": "git"
+    },
+    {
+      "path": "handoff-check.json",
+      "bytes": 449,
+      "sha256": "b08f11541df62e8ecf0c5ef341efcfc09c01d559a94b16d86d532b3ff0e8c11c",
+      "storage": "git"
+    }
+  ],
+  "not_a_complete_resume_workspace": true,
+  "missing_for_resume": "source images, registered SfM model, RGB, MVS and full workspace dependencies are preserved separately",
+  "bundles": [
+    {
+      "output": "scene.ply",
+      "output_bytes": 172439403,
+      "output_sha256": "1f37537b495f009fde056981582f47a19eedec5c18795a14b899c901c7a3e65c",
+      "encoding": "gzip split in numbered order",
+      "compressed_bytes": 150157979,
+      "compressed_sha256": "d143972ba9087374bd1f6ee3eeedea143c2b899bc7c738123cda546576d9a8a3",
+      "parts": [
+        {
+          "path": "packed/scene.ply.gz.part001",
+          "bytes": 33554432,
+          "sha256": "2744a9c84ec0f4a7c0c2268ea62c10b1df669aa3ed048a26248a06a058c3afca"
+        },
+        {
+          "path": "packed/scene.ply.gz.part002",
+          "bytes": 33554432,
+          "sha256": "9b80ef3c2a6edf06204f139869e5e505681715e526da5ee373cd2339fa062ee6"
+        },
+        {
+          "path": "packed/scene.ply.gz.part003",
+          "bytes": 33554432,
+          "sha256": "a794cd164b547ce64d7dc81f708e7811869a86bf34917a218121df15cfa66ec9"
+        },
+        {
+          "path": "packed/scene.ply.gz.part004",
+          "bytes": 33554432,
+          "sha256": "8c40a9901dbf62c1d995b31ee811c9db1acba82ed6e3742bd479157517e54cbc"
+        },
+        {
+          "path": "packed/scene.ply.gz.part005",
+          "bytes": 15940251,
+          "sha256": "4c89586d55318b563fd59e09de807d13109ef5891f26e659af21bda9fa4afff1"
+        }
+      ]
+    },
+    {
+      "output": "viewer.html",
+      "output_bytes": 101378080,
+      "output_sha256": "710b13f90528f7e0cb4a9a6957afbb18d9e25ef89ffc9d87c8c1a4a556fea6d2",
+      "encoding": "gzip split in numbered order",
+      "compressed_bytes": 70717046,
+      "compressed_sha256": "4a4d25aded6e29f571174815fda0a5d832b2240e22771fb3f929f65326a884ba",
+      "parts": [
+        {
+          "path": "packed/viewer.html.gz.part001",
+          "bytes": 33554432,
+          "sha256": "4e5a9915a4b5ce0581c77cb2965ed82f9a78a6c79c30029d9855b9fcdf6408fb"
+        },
+        {
+          "path": "packed/viewer.html.gz.part002",
+          "bytes": 33554432,
+          "sha256": "567e9e363c196d993217c66ad6e56e646882944c40d4a6d00641334095c450ec"
+        },
+        {
+          "path": "packed/viewer.html.gz.part003",
+          "bytes": 3608182,
+          "sha256": "4476943e80272aa4cb73db979885293b0eb9d36cb0d5d616d54b50e2f8950c2c"
+        }
+      ]
+    }
+  ],
+  "storage_note": "GitHub LFS rejected upload because repository LFS budget exceeded; lossless gzip parts in ordinary Git, each <=32MiB; restore.py recreates exact originals."
+}

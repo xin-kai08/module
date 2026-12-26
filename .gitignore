@@ -10,3 +10,8 @@ data
 outputs/
 .venv-validation/
 .venv-eval
+
+# MODEL-001: exact large payloads are restored from committed gzip parts.
+/artifacts/mvs-002-final/scene.ply
+/artifacts/mvs-002-final/viewer.html
+/artifacts/mvs-002-final/.restore-*
